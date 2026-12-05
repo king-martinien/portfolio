@@ -24,6 +24,14 @@ describe('Footer', () => {
     expect(seps.every((s) => s.textContent!.includes('✦') && s.getAttribute('aria-hidden') === 'true')).toBe(true);
   });
 
+  it('has a "Me retrouver" column with every network and the email', async () => {
+    const el = await render();
+    const col = el.querySelector('[data-find-me]')!;
+    expect(col.textContent).toContain('Me retrouver');
+    for (const label of ['GitHub', 'LinkedIn', 'X', 'Email']) expect(col.textContent).toContain(label);
+    expect(col.querySelectorAll('svg').length).toBe(4);
+  });
+
   it('shows the copyright with the current year', async () => {
     const el = await render();
     expect(el.textContent).toContain(`© ${new Date().getFullYear()} Martinien Fokoue`);

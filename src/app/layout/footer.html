@@ -1,29 +1,37 @@
-<footer class="mx-auto max-w-3xl border-t border-line px-6 py-14">
+<footer class="mx-auto max-w-6xl border-t border-line px-6 py-14">
   <p class="text-2xl font-bold">
     {{ content().ui.footerCta }} <span class="text-accent-soft">{{ content().ui.footerCtaHighlight }}</span>
   </p>
-  <div class="mt-3 flex flex-wrap items-center gap-5">
-    <a class="inline-flex items-center gap-2 font-mono text-sm text-accent-soft hover:underline" [href]="'mailto:' + content().profile.email">
-      <svg lucideMail size="16" aria-hidden="true"></svg>{{ content().profile.email }}
-    </a>
-    @for (s of content().socials; track s.label) {
-      <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" class="text-muted transition-colors hover:text-ink">
-        <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>
-      </a>
-    }
-  </div>
 
-  <nav class="mt-10 flex flex-wrap gap-x-2 gap-y-1 text-sm text-muted" aria-label="Footer">
-    @for (link of links(); track link.href; let last = $last) {
-      @if (link.external) {
-        <a [href]="link.href" target="_blank" rel="noopener" class="hover:text-ink">{{ link.label }}</a>
-      } @else {
-        <a [routerLink]="link.href" class="hover:text-ink">{{ link.label }}</a>
-      }
-      @if (!last) {
-        <span data-sep aria-hidden="true">✦</span>
-      }
-    }
-  </nav>
-  <p class="mt-3 text-xs text-muted">© {{ year }} Martinien Fokoue</p>
+  <div class="mt-10 grid gap-10 sm:grid-cols-2">
+    <nav aria-labelledby="footer-explore">
+      <h2 id="footer-explore" class="font-mono text-xs uppercase tracking-wider text-muted">{{ content().ui.explore }}</h2>
+      <p class="mt-4 flex flex-wrap gap-x-2 gap-y-1 text-sm text-muted">
+        @for (link of links(); track link.href; let last = $last) {
+          <a [routerLink]="link.href" class="hover:text-ink">{{ link.label }}</a>
+          @if (!last) {
+            <span data-sep aria-hidden="true">✦</span>
+          }
+        }
+      </p>
+    </nav>
+    <div data-find-me>
+      <h2 class="font-mono text-xs uppercase tracking-wider text-muted">{{ content().ui.findMe }}</h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        @for (s of content().socials; track s.label) {
+          <li>
+            <a [href]="s.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
+              <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>{{ s.label }}
+            </a>
+          </li>
+        }
+        <li>
+          <a [href]="'mailto:' + content().profile.email" class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
+            <svg lucideMail size="16" aria-hidden="true"></svg>Email <span class="font-mono text-xs text-accent-soft">{{ content().profile.email }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <p class="mt-12 text-xs text-muted">© {{ year }} Martinien Fokoue</p>
 </footer>

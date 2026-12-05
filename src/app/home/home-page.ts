@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { LucideDownload, LucideMail } from '@lucide/angular';
+import { RouterLink } from '@angular/router';
+import { LucideArrowRight, LucideDownload, LucideMail } from '@lucide/angular';
+import { PATHS } from '../content/paths';
 import { BlogSection } from '../blog/blog-section';
 import { postsFor } from '../blog/posts';
 import { contentFor } from '../content/content';
@@ -14,7 +16,7 @@ import { socialIcon, techIcon } from '../shared/brand-icons';
 
 @Component({
   selector: 'app-home-page',
-  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideDownload],
+  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideDownload, LucideArrowRight, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.html',
 })
@@ -23,13 +25,8 @@ export class HomePage {
   protected readonly socialIcon = socialIcon;
   protected readonly techIcon = techIcon;
   protected readonly c = computed(() => contentFor(this.lang()));
+  protected readonly experiencePath = computed(() => PATHS[this.lang()].experience);
   protected readonly posts = computed(() => postsFor(this.lang()));
-  protected readonly initials = computed(() =>
-    this.c()
-      .profile.name.split(' ')
-      .map((w) => w[0])
-      .join(''),
-  );
 
   constructor() {
     injectSeo()({

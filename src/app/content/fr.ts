@@ -72,6 +72,7 @@ export const FR: SiteContent = {
     intro: "Angular, Vue et Flutter côté interface ; Node et Java derrière. Des sites clients aux applis métier, du design au déploiement.",
     email: EMAIL,
     // cvUrl: '/cv-martinien-fokoue.pdf', // TODO_CONTENU : déposer le PDF dans public/ puis décommenter
+    avatar: '/me.jpg', // TODO_CONTENU : photo plus grande / en situation
     location: 'Douala, Cameroun',
   },
   socials: SOCIALS,
@@ -83,6 +84,10 @@ export const FR: SiteContent = {
   ],
   projects: PROJECTS.map((p) => ({ ...p, summary: SUMMARIES[p.id], ...DETAILS[p.id] })),
   experiences: EXPERIENCES.map((e, i) => ({ ...e, role: ROLES[i], summary: EXP_SUMMARIES[i] })),
+  education: [
+    { start: 2019, end: 2022, school: 'Université / école', degree: 'Licence — à compléter' }, // TODO_CONTENU
+    { start: 2018, end: 2019, school: 'Lycée', degree: 'Baccalauréat — à compléter' }, // TODO_CONTENU
+  ],
   stack: ['Front', 'Mobile', 'Back', 'Ops'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
   ui: {
     nav: { projects: 'projets', experience: 'parcours', blog: 'blog' },
@@ -103,8 +108,13 @@ export const FR: SiteContent = {
     backHome: "Retour à l'accueil",
     blogTitle: 'Articles',
     experiencePageTitle: 'Mon parcours',
+    educationTitle: 'Formation',
     projectsPageTitle: "Ce que j'ai construit",
     since: 'depuis',
+    seeFullPath: 'Voir tout le parcours',
+    findMe: 'Me retrouver',
+    explore: 'Explorer',
+    photoAlt: 'Portrait de Martinien Fokoue',
     projectDetail: {
       back: 'Tous les projets',
       about: '# contexte',

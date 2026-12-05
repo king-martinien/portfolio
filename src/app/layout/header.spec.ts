@@ -11,11 +11,19 @@ async function render(lang: 'fr') {
 }
 
 describe('Header', () => {
-  it('links the ~/martinien logo to the home of the current language', async () => {
+  it('links the avatar and name to home', async () => {
     const el = (await render('fr')).nativeElement as HTMLElement;
     const logo = el.querySelector('a[data-logo]')!;
-    expect(logo.textContent).toContain('~/martinien');
     expect(logo.getAttribute('href')).toBe('/');
+    expect(logo.querySelector('img')!.getAttribute('src')).toBe('/me.jpg');
+    expect(logo.textContent).toContain('Martinien');
+  });
+
+  it('shows the social networks with icons', async () => {
+    const el = (await render('fr')).nativeElement as HTMLElement;
+    for (const label of ['GitHub', 'LinkedIn', 'X']) {
+      expect(el.querySelector(`a[aria-label="${label}"] svg`)).not.toBeNull();
+    }
   });
 
   it('shows the page links with translated labels', async () => {

@@ -11,7 +11,7 @@ import { ProjectRow } from './project-row';
   imports: [ProjectRow, RouterLink, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="border-t border-line py-16" aria-labelledby="projects-title">
+    <section aria-labelledby="projects-title">
       <div appReveal>
         <p class="font-mono text-xs tracking-wider text-accent-soft">{{ ui().kickers.projects }}</p>
         <h2 id="projects-title" class="mt-2 text-2xl font-bold">{{ ui().projectsTitle }}</h2>

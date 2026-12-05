@@ -35,6 +35,13 @@ export interface Experience {
   current?: boolean;
 }
 
+export interface Education {
+  start: number;
+  end?: number;
+  school: string;
+  degree: string;
+}
+
 export interface Stat {
   value: number;
   suffix?: string;
@@ -81,8 +88,13 @@ export interface UiStrings {
   backHome: string;
   blogTitle: string;
   experiencePageTitle: string;
+  educationTitle: string;
   projectsPageTitle: string;
   since: string;
+  seeFullPath: string;
+  findMe: string;
+  explore: string;
+  photoAlt: string;
   projectDetail: { back: string; about: string; features: string; stack: string; infos: string; platform: string; year: string; category: string; visit: string; code: string };
   menu: string;
 }
@@ -106,6 +118,7 @@ export interface SiteContent {
   stats: Stat[];
   projects: Project[];
   experiences: Experience[];
+  education: Education[];
   stack: StackGroup[];
   ui: UiStrings;
 }

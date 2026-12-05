@@ -11,7 +11,6 @@ import { Lang, PageKey } from '../content/types';
 interface FooterLink {
   label: string;
   href: string;
-  external: boolean;
 }
 
 @Component({
@@ -32,7 +31,7 @@ export class Footer {
       ? ['projects', 'experience', 'blog']
       : ['projects', 'experience'];
     return [
-      ...keys.map((k) => ({ label: ui.nav[k], href: PATHS[lang][k], external: false })),
+      ...keys.map((k) => ({ label: ui.nav[k], href: PATHS[lang][k] })),
     ];
   });
 }

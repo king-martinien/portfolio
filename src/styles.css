@@ -3,9 +3,9 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 @theme {
-  --color-night: #09090b;
-  --color-night-2: #18181b;
-  --color-line: #27272a;
+  --color-night: #18181b;
+  --color-night-2: #202024;
+  --color-line: #2e2e33;
   --color-edge: #3f3f46;
   --color-ink: #f4f4f5;
   --color-muted: #a1a1aa;
@@ -14,6 +14,22 @@
   --color-running: #3ddc84;
   --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@custom-variant light (&:where(.light, .light *));
+
+/* Light theme: same tokens, overridden; set before paint by the script in index.html. */
+html.light {
+  --color-night: #ffffff;
+  --color-night-2: #f4f4f5;
+  --color-line: #e4e4e7;
+  --color-edge: #d4d4d8;
+  --color-ink: #18181b;
+  --color-muted: #52525b;
+  --color-accent: #0e7490;
+  --color-accent-soft: #0e7490;
+  --color-running: #16a34a;
+  color-scheme: light;
 }
 
 html {

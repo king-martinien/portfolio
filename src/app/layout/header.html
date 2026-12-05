@@ -1,5 +1,10 @@
-<header class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-6 py-6 font-mono text-sm">
-  <a data-logo [routerLink]="home()" class="font-semibold text-ink hover:text-accent-soft">~/martinien</a>
+<header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5 text-sm">
+  <a data-logo [routerLink]="home()" class="flex items-center gap-2.5 font-semibold text-ink">
+    @if (profile().avatar; as avatar) {
+      <img [src]="avatar" alt="" width="32" height="32" class="size-8 rounded-full object-cover grayscale" />
+    }
+    <span>Martinien<span class="text-accent-soft">.</span></span>
+  </a>
 
   <button
     type="button"
@@ -16,20 +21,28 @@
     {{ ui().menu }}
   </button>
 
-  <div class="w-full md:flex md:w-auto md:items-center md:gap-6" [class.hidden]="!open()">
-    <ul id="site-nav" class="flex flex-col gap-3 py-2 md:flex-row md:gap-5 md:py-0">
+  <div class="w-full md:flex md:w-auto md:flex-1 md:items-center md:justify-between md:pl-10" [class.hidden]="!open()">
+    <ul id="site-nav" class="flex flex-col gap-3 py-2 font-mono md:flex-row md:gap-1 md:rounded-full md:border md:border-line md:bg-night-2/60 md:px-2 md:py-1">
       @for (link of links(); track link.href) {
         <li>
           <a
             [routerLink]="link.href"
-            routerLinkActive="text-ink"
+            routerLinkActive="text-accent-soft"
             ariaCurrentWhenActive="page"
-            class="text-muted transition-colors hover:text-ink"
+            class="block rounded-full text-muted transition-colors hover:text-ink md:px-3 md:py-1"
             (click)="open.set(false)"
             >{{ link.label }}</a
           >
         </li>
       }
     </ul>
+    <div class="flex items-center gap-4 py-2 md:py-0">
+      @for (s of socials(); track s.label) {
+        <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" class="text-muted transition-colors hover:text-ink">
+          <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>
+        </a>
+      }
+      <app-theme-toggle />
+    </div>
   </div>
 </header>

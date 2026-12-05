@@ -36,6 +36,19 @@ describe('HomePage', () => {
     expect(el.querySelector('[data-stack-group] svg')).not.toBeNull();
   });
 
+  it('shows the profile photo instead of a banner', async () => {
+    const el = await render();
+    expect(el.querySelector('img[src="/me.jpg"]')!.getAttribute('alt')).toContain('Martinien');
+    expect(el.textContent).not.toContain('MF');
+  });
+
+  it('puts the experience next to the projects with a link to the full path', async () => {
+    const el = await render();
+    const aside = el.querySelector('aside')!;
+    expect(aside.querySelector('a[href="/parcours"]')).not.toBeNull();
+    expect(aside.querySelector('[data-current]')).not.toBeNull();
+  });
+
   it('renders the 4 stats with their final values', async () => {
     const el = await render();
     const stats = el.querySelectorAll('[data-stat]');
