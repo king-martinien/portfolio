@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { BlogSection } from '../blog/blog-section';
+import { postsFor } from '../blog/posts';
 import { contentFor } from '../content/content';
 import { Lang } from '../content/types';
 import { ExperienceList } from '../experience/experience-list';
@@ -8,13 +10,14 @@ import { ProjectsSection } from '../projects/projects-section';
 
 @Component({
   selector: 'app-home-page',
-  imports: [ProjectsSection, ExperienceList, CountUp, Reveal],
+  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.html',
 })
 export class HomePage {
   readonly lang = input.required<Lang>();
   protected readonly c = computed(() => contentFor(this.lang()));
+  protected readonly posts = computed(() => postsFor(this.lang()));
   protected readonly initials = computed(() =>
     this.c()
       .profile.name.split(' ')

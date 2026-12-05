@@ -1,8 +1,8 @@
 import { Lang, Post } from '../content/types';
+import { POSTS } from './posts.generated';
 
-// Stub until the Markdown pipeline lands (Task 7): same signatures, no posts yet.
-export function postsFor(_lang: Lang): Post[] {
-  return [];
+export function postsFor(lang: Lang): Post[] {
+  return POSTS.filter((p) => p.lang === lang);
 }
 
 export function hasPosts(lang: Lang): boolean {

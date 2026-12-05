@@ -1,0 +1,38 @@
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { contentFor } from '../content/content';
+import { PATHS } from '../content/paths';
+import { postDate } from './post-date';
+import { Lang } from '../content/types';
+import { findPost } from './posts';
+
+@Component({
+  selector: 'app-post-page',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="mx-auto max-w-3xl px-6 py-12">
+      @if (post(); as p) {
+        <article>
+          <p class="font-mono text-xs text-muted">
+            <time [attr.datetime]="p.date">{{ date(p.date) }}</time> · {{ p.readingMinutes }} {{ ui().minRead }}
+          </p>
+          <h1 class="mt-2 text-4xl font-bold tracking-tight">{{ p.title }}</h1>
+          <!-- Build-time HTML authored in this repo (content/posts), not user input. -->
+          <div class="prose-post mt-8" [innerHTML]="p.html"></div>
+        </article>
+      } @else {
+        <p class="text-xl">{{ ui().notFound }}</p>
+        <a [routerLink]="home()" class="mt-4 inline-block font-mono text-sm text-accent-soft hover:underline">{{ ui().backHome }} →</a>
+      }
+    </div>
+  `,
+})
+export class PostPage {
+  protected readonly date = postDate;
+  readonly lang = input.required<Lang>();
+  readonly slug = input.required<string>();
+  protected readonly ui = computed(() => contentFor(this.lang()).ui);
+  protected readonly post = computed(() => findPost(this.lang(), this.slug()));
+  protected readonly home = computed(() => PATHS[this.lang()].home);
+}
