@@ -8,7 +8,7 @@ const SUMMARIES: Record<string, string> = {
   braidsbook: 'Trouver la coiffeuse qui vous correspond, et réserver.',
   idieze: 'Plateforme web iDieze.', // TODO_CONTENU
   'sos-enfants-disparus': 'Plateforme de signalement et de recherche des enfants disparus : app mobile, site public et back-office.',
-  mawanda: 'Mawanda.', // TODO_CONTENU
+  mawanda: "Plateforme de pilotage des programmes d'incubation et d'accélération de startups.",
   'cameroon-pharmacies': 'Trouver la pharmacie de garde la plus proche, sur web et mobile.',
   'the-literary-review': 'Magazine littéraire : interviews, articles et une lecture soignée.',
   'kamer-procedures': 'Les démarches administratives camerounaises dans une appli mobile.',
@@ -40,14 +40,17 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
   },
   'sos-enfants-disparus': {
     about: [
-      "SOS Enfants Disparus permet de signaler la disparition d'un enfant, de diffuser l'alerte et de coordonner les recherches. Le projet est en cours de développement.",
+      "SOS Enfants Disparus permet de signaler la disparition d'un enfant, de diffuser l'alerte et de coordonner les recherches. J'en suis co-fondateur ; le projet est en cours de développement.",
       "Il réunit une application mobile Flutter, un site public et un back-office Angular, une API NestJS et des traitements en tâche de fond, le tout en français et en anglais.",
     ],
     features: ["Signalement d'une disparition", 'Diffusion des alertes', 'Back-office de suivi des dossiers', 'Application mobile Android et iOS'], // TODO_CONTENU
   },
   mawanda: {
-    about: ['Mawanda.'], // TODO_CONTENU
-    features: ['À compléter'], // TODO_CONTENU
+    about: [
+      "Mawanda 360 aide une structure d'accompagnement à piloter ses programmes d'incubation et d'accélération : candidatures, suivi des startups et indicateurs.", // TODO_CONTENU
+      "La console est en Next.js, l'API en NestJS avec PostgreSQL ; le tout tourne en conteneurs Docker sur mon VPS.",
+    ],
+    features: ['Collecte des candidatures', 'Espace de suivi des startups', 'Indicateurs et exports', 'Administration des accès'], // TODO_CONTENU
   },
   'cameroon-pharmacies': {
     about: [

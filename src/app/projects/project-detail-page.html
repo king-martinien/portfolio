@@ -10,6 +10,9 @@
         <div>
           <h1 class="text-3xl font-bold tracking-tight">{{ p.name }}</h1>
           <span class="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px]" [class]="pill[p.category]">{{ label[p.category] }}</span>
+          @if (p.role) {
+            <span data-role class="ml-1.5 mt-1 inline-block rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">{{ p.role }}</span>
+          }
         </div>
       </header>
       <p class="mt-6 text-lg text-muted">{{ p.summary }}</p>

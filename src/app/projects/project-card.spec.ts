@@ -39,6 +39,10 @@ describe('ProjectCard', () => {
     expect(card.className).toContain('hover:bg-night-2/40');
   });
 
+  it('shows his role when he did not own the whole project', async () => {
+    expect((await render({ ...base, role: 'Co-fondateur' })).querySelector('[data-role]')!.textContent).toContain('Co-fondateur');
+  });
+
   it('shows the platform when there is no public link', async () => {
     const el = await render({ ...base, site: undefined, repo: undefined, platform: 'Android, iOS' });
     expect(el.textContent).toContain('Android, iOS');

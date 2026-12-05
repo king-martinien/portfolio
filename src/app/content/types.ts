@@ -22,6 +22,8 @@ export interface Project {
   year: number;
   featured: boolean;
   archive?: boolean;
+  /** His part when it is not the whole project, e.g. « Co-fondateur ». */
+  role?: string;
   /** Still in development: flagged « en cours ». */
   wip?: boolean;
 }

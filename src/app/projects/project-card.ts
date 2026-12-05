@@ -28,6 +28,9 @@ import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
               ><span class="size-1.5 rounded-full bg-running" aria-hidden="true"></span>en cours</span
             >
           }
+          @if (p.role) {
+            <span data-role class="rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">{{ p.role }}</span>
+          }
           <span class="rounded-full px-2 py-0.5 text-[11px]" [class]="pill()">{{ label() }}</span>
         </div>
       </div>

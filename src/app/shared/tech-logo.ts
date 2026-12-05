@@ -7,7 +7,7 @@ const LOGOS: Record<string, string> = {
   angular: 'angular', vue: 'vue', tailwind: 'tailwind', 'tailwind css': 'tailwind', typescript: 'typescript',
   flutter: 'flutter', dart: 'dart', 'node.js': 'nodejs', java: 'java', mysql: 'mysql', redis: 'redis',
   docker: 'docker', 'github actions': 'githubactions', firebase: 'firebase', nestjs: 'nestjs',
-  postgresql: 'postgresql', '.net maui': 'dotnet', 'c#': 'csharp', grafana: 'grafana',
+  postgresql: 'postgresql', 'next.js': 'nextjs', '.net maui': 'dotnet', 'c#': 'csharp', grafana: 'grafana',
 };
 
 export function techLogoUrl(name: string): string | undefined {
