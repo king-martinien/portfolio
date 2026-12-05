@@ -1,6 +1,6 @@
 <div class="mx-auto max-w-6xl px-6 py-10"><div class="max-w-3xl">
   <a [routerLink]="back()" class="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink">
-    <svg lucideArrowLeft size="14" aria-hidden="true"></svg>{{ t().back }}
+    <svg lucideArrowLeft size="14" aria-hidden="true"></svg><span class="trim">{{ t().back }}</span>
   </a>
 
   @if (project(); as p) {
@@ -18,12 +18,12 @@
         <div class="mt-6 flex flex-wrap gap-3 text-sm">
           @if (p.site) {
             <a [href]="p.site" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 font-semibold text-night hover:brightness-110">
-              <svg lucideExternalLink size="16" aria-hidden="true"></svg>{{ t().visit }}
+              <svg lucideExternalLink size="16" aria-hidden="true"></svg><span class="trim">{{ t().visit }}</span>
             </a>
           }
           @if (p.repo) {
             <a [href]="p.repo" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-edge px-4 py-2 hover:border-accent">
-              <svg lucideCode size="16" aria-hidden="true"></svg>{{ t().code }}
+              <svg lucideCode size="16" aria-hidden="true"></svg><span class="trim">{{ t().code }}</span>
             </a>
           }
         </div>
@@ -55,7 +55,7 @@
           @for (s of p.stack; track s) {
             <li class="inline-flex items-center gap-2 rounded-full border border-edge px-3 py-1 text-sm">
               <app-tech-logo [name]="s" />
-              {{ s }}
+              <span class="trim">{{ s }}</span>
             </li>
           }
         </ul>

@@ -39,6 +39,6 @@ export class ExperiencePage {
   protected readonly c = computed(() => contentFor(this.lang()));
 
   constructor() {
-    injectSeo()({ page: 'experience', title: 'Mon parcours', description: 'Le parcours professionnel et la formation de Martinien Fokoue, développeur web & mobile.' });
+    injectSeo()({ page: 'experience', title: 'Mon parcours', description: 'Le parcours professionnel et la formation de Martinien Fokoue, ingénieur logiciel web & mobile.' });
   }
 }

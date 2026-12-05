@@ -28,33 +28,33 @@
 
       <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
         <a [href]="'mailto:' + p.email" class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-night hover:brightness-110">
-          <svg lucideMail size="16" aria-hidden="true"></svg>{{ c.ui.contact }}
+          <svg lucideMail size="16" aria-hidden="true"></svg><span class="trim">{{ c.ui.contact }}</span>
         </a>
         @if (p.cvUrl) {
           <a [href]="p.cvUrl" download class="inline-flex items-center gap-2 rounded-full border border-edge px-5 py-2.5 hover:border-accent">
-            <svg lucideDownload size="16" aria-hidden="true"></svg>{{ c.ui.downloadCv }}
+            <svg lucideDownload size="16" aria-hidden="true"></svg><span class="trim">{{ c.ui.downloadCv }}</span>
           </a>
         }
       </div>
     </div>
 
-    <div class="mx-auto w-full max-w-sm md:w-[22rem] lg:w-[25rem]">
+    <figure class="mx-auto w-full max-w-sm rotate-2 rounded-2xl border border-line bg-night-2 p-3 shadow-2xl shadow-black/30 md:w-[22rem] lg:w-[25rem]">
       @if (p.avatar) {
-        <figure class="rotate-2 rounded-2xl border border-line bg-night-2 p-3 shadow-2xl shadow-black/30">
-          <img [src]="p.avatar" [alt]="c.ui.photoAlt" width="460" height="460" fetchpriority="high" class="aspect-square w-full rounded-xl object-cover" />
-          <figcaption class="px-1 pt-3 font-mono text-[11px] text-muted">{{ p.location }}</figcaption>
-        </figure>
+        <img [src]="p.avatar" [alt]="c.ui.photoAlt" width="460" height="460" fetchpriority="high" class="aspect-square w-full rounded-xl object-cover" />
       }
-      <ul data-photo-socials class="mt-8 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-        @for (s of c.socials; track s.label) {
-          <li>
-            <a [href]="s.url" target="_blank" rel="noopener" class="group inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
-              <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>{{ c.ui.followOn }} {{ s.label }}
-            </a>
-          </li>
-        }
-      </ul>
-    </div>
+      <!-- Socials live in the card so they tilt with the photo. -->
+      <figcaption>
+        <ul data-photo-socials class="grid grid-cols-2 gap-x-4 gap-y-3 px-1.5 pb-1 pt-4 text-sm">
+          @for (s of c.socials; track s.label) {
+            <li>
+              <a [href]="s.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
+                <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4 flex-none"></svg><span class="trim">{{ c.ui.followOn }} {{ s.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </figcaption>
+    </figure>
   </section>
 
   <!-- Projects + experience side by side -->
@@ -67,7 +67,7 @@
       <h2 id="experience-title" class="mt-1.5 text-lg font-bold">{{ c.ui.experienceTitle }}</h2>
       <div class="mt-5"><app-experience-list [items]="c.experiences" [lang]="lang()" [compact]="true" /></div>
       <a [routerLink]="experiencePath()" class="mt-5 flex items-center justify-between rounded-lg border border-edge px-3 py-2 text-sm hover:border-accent">
-        {{ c.ui.seeFullPath }} <svg lucideArrowRight size="16" aria-hidden="true"></svg>
+        <span class="trim">{{ c.ui.seeFullPath }}</span> <svg lucideArrowRight size="16" aria-hidden="true"></svg>
       </a>
       @if (p.cvUrl) {
         <a [href]="p.cvUrl" download class="mt-2 flex items-center justify-center gap-2 rounded-lg bg-line px-3 py-2 text-sm hover:bg-edge">
@@ -78,7 +78,7 @@
 
     <aside data-education aria-labelledby="education-title" class="rounded-2xl border border-line bg-night-2/50 p-5">
       <h2 id="education-title" class="flex items-center gap-2 text-lg font-bold">
-        <svg lucideGraduationCap size="18" aria-hidden="true" class="text-accent-soft"></svg>{{ c.ui.educationTitle }}
+        <svg lucideGraduationCap size="18" aria-hidden="true" class="text-accent-soft"></svg><span class="trim">{{ c.ui.educationTitle }}</span>
       </h2>
       <ul class="mt-3 text-sm">
         @for (e of c.education; track e.school + e.start) {
@@ -106,7 +106,7 @@
             @for (t of g.items; track t) {
               <li class="inline-flex items-center gap-2 rounded-lg border border-line bg-night-2/50 px-2.5 py-1">
                 <app-tech-logo [name]="t" />
-                {{ t }}
+                <span class="trim">{{ t }}</span>
               </li>
             }
           </ul>

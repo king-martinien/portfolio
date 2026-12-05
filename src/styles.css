@@ -39,6 +39,11 @@ html {
   color-scheme: dark;
 }
 
+/* Optical centring of a label next to an icon: trims the font's uneven ascent/descent. */
+.trim {
+  text-box: trim-both cap alphabetic;
+}
+
 /* Motion: content is only hidden once the browser opted in (html.motion-ok), never in SSR HTML. */
 [appReveal] {
   transition: opacity 0.6s ease, transform 0.6s ease;

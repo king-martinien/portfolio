@@ -21,13 +21,13 @@
         @for (s of content().socials; track s.label) {
           <li>
             <a [href]="s.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
-              <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>{{ s.label }}
+              <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4 flex-none"></svg><span class="trim">{{ s.label }}</span>
             </a>
           </li>
         }
         <li>
           <a [href]="'mailto:' + content().profile.email" class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
-            <svg lucideMail size="16" aria-hidden="true"></svg>Email <span class="font-mono text-xs text-accent-soft">{{ content().profile.email }}</span>
+            <svg lucideMail size="16" aria-hidden="true"></svg><span class="trim">Email</span> <span class="trim font-mono text-xs text-accent-soft">{{ content().profile.email }}</span>
           </a>
         </li>
       </ul>

@@ -32,8 +32,8 @@ export class HomePage {
   constructor() {
     injectSeo()({
       page: 'home',
-      title: 'Développeur web & mobile à Douala',
-      description: 'Martinien Fokoue, développeur web & mobile (Angular, Vue, Flutter) basé à Douala. Projets, parcours et contact.',
+      title: 'Ingénieur logiciel web & mobile à Douala',
+      description: 'Martinien Fokoue, ingénieur logiciel web & mobile (Angular, Vue, Flutter) basé à Douala. Projets, parcours et contact.',
     });
   }
 }
