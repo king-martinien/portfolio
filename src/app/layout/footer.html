@@ -2,9 +2,16 @@
   <p class="text-2xl font-bold">
     {{ content().ui.footerCta }} <span class="text-accent-soft">{{ content().ui.footerCtaHighlight }}</span>
   </p>
-  <a class="mt-2 inline-block font-mono text-sm text-accent-soft hover:underline" [href]="'mailto:' + content().profile.email">{{
-    content().profile.email
-  }}</a>
+  <div class="mt-3 flex flex-wrap items-center gap-5">
+    <a class="inline-flex items-center gap-2 font-mono text-sm text-accent-soft hover:underline" [href]="'mailto:' + content().profile.email">
+      <svg lucideMail size="16" aria-hidden="true"></svg>{{ content().profile.email }}
+    </a>
+    @for (s of content().socials; track s.label) {
+      <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" class="text-muted transition-colors hover:text-ink">
+        <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>
+      </a>
+    }
+  </div>
 
   <nav class="mt-10 flex flex-wrap gap-x-2 gap-y-1 text-sm text-muted" aria-label="Footer">
     @for (link of links(); track link.href; let last = $last) {

@@ -5,7 +5,7 @@
   <section class="pb-14 pt-4">
     <div
       class="h-36 rounded-2xl md:h-44"
-      style="background: radial-gradient(circle at 22% 40%, #3b1f55, transparent 60%), radial-gradient(circle at 80% 75%, #9d50bb55, transparent 55%), #15101f"
+      style="background: radial-gradient(circle at 22% 40%, #0e4f5c, transparent 60%), radial-gradient(circle at 80% 75%, #06b6d455, transparent 55%), #18181b"
       aria-hidden="true"
     ></div>
     @if (p.avatar) {
@@ -19,16 +19,24 @@
     <h1 class="mt-2 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
       {{ p.greeting }}<br />
       {{ p.headlineLead }}
-      <span class="bg-gradient-to-r from-[#c48ef0] to-accent bg-clip-text text-transparent">{{ p.headlineHighlight }}</span>
+      <span class="bg-gradient-to-r from-[#67e8f9] to-accent bg-clip-text text-transparent">{{ p.headlineHighlight }}</span>
       {{ p.headlineTail }}
     </h1>
     <p class="mt-5 max-w-xl text-lg text-muted">{{ p.intro }}</p>
     <div class="mt-7 flex flex-wrap items-center gap-3 text-sm">
-      <a [href]="'mailto:' + p.email" class="rounded-full bg-accent px-5 py-2.5 font-semibold text-white hover:brightness-110">{{ c.ui.contact }}</a>
-      <a [href]="p.cvUrl" download class="rounded-full border border-edge px-5 py-2.5 hover:border-accent">{{ c.ui.downloadCv }} ↓</a>
-      <span class="flex gap-4 px-1 text-muted">
+      <a [href]="'mailto:' + p.email" class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-night hover:brightness-110">
+        <svg lucideMail size="16" aria-hidden="true"></svg>{{ c.ui.contact }}
+      </a>
+      @if (p.cvUrl) {
+        <a [href]="p.cvUrl" download class="inline-flex items-center gap-2 rounded-full border border-edge px-5 py-2.5 hover:border-accent">
+          <svg lucideDownload size="16" aria-hidden="true"></svg>{{ c.ui.downloadCv }}
+        </a>
+      }
+      <span class="flex items-center gap-4 px-1 text-muted">
         @for (s of c.socials; track s.label) {
-          <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" class="hover:text-ink">{{ s.label }}</a>
+          <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" class="transition-colors hover:text-ink">
+            <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-5"></svg>
+          </a>
         }
       </span>
     </div>
@@ -61,8 +69,19 @@
     <div class="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
       @for (g of c.stack; track g.label) {
         <div data-stack-group>
-          <p class="mb-2 font-mono text-[11px] uppercase tracking-wider text-muted">{{ g.label }}</p>
-          <p class="text-sm leading-relaxed">{{ g.items.join(' · ') }}</p>
+          <p class="mb-3 font-mono text-[11px] uppercase tracking-wider text-muted">{{ g.label }}</p>
+          <ul class="space-y-2 text-sm">
+            @for (t of g.items; track t) {
+              <li class="flex items-center gap-2">
+                @if (techIcon(t); as icon) {
+                  <svg appBrandIcon [icon]="icon" [colored]="true" class="size-4 flex-none"></svg>
+                } @else {
+                  <span class="size-4 flex-none" aria-hidden="true"></span>
+                }
+                {{ t }}
+              </li>
+            }
+          </ul>
         </div>
       }
     </div>

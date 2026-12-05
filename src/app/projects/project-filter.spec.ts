@@ -3,7 +3,7 @@ import { Project } from '../content/types';
 import { countByFilter, filterProjects } from './project-filter';
 
 const p = (id: string, category: Project['category'], archive = false): Project => ({
-  id, name: id, initials: 'X', category, summary: '', stack: ['x'], url: '#', isRepo: false, year: 2025, featured: false, archive,
+  id, name: id, initials: 'X', category, summary: '', stack: ['x'], site: '#', year: 2025, featured: false, archive, platform: 'Web', about: [], features: [],
 });
 
 describe('project filters', () => {

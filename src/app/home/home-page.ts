@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { LucideDownload, LucideMail } from '@lucide/angular';
 import { BlogSection } from '../blog/blog-section';
 import { postsFor } from '../blog/posts';
 import { contentFor } from '../content/content';
@@ -8,15 +9,19 @@ import { ExperienceList } from '../experience/experience-list';
 import { CountUp } from '../motion/count-up.directive';
 import { Reveal } from '../motion/reveal.directive';
 import { ProjectsSection } from '../projects/projects-section';
+import { BrandIconComponent } from '../shared/brand-icon';
+import { socialIcon, techIcon } from '../shared/brand-icons';
 
 @Component({
   selector: 'app-home-page',
-  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal],
+  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideDownload],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.html',
 })
 export class HomePage {
   readonly lang = input.required<Lang>();
+  protected readonly socialIcon = socialIcon;
+  protected readonly techIcon = techIcon;
   protected readonly c = computed(() => contentFor(this.lang()));
   protected readonly posts = computed(() => postsFor(this.lang()));
   protected readonly initials = computed(() =>

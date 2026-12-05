@@ -1,6 +1,6 @@
 // FR only for now; adding EN = widen this type, add en.ts and the /en routes.
 export type Lang = 'fr';
-export type PageKey = 'home' | 'projects' | 'experience' | 'blog' | 'setup';
+export type PageKey = 'home' | 'projects' | 'experience' | 'blog';
 export type ProjectCategory = 'client' | 'produit' | 'open-source';
 
 export interface Project {
@@ -12,8 +12,13 @@ export interface Project {
   category: ProjectCategory;
   summary: string;
   stack: string[];
-  url: string;
-  isRepo: boolean;
+  /** Live site and/or source code; at least one is set. */
+  site?: string;
+  repo?: string;
+  platform: string;
+  /** Context paragraphs shown on the detail page. */
+  about: string[];
+  features: string[];
   year: number;
   featured: boolean;
   archive?: boolean;
@@ -39,18 +44,6 @@ export interface Stat {
 export interface StackGroup {
   label: string;
   items: string[];
-}
-
-export interface SetupItem {
-  name: string;
-  usage: string;
-  url: string;
-  icon?: string;
-}
-
-export interface SetupGroup {
-  label: string;
-  items: SetupItem[];
 }
 
 export interface Social {
@@ -86,11 +79,11 @@ export interface UiStrings {
   noPosts: string;
   notFound: string;
   backHome: string;
-  setupTitle: string;
   blogTitle: string;
   experiencePageTitle: string;
   projectsPageTitle: string;
   since: string;
+  projectDetail: { back: string; about: string; features: string; stack: string; infos: string; platform: string; year: string; category: string; visit: string; code: string };
   menu: string;
 }
 
@@ -104,7 +97,8 @@ export interface SiteContent {
     headlineTail: string;
     intro: string;
     email: string;
-    cvUrl: string;
+    /** Shown only once the PDF exists in public/. */
+    cvUrl?: string;
     avatar?: string;
     location: string;
   };
@@ -113,6 +107,5 @@ export interface SiteContent {
   projects: Project[];
   experiences: Experience[];
   stack: StackGroup[];
-  setup: SetupGroup[];
   ui: UiStrings;
 }

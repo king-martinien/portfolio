@@ -20,6 +20,15 @@ describe('site content', () => {
       }
     });
 
+    it(`(${c.lang}) gives every project a link, a context and features`, () => {
+      for (const p of c.projects) {
+        expect(p.about.length).toBeGreaterThan(0);
+        expect(p.features.length).toBeGreaterThan(0);
+        expect(p.platform).toBeTruthy();
+      }
+      expect(new Set(c.projects.map((p) => p.id)).size).toBe(c.projects.length);
+    });
+
     it(`(${c.lang}) features 4 to 6 projects, never an archived one`, () => {
       const featured = c.projects.filter((p) => p.featured);
       expect(featured.length).toBeGreaterThanOrEqual(4);

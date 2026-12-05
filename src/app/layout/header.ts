@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { LucideMenu, LucideX } from '@lucide/angular';
 import { hasPosts } from '../blog/posts';
 import { contentFor } from '../content/content';
 import { PATHS } from '../content/paths';
@@ -7,7 +8,7 @@ import { Lang, PageKey } from '../content/types';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, LucideMenu, LucideX],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.html',
 })
@@ -19,8 +20,8 @@ export class Header {
   protected readonly links = computed(() => {
     const lang = this.lang();
     const keys: Exclude<PageKey, 'home'>[] = hasPosts(lang)
-      ? ['projects', 'experience', 'blog', 'setup']
-      : ['projects', 'experience', 'setup'];
+      ? ['projects', 'experience', 'blog']
+      : ['projects', 'experience'];
     return keys.map((k) => ({ href: PATHS[lang][k], label: this.ui().nav[k] }));
   });
 }

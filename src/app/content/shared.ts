@@ -1,6 +1,6 @@
 import { Experience, Project, Social, StackGroup } from './types';
 
-// Language-independent data; fr.ts / en.ts add the translated text.
+// Language-independent data; fr.ts adds the text.
 
 export const SOCIALS: Social[] = [
   { label: 'GitHub', url: 'https://github.com/king-martinien' },
@@ -10,15 +10,18 @@ export const SOCIALS: Social[] = [
 
 export const EMAIL = 'martinienfokoue@gmail.com';
 
-export type ProjectBase = Omit<Project, 'summary'>;
+export type ProjectBase = Omit<Project, 'summary' | 'about' | 'features'>;
 
+// Order = display order. Private repos have no public link: the detail page just omits the buttons.
 export const PROJECTS: ProjectBase[] = [
-  { id: 'cameroon-pharmacies', name: 'Cameroon Pharmacies', initials: 'CP', category: 'produit', stack: ['angular', 'flutter', 'firebase'], url: 'https://github.com/king-martinien', isRepo: false, year: 2025, featured: true }, // TODO_CONTENU url
-  { id: 'the-literary-review', name: 'The Literary Review', initials: 'LR', category: 'open-source', stack: ['angular', 'tailwind'], url: 'https://github.com/king-martinien/The-Literary-Review', isRepo: true, year: 2025, featured: true },
-  { id: 'vision-assurance', name: 'Vision Assurance', initials: 'VA', category: 'client', stack: ['angular', 'tailwind'], url: 'https://github.com/king-martinien', isRepo: false, year: 2025, featured: true }, // TODO_CONTENU url
-  { id: 'africa-express', name: 'Africa Express', initials: 'AE', category: 'client', stack: ['angular', 'node.js'], url: 'https://github.com/king-martinien', isRepo: false, year: 2025, featured: true }, // TODO_CONTENU url, stack
-  { id: 'monitoring', name: 'Monitoring', initials: 'MO', category: 'produit', stack: ['angular', 'java', 'grafana'], url: 'https://github.com/king-martinien', isRepo: false, year: 2026, featured: true }, // TODO_CONTENU url, stack
-  { id: 'kamer-procedures', name: 'Kamer Procédures', initials: 'KP', category: 'open-source', stack: ['.net maui', 'c#'], url: 'https://github.com/king-martinien/Kamer-procedures-.NET-MAUI', isRepo: true, year: 2025, featured: false, archive: true }, // TODO_CONTENU archive?
+  { id: 'yesdrives', name: 'YesDrives', initials: 'YD', logo: '/projects/yesdrives.png', category: 'produit', stack: ['Flutter', 'Angular', 'NestJS'], platform: 'Android, iOS, Web', year: 2026, featured: true }, // TODO_CONTENU site, année
+  { id: 'yesdrives-pro', name: 'YesDrives Pro', initials: 'YP', logo: '/projects/yesdrives.png', category: 'produit', stack: ['Flutter', 'NestJS'], platform: 'Android, iOS', year: 2026, featured: true }, // TODO_CONTENU site, stack, année
+  { id: 'zowia', name: 'Zowia', initials: 'ZW', logo: '/projects/zowia.png', category: 'produit', stack: ['Flutter', 'NestJS', 'PostgreSQL'], platform: 'Android, iOS', year: 2026, featured: true }, // TODO_CONTENU site
+  { id: 'braidsbook', name: 'BraidsBook', initials: 'BB', logo: '/projects/braidsbook.png', category: 'produit', stack: ['Angular', 'Tailwind CSS'], site: 'https://braidsbook.com', platform: 'Web', year: 2025, featured: true }, // TODO_CONTENU année
+  { id: 'idieze', name: 'iDieze', initials: 'iD', logo: '/projects/idieze.png', category: 'client', stack: ['Angular'], site: 'https://i-dieze.vercel.app', platform: 'Web', year: 2022, featured: true }, // TODO_CONTENU catégorie, stack
+  { id: 'cameroon-pharmacies', name: 'Cameroon Pharmacies', initials: 'CP', category: 'produit', stack: ['Angular', 'Flutter', 'Firebase'], platform: 'Web, Android, iOS', year: 2025, featured: false },
+  { id: 'the-literary-review', name: 'The Literary Review', initials: 'LR', category: 'open-source', stack: ['Angular', 'Tailwind CSS'], site: 'https://tlr.martinienfokoue.me', repo: 'https://github.com/king-martinien/The-Literary-Review', platform: 'Web', year: 2025, featured: false },
+  { id: 'kamer-procedures', name: 'Kamer Procédures', initials: 'KP', category: 'open-source', stack: ['.NET MAUI', 'C#'], repo: 'https://github.com/king-martinien/Kamer-procedures-.NET-MAUI', platform: 'Android, iOS', year: 2025, featured: false, archive: true },
 ];
 
 export type ExperienceBase = Omit<Experience, 'summary' | 'role'>;
@@ -36,20 +39,3 @@ export const STACK_ITEMS: StackGroup['items'][] = [
   ['Node.js', 'Java', 'MySQL', 'Redis'],
   ['Docker', 'GitHub Actions', 'Firebase'],
 ];
-
-export const SETUP_ITEMS = {
-  workstation: [
-    { name: 'MacBook Pro', url: 'https://www.apple.com/macbook-pro/' }, // TODO_CONTENU
-    { name: 'Écran 27"', url: 'https://www.dell.com' }, // TODO_CONTENU
-  ],
-  dev: [
-    { name: 'WebStorm', url: 'https://www.jetbrains.com/webstorm/' }, // TODO_CONTENU
-    { name: 'VS Code', url: 'https://code.visualstudio.com' }, // TODO_CONTENU
-    { name: 'Claude Code', url: 'https://claude.com/claude-code' }, // TODO_CONTENU
-    { name: 'Docker', url: 'https://www.docker.com' },
-  ],
-  design: [
-    { name: 'Figma', url: 'https://www.figma.com' }, // TODO_CONTENU
-    { name: 'GSAP', url: 'https://gsap.com' },
-  ],
-};

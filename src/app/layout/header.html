@@ -3,11 +3,16 @@
 
   <button
     type="button"
-    class="rounded-md border border-edge px-3 py-1 text-muted md:hidden"
+    class="flex items-center gap-1.5 rounded-md border border-edge px-3 py-1 text-muted md:hidden"
     aria-controls="site-nav"
     [attr.aria-expanded]="open()"
     (click)="open.set(!open())"
   >
+    @if (open()) {
+      <svg lucideX size="16" aria-hidden="true"></svg>
+    } @else {
+      <svg lucideMenu size="16" aria-hidden="true"></svg>
+    }
     {{ ui().menu }}
   </button>
 

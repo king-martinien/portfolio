@@ -9,14 +9,13 @@ import { HomePage } from './home/home-page';
 import { Layout } from './layout/layout';
 import { NotFoundPage } from './not-found/not-found-page';
 import { ProjectsPage } from './projects/projects-page';
-import { SetupPage } from './setup/setup-page';
+import { ProjectDetailPage } from './projects/project-detail-page';
 
 const PAGES: Record<PageKey, Type<unknown>> = {
   home: HomePage,
   projects: ProjectsPage,
   experience: ExperiencePage,
   blog: BlogPage,
-  setup: SetupPage,
 };
 
 export const routes: Routes = [
@@ -31,6 +30,7 @@ export const routes: Routes = [
         component: PAGES[page],
         data: { page },
       })),
+      { path: 'projets/:id', component: ProjectDetailPage, data: { page: 'projects' } },
       { path: 'blog/:slug', component: PostPage, data: { page: 'blog' } },
       { path: '404', component: NotFoundPage },
       { path: '**', component: NotFoundPage },

@@ -19,12 +19,21 @@ describe('HomePage', () => {
     expect(h1).toContain('web & mobile');
   });
 
-  it('offers contact, CV download and social links', async () => {
+  it('offers contact and social links with their icons', async () => {
     const el = await render();
-    expect(el.querySelector('a[href="mailto:martinienfokoue@gmail.com"]')).not.toBeNull();
-    const cv = el.querySelector('a[download]')!;
-    expect(cv.getAttribute('href')).toBe('/cv-martinien-fokoue.pdf');
-    expect(el.querySelector('a[aria-label="GitHub"]')).not.toBeNull();
+    expect(el.querySelector('a[href="mailto:martinienfokoue@gmail.com"] svg')).not.toBeNull();
+    for (const label of ['GitHub', 'LinkedIn', 'X']) {
+      expect(el.querySelector(`a[aria-label="${label}"] svg`)).not.toBeNull();
+    }
+  });
+
+  it('hides the CV button while there is no CV file', async () => {
+    expect((await render()).querySelector('a[download]')).toBeNull();
+  });
+
+  it('shows tech logos in the stack', async () => {
+    const el = await render();
+    expect(el.querySelector('[data-stack-group] svg')).not.toBeNull();
   });
 
   it('renders the 4 stats with their final values', async () => {

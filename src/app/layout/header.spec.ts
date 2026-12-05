@@ -21,7 +21,7 @@ describe('Header', () => {
   it('shows the page links with translated labels', async () => {
     const el = (await render('fr')).nativeElement as HTMLElement;
     const hrefs = [...el.querySelectorAll('#site-nav a')].map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/projets', '/parcours', '/setup']);
+    expect(hrefs).toEqual(['/projets', '/parcours']);
     expect(el.querySelector('#site-nav')!.textContent).toContain('parcours');
   });
 
@@ -34,6 +34,7 @@ describe('Header', () => {
     const fixture = await render('fr');
     const button = (fixture.nativeElement as HTMLElement).querySelector('button[aria-controls="site-nav"]') as HTMLButtonElement;
     expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(button.querySelector('svg')).not.toBeNull();
     button.click();
     await fixture.whenStable();
     expect(button.getAttribute('aria-expanded')).toBe('true');

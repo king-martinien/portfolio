@@ -1,6 +1,6 @@
 import { DOCUMENT, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { PATHS, postPath } from '../content/paths';
+import { PATHS, postPath, projectPath } from '../content/paths';
 import { PageKey } from '../content/types';
 
 export const SITE_URL = 'https://martinienfokoue.me';
@@ -10,6 +10,7 @@ export interface SeoOptions {
   title: string;
   description: string;
   slug?: string;
+  projectId?: string;
   type?: 'website' | 'article';
 }
 
@@ -22,7 +23,8 @@ export function injectSeo(): (o: SeoOptions) => void {
 }
 
 function applySeo(doc: Document, meta: Meta, title: Title, o: SeoOptions): void {
-  const path = o.page === '404' ? '/404' : o.slug ? postPath('fr', o.slug) : PATHS.fr[o.page];
+  const path =
+    o.page === '404' ? '/404' : o.slug ? postPath('fr', o.slug) : o.projectId ? projectPath('fr', o.projectId) : PATHS.fr[o.page];
   const url = SITE_URL + (path === '/' ? '' : path);
 
   title.setTitle(`${o.title} — Martinien Fokoue`);

@@ -13,9 +13,9 @@ import { ExperienceList } from './experience-list';
       <p class="font-mono text-xs tracking-wider text-accent-soft">$ git log --oneline</p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight">{{ c().ui.experiencePageTitle }}</h1>
       <div class="mt-8"><app-experience-list [items]="c().experiences" [lang]="lang()" [detailed]="true" /></div>
-      <a [href]="c().profile.cvUrl" download class="mt-8 inline-block rounded-full border border-edge px-4 py-2 text-sm hover:border-accent"
-        >{{ c().ui.downloadCv }} ↓</a
-      >
+      @if (c().profile.cvUrl; as cv) {
+        <a [href]="cv" download class="mt-8 inline-block rounded-full border border-edge px-4 py-2 text-sm hover:border-accent">{{ c().ui.downloadCv }} ↓</a>
+      }
     </div>
   `,
 })

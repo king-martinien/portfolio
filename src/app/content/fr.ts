@@ -1,13 +1,56 @@
-import { EMAIL, EXPERIENCES, PROJECTS, SETUP_ITEMS, SOCIALS, STACK_ITEMS } from './shared';
+import { EMAIL, EXPERIENCES, PROJECTS, SOCIALS, STACK_ITEMS } from './shared';
 import { SiteContent } from './types';
 
 const SUMMARIES: Record<string, string> = {
+  yesdrives: "L'application YesDrives, avec son back-office d'administration et son API.", // TODO_CONTENU
+  'yesdrives-pro': "L'application dédiée aux professionnels de YesDrives.", // TODO_CONTENU
+  zowia: 'Application mobile géolocalisée, de l’API à l’app Android et iOS.', // TODO_CONTENU
+  braidsbook: 'Trouver la coiffeuse qui vous correspond, et réserver.',
+  idieze: 'Plateforme web iDieze.', // TODO_CONTENU
   'cameroon-pharmacies': 'Trouver la pharmacie de garde la plus proche, sur web et mobile.',
   'the-literary-review': 'Magazine littéraire : interviews, articles et une lecture soignée.',
-  'vision-assurance': "Site institutionnel d'une compagnie d'assurance.", // TODO_CONTENU
-  'africa-express': "Plateforme web d'une entreprise de logistique.", // TODO_CONTENU
-  monitoring: 'Supervision de services : disponibilité, alertes et tableaux de bord.', // TODO_CONTENU
   'kamer-procedures': 'Les démarches administratives camerounaises dans une appli mobile.',
+};
+
+// shortcut: about/features are placeholders written from the repos, replace with the real story of each project.
+const DETAILS: Record<string, { about: string[]; features: string[] }> = {
+  yesdrives: {
+    about: [
+      'YesDrives regroupe une application mobile Flutter, un back-office Angular et une API NestJS, développés et déployés de bout en bout.', // TODO_CONTENU
+    ],
+    features: ['Application mobile Android et iOS', "Back-office d'administration", 'Codes promo et règles de remise', 'API NestJS déployée sur mon VPS'], // TODO_CONTENU
+  },
+  'yesdrives-pro': {
+    about: ["La version de YesDrives pensée pour les professionnels."], // TODO_CONTENU
+    features: ['Application mobile dédiée', 'Partage de la même API que YesDrives'], // TODO_CONTENU
+  },
+  zowia: {
+    about: ['Zowia est une application mobile Flutter adossée à une API NestJS et une base PostgreSQL / PostGIS pour les données géolocalisées.'], // TODO_CONTENU
+    features: ['Application Android et iOS', 'Recherche géolocalisée (PostGIS)', 'API NestJS'], // TODO_CONTENU
+  },
+  braidsbook: {
+    about: ['BraidsBook aide à trouver la coiffeuse qui vous correspond : profils, réalisations et prise de rendez-vous.'], // TODO_CONTENU
+    features: ['Recherche de coiffeuses', 'Profils et réalisations', 'Réservation en ligne'], // TODO_CONTENU
+  },
+  idieze: {
+    about: ['Plateforme web développée pour iDieze.'], // TODO_CONTENU
+    features: ['Site responsive', 'Version multilingue'], // TODO_CONTENU
+  },
+  'cameroon-pharmacies': {
+    about: [
+      'Au Cameroun, trouver une pharmacie de garde ouverte la nuit ou le week-end relève souvent du bouche-à-oreille. Cameroon Pharmacies centralise ces informations.', // TODO_CONTENU
+      "L'application web est construite avec Angular, l'application mobile avec Flutter, et les données passent par Firebase.",
+    ],
+    features: ['Pharmacies les plus proches selon la position', 'Pharmacies de garde', 'Itinéraire et appel en un geste'], // TODO_CONTENU
+  },
+  'the-literary-review': {
+    about: ["Un magazine littéraire en ligne pensé pour la lecture : interviews d'auteurs, articles de fond et une typographie soignée.", 'Le projet est open source, construit avec Angular et Tailwind CSS.'],
+    features: ['Interviews et articles de fond', 'Mise en page centrée sur la lecture', 'Code source ouvert'],
+  },
+  'kamer-procedures': {
+    about: ['Les démarches administratives camerounaises (pièces, coûts, délais) regroupées dans une application mobile .NET MAUI.'],
+    features: ['Fiches démarche détaillées', 'Liste des pièces à fournir'], // TODO_CONTENU
+  },
 };
 
 const ROLES = ['Lead front-end pour des PME et des associations', 'Développeur fullstack', 'Intégration Angular', 'Sites vitrines']; // TODO_CONTENU
@@ -28,7 +71,7 @@ export const FR: SiteContent = {
     headlineTail: 'depuis Douala.',
     intro: "Angular, Vue et Flutter côté interface ; Node et Java derrière. Des sites clients aux applis métier, du design au déploiement.",
     email: EMAIL,
-    cvUrl: '/cv-martinien-fokoue.pdf', // TODO_CONTENU fichier PDF
+    // cvUrl: '/cv-martinien-fokoue.pdf', // TODO_CONTENU : déposer le PDF dans public/ puis décommenter
     location: 'Douala, Cameroun',
   },
   socials: SOCIALS,
@@ -38,16 +81,11 @@ export const FR: SiteContent = {
     { value: 15, suffix: '+', label: 'clients & associations' }, // TODO_CONTENU
     { value: 3, label: 'plateformes : web, mobile, API' },
   ],
-  projects: PROJECTS.map((p) => ({ ...p, summary: SUMMARIES[p.id] })),
+  projects: PROJECTS.map((p) => ({ ...p, summary: SUMMARIES[p.id], ...DETAILS[p.id] })),
   experiences: EXPERIENCES.map((e, i) => ({ ...e, role: ROLES[i], summary: EXP_SUMMARIES[i] })),
   stack: ['Front', 'Mobile', 'Back', 'Ops'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
-  setup: [
-    { label: 'Poste de travail', items: SETUP_ITEMS.workstation.map((i) => ({ ...i, usage: 'Mon outil de tous les jours.' })) }, // TODO_CONTENU
-    { label: 'Développement', items: SETUP_ITEMS.dev.map((i) => ({ ...i, usage: 'Pour coder, tester et déployer.' })) }, // TODO_CONTENU
-    { label: 'Design & animation', items: SETUP_ITEMS.design.map((i) => ({ ...i, usage: 'Maquettes et animations.' })) }, // TODO_CONTENU
-  ],
   ui: {
-    nav: { projects: 'projets', experience: 'parcours', blog: 'blog', setup: 'setup' },
+    nav: { projects: 'projets', experience: 'parcours', blog: 'blog' },
     contact: 'Me contacter',
     downloadCv: 'Télécharger le CV',
     kickers: { projects: '01 / réalisations', experience: '02 / parcours', stack: '03 / stack', blog: '04 / articles' },
@@ -63,11 +101,22 @@ export const FR: SiteContent = {
     noPosts: 'Aucun article pour le moment.',
     notFound: "Cette page n'existe pas.",
     backHome: "Retour à l'accueil",
-    setupTitle: 'Mon setup',
     blogTitle: 'Articles',
     experiencePageTitle: 'Mon parcours',
     projectsPageTitle: "Ce que j'ai construit",
     since: 'depuis',
+    projectDetail: {
+      back: 'Tous les projets',
+      about: '# contexte',
+      features: '# ce que ça fait',
+      stack: '# stack',
+      infos: '# infos',
+      platform: 'Plateforme',
+      year: 'Année',
+      category: 'Type',
+      visit: 'Voir le site',
+      code: 'Voir le code',
+    },
     menu: 'Menu',
   },
 };

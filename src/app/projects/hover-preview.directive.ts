@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, DOCUMENT, inject, input } from '@angular/core';
-import { gsapLoader } from '../motion/motion';
+import { gsapLoader, motionAllowed } from '../motion/motion';
 
 /** Desktop-only screenshot that follows the cursor while hovering a project row. */
 @Directive({
@@ -19,16 +19,18 @@ export class HoverPreview {
   protected async show(e: MouseEvent): Promise<void> {
     const src = this.appHoverPreview();
     const win = this.doc.defaultView;
-    if (!src || typeof win?.matchMedia !== 'function' || !win.matchMedia('(hover: hover)').matches) return;
+    // Decorative and motion-only: skipped on touch screens and under reduced motion.
+    if (!src || !win || !motionAllowed(win) || !win.matchMedia('(hover: hover)').matches) return;
     const img = this.doc.createElement('img');
     Object.assign(img, { src, alt: '' });
     img.setAttribute('aria-hidden', 'true');
     img.dataset['preview'] = '';
     img.className = 'pointer-events-none fixed left-0 top-0 z-50 w-60 rounded-lg border border-edge shadow-2xl';
+    img.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 60}px)`; // no corner flash while GSAP loads
     this.doc.body.appendChild(img);
     this.img = img;
-    const gsap = await gsapLoader.load();
-    if (this.img !== img) return;
+    const gsap = await gsapLoader.load().catch(() => undefined); // stale chunk after a deploy: keep the static preview
+    if (!gsap || this.img !== img) return;
     const x = gsap.quickTo(img, 'x', { duration: 0.35, ease: 'power3' });
     const y = gsap.quickTo(img, 'y', { duration: 0.35, ease: 'power3' });
     gsap.set(img, { x: e.clientX + 24, y: e.clientY - 60 });

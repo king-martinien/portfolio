@@ -21,10 +21,10 @@ describe('injectSeo', () => {
 
   it('keeps a single canonical when called twice', () => {
     apply({ page: 'home', title: 'A', description: 'a' });
-    apply({ page: 'setup', title: 'B', description: 'b' });
+    apply({ page: 'experience', title: 'B', description: 'b' });
     const links = head().querySelectorAll('link[rel="canonical"]');
     expect(links.length).toBe(1);
-    expect(links[0].getAttribute('href')).toBe('https://martinienfokoue.me/setup');
+    expect(links[0].getAttribute('href')).toBe('https://martinienfokoue.me/parcours');
   });
 
   it('builds post canonicals from the slug', () => {
@@ -38,5 +38,12 @@ describe('injectSeo', () => {
     expect(head().querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('noindex');
     apply({ page: 'home', title: 'A', description: 'a' });
     expect(head().querySelector('meta[name="robots"]')).toBeNull();
+  });
+});
+
+describe('injectSeo for project pages', () => {
+  it('builds the canonical from the project id', () => {
+    TestBed.runInInjectionContext(() => injectSeo())({ page: 'projects', projectId: 'zowia', title: 'Zowia', description: 'd' });
+    expect(TestBed.inject(DOCUMENT).head.querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://martinienfokoue.me/projets/zowia');
   });
 });
