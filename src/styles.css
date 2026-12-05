@@ -22,3 +22,34 @@ html {
   font-family: var(--font-sans);
   color-scheme: dark;
 }
+
+/* Motion: content is only hidden once the browser opted in (html.motion-ok), never in SSR HTML. */
+[appReveal] {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.motion-ok [appReveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.running-dot {
+  position: relative;
+}
+/* Compositor-only pulse (transform/opacity) so the one looping animation stays cheap. */
+.running-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--color-running);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .running-dot::after {
+    animation: running-pulse 2s ease-out infinite;
+  }
+}
+@keyframes running-pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
