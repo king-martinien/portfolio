@@ -29,10 +29,10 @@ export const PROJECTS: ProjectBase[] = [
 export type ExperienceBase = Omit<Experience, 'summary' | 'role'>;
 
 export const EXPERIENCES: ExperienceBase[] = [
-  { start: 2024, company: 'Freelance', kind: 'freelance', stack: ['angular', 'vue', 'flutter'], current: true }, // TODO_CONTENU
-  { start: 2022, end: 2024, company: 'Entreprise X', kind: 'entreprise', stack: ['angular', 'java'] }, // TODO_CONTENU
-  { start: 2021, end: 2022, company: 'Client Y', kind: 'mission', stack: ['angular'] }, // TODO_CONTENU
-  { start: 2019, end: 2021, company: 'Indépendant', kind: 'freelance', stack: ['html', 'css', 'javascript'] }, // TODO_CONTENU
+  { start: 2024, company: 'Freelance', kind: 'freelance', stack: ['Angular', 'Vue', 'Flutter'], current: true }, // TODO_CONTENU
+  { start: 2022, end: 2024, company: 'Entreprise X', kind: 'entreprise', stack: ['Angular', 'Java'] }, // TODO_CONTENU
+  { start: 2021, end: 2022, company: 'Client Y', kind: 'mission', stack: ['Angular'] }, // TODO_CONTENU
+  { start: 2019, end: 2021, company: 'Indépendant', kind: 'freelance', stack: ['HTML', 'CSS', 'JavaScript'] }, // TODO_CONTENU
 ];
 
 export const STACK_ITEMS: StackGroup['items'][] = [

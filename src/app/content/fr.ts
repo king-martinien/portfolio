@@ -99,7 +99,9 @@ export const FR: SiteContent = {
   projects: PROJECTS.map((p) => ({ ...p, summary: SUMMARIES[p.id], ...DETAILS[p.id] })),
   experiences: EXPERIENCES.map((e, i) => ({ ...e, role: ROLES[i], summary: EXP_SUMMARIES[i] })),
   education: [
-    { school: 'Polytechnique de Douala', degree: 'Master professionnel' }, // TODO_CONTENU : années, spécialité, formations précédentes
+    { school: 'Polytechnique de Douala (ENSPD)', degree: 'Master professionnel', logo: '/schools/enspd.png' }, // TODO_CONTENU : années, spécialité
+    { school: 'IUT de Douala', degree: 'Licence professionnelle', logo: '/schools/iut-douala.png' }, // TODO_CONTENU : années, spécialité
+    { school: 'IUT de Douala', degree: 'DUT', logo: '/schools/iut-douala.png' }, // TODO_CONTENU : années, spécialité
   ],
   stack: ['Front', 'Mobile', 'Back', 'Ops & outils'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
   ui: {
@@ -124,6 +126,10 @@ export const FR: SiteContent = {
     experiencePageTitle: 'Mon parcours',
     educationTitle: 'Formation',
     projectsPageTitle: "Ce que j'ai construit",
+    projectsIntro: "Des produits que j'ai lancés, des applications livrées pour des clients et quelques projets open source. Chacun a sa page : le contexte, ce qu'il fait et la stack.",
+    experienceIntro: "Freelance, entreprises et missions : les équipes et les projets qui m'ont appris à livrer, du premier site vitrine aux applications métier.",
+    experienceCount: 'expériences',
+    allKinds: 'tout',
     since: 'depuis',
     seeFullPath: 'Voir tout le parcours',
     findMe: 'Ailleurs sur le web',

@@ -35,9 +35,11 @@ export interface Experience {
   summary: string;
   stack: string[];
   current?: boolean;
+  logo?: string;
 }
 
 export interface Education {
+  logo?: string;
   start?: number;
   end?: number;
   school: string;
@@ -93,6 +95,10 @@ export interface UiStrings {
   experiencePageTitle: string;
   educationTitle: string;
   projectsPageTitle: string;
+  projectsIntro: string;
+  experienceIntro: string;
+  experienceCount: string;
+  allKinds: string;
   since: string;
   seeFullPath: string;
   findMe: string;

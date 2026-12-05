@@ -68,13 +68,18 @@
           <svg lucideGraduationCap size="18" aria-hidden="true" class="text-accent-soft"></svg><span class="trim">{{ c.ui.educationTitle }}</span>
         </h2>
         <ul class="mt-3 text-sm">
-          @for (e of c.education; track e.school + e.start) {
-            <li class="border-b border-line py-3 last:border-0">
-              <p><b>{{ e.school }}</b></p>
-              <p class="text-muted">{{ e.degree }}</p>
-              @if (e.start) {
-                <p class="mt-0.5 font-mono text-[11px] text-muted">{{ e.start }} — {{ e.end ?? c.ui.since }}</p>
+          @for (e of c.education; track e.school + e.degree) {
+            <li class="flex items-center gap-3 border-b border-line py-3 last:border-0">
+              @if (e.logo; as logo) {
+                <img [src]="logo" alt="" width="36" height="36" loading="lazy" class="size-9 flex-none rounded-lg bg-white object-contain p-0.5" />
               }
+              <div>
+                <p><b>{{ e.degree }}</b></p>
+                <p class="text-muted">{{ e.school }}</p>
+                @if (e.start) {
+                  <p class="mt-0.5 font-mono text-[11px] text-muted">{{ e.start }} — {{ e.end ?? c.ui.since }}</p>
+                }
+              </div>
             </li>
           }
         </ul>

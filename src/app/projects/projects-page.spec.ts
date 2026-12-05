@@ -30,6 +30,15 @@ describe('ProjectsPage', () => {
     await fixture.whenStable();
     expect(pill.getAttribute('aria-pressed')).toBe('true');
     const clients = contentFor('fr').projects.filter((p) => p.category === 'client').length;
-    expect(el.querySelectorAll('app-project-row').length).toBe(clients);
+    expect(el.querySelectorAll('app-project-card').length).toBe(clients);
+  });
+
+  it('shows every project as a card in a grid', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(ProjectsPage);
+    fixture.componentRef.setInput('lang', 'fr');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('app-project-card').length).toBe(contentFor('fr').projects.length);
   });
 });
