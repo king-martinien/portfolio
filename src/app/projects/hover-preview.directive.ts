@@ -1,5 +1,5 @@
 import { DestroyRef, Directive, DOCUMENT, inject, input } from '@angular/core';
-import { gsapLoader } from '../motion/count-up.directive';
+import { gsapLoader } from '../motion/motion';
 
 /** Desktop-only screenshot that follows the cursor while hovering a project row. */
 @Directive({

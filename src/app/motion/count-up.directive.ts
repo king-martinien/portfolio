@@ -1,10 +1,10 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject, input } from '@angular/core';
 import { motionAllowed, onFirstVisible } from './motion';
 
-// Object so tests can spy on the lazy import.
-export const gsapLoader = { load: () => import('gsap').then((m) => m.gsap) };
+const DURATION_MS = 1200;
 
 /** Shows `value + suffix` (SSR-safe); counts up from 0 once visible when motion is allowed. */
+// Plain rAF instead of GSAP: loading GSAP for this cost ~3 s of blocking time on mobile Lighthouse.
 @Directive({ selector: '[appCountUp]', host: { '[textContent]': 'text(appCountUp())' } })
 export class CountUp {
   readonly appCountUp = input.required<number>();
@@ -20,18 +20,19 @@ export class CountUp {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       if (!motionAllowed(window) || typeof IntersectionObserver === 'undefined') return;
-      destroyRef.onDestroy(
-        onFirstVisible(this.el, async () => {
-          const gsap = await gsapLoader.load();
-          const counter = { n: 0 };
-          gsap.to(counter, {
-            n: this.appCountUp(),
-            duration: 1.2,
-            ease: 'power2.out',
-            onUpdate: () => (this.el.textContent = this.text(Math.round(counter.n))),
-          });
-        }, 0.5),
-      );
+      destroyRef.onDestroy(onFirstVisible(this.el, () => this.run(), 0.5));
     });
+  }
+
+  private run(): void {
+    const target = this.appCountUp();
+    let start: number | undefined;
+    const frame = (t: number) => {
+      start ??= t;
+      const p = Math.min(1, (t - start) / DURATION_MS);
+      this.el.textContent = this.text(Math.round(target * (1 - (1 - p) ** 3)));
+      if (p < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   }
 }

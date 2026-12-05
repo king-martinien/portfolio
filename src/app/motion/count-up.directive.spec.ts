@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { CountUp, gsapLoader } from './count-up.directive';
+import { CountUp } from './count-up.directive';
 
 @Component({
   imports: [CountUp],
@@ -32,14 +32,31 @@ describe('CountUp', () => {
     expect((fixture.nativeElement as HTMLElement).textContent!.trim()).toBe('40+');
   });
 
-  it('never loads gsap and keeps the final value under reduced motion', async () => {
+  it('never animates and keeps the final value under reduced motion', async () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
-    const load = vi.spyOn(gsapLoader, 'load');
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
-    observed?.([{ isIntersecting: true }]);
-    await fixture.whenStable();
-    expect(load).not.toHaveBeenCalled();
+    expect(observed).toBeUndefined();
     expect((fixture.nativeElement as HTMLElement).textContent!.trim()).toBe('40+');
+  });
+});
+
+describe('CountUp with motion', () => {
+  beforeEach(() => vi.stubGlobal('IntersectionObserver', StubObserver));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('counts from 0 and ends on the exact value', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    frames.length = 0; // drop Angular's own scheduler frames
+    observed!([{ isIntersecting: true }]);
+    const el = fixture.nativeElement as HTMLElement;
+    frames.shift()!(0);
+    expect(el.textContent!.trim()).toBe('0+');
+    while (frames.length) frames.shift()!(5000);
+    expect(el.textContent!.trim()).toBe('40+');
   });
 });
