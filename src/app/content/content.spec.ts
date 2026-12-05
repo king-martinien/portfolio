@@ -10,24 +10,8 @@ function strings(value: unknown): string[] {
 
 describe('site content', () => {
   const fr = contentFor('fr');
-  const en = contentFor('en');
 
-  it('returns the content of the requested language', () => {
-    expect(fr.lang).toBe('fr');
-    expect(en.lang).toBe('en');
-  });
-
-  it('keeps the same projects in the same order in both languages', () => {
-    expect(en.projects.map((p) => p.id)).toEqual(fr.projects.map((p) => p.id));
-  });
-
-  it('keeps the same number of experiences, stats and stack groups', () => {
-    expect(en.experiences.length).toBe(fr.experiences.length);
-    expect(en.stats.length).toBe(fr.stats.length);
-    expect(en.stack.length).toBe(fr.stack.length);
-  });
-
-  for (const c of [fr, en] as SiteContent[]) {
+  for (const c of [fr] as SiteContent[]) {
     it(`(${c.lang}) gives every project 1-3 initials and a stack`, () => {
       for (const p of c.projects) {
         expect(p.initials.length).toBeGreaterThanOrEqual(1);

@@ -1,15 +1,13 @@
 import { PATHS, postPath } from './paths';
 
 describe('paths', () => {
-  it('maps pages to per-language URLs', () => {
-    expect(PATHS.en.projects).toBe('/en/projects');
-    expect(PATHS.fr.experience).toBe('/parcours');
+  it('maps pages to French URLs', () => {
     expect(PATHS.fr.home).toBe('/');
-    expect(PATHS.en.home).toBe('/en');
+    expect(PATHS.fr.projects).toBe('/projets');
+    expect(PATHS.fr.experience).toBe('/parcours');
   });
 
-  it('builds post URLs per language', () => {
-    expect(postPath('en', 'x')).toBe('/en/blog/x');
+  it('builds post URLs', () => {
     expect(postPath('fr', 'x')).toBe('/blog/x');
   });
 });

@@ -1,4 +1,5 @@
-export type Lang = 'fr' | 'en';
+// FR only for now; adding EN = widen this type, add en.ts and the /en routes.
+export type Lang = 'fr';
 export type PageKey = 'home' | 'projects' | 'experience' | 'blog' | 'setup';
 export type ProjectCategory = 'client' | 'produit' | 'open-source';
 

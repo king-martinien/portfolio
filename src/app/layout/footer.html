@@ -1,0 +1,22 @@
+<footer class="mx-auto max-w-3xl border-t border-line px-6 py-14">
+  <p class="text-2xl font-bold">
+    {{ content().ui.footerCta }} <span class="text-accent-soft">{{ content().ui.footerCtaHighlight }}</span>
+  </p>
+  <a class="mt-2 inline-block font-mono text-sm text-accent-soft hover:underline" [href]="'mailto:' + content().profile.email">{{
+    content().profile.email
+  }}</a>
+
+  <nav class="mt-10 flex flex-wrap gap-x-2 gap-y-1 text-sm text-muted" aria-label="Footer">
+    @for (link of links(); track link.href; let last = $last) {
+      @if (link.external) {
+        <a [href]="link.href" target="_blank" rel="noopener" class="hover:text-ink">{{ link.label }}</a>
+      } @else {
+        <a [routerLink]="link.href" class="hover:text-ink">{{ link.label }}</a>
+      }
+      @if (!last) {
+        <span data-sep aria-hidden="true">✦</span>
+      }
+    }
+  </nav>
+  <p class="mt-3 text-xs text-muted">© {{ year }} Martinien Fokoue</p>
+</footer>

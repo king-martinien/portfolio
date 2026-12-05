@@ -1,0 +1,26 @@
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { hasPosts } from '../blog/posts';
+import { contentFor } from '../content/content';
+import { PATHS } from '../content/paths';
+import { Lang, PageKey } from '../content/types';
+
+@Component({
+  selector: 'app-header',
+  imports: [RouterLink, RouterLinkActive],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './header.html',
+})
+export class Header {
+  readonly lang = input.required<Lang>();
+  protected readonly open = signal(false);
+  protected readonly ui = computed(() => contentFor(this.lang()).ui);
+  protected readonly home = computed(() => PATHS[this.lang()].home);
+  protected readonly links = computed(() => {
+    const lang = this.lang();
+    const keys: Exclude<PageKey, 'home'>[] = hasPosts(lang)
+      ? ['projects', 'experience', 'blog', 'setup']
+      : ['projects', 'experience', 'setup'];
+    return keys.map((k) => ({ href: PATHS[lang][k], label: this.ui().nav[k] }));
+  });
+}

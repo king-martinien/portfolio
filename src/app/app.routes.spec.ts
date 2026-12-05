@@ -10,11 +10,6 @@ describe('language routing', () => {
     });
   });
 
-  it('serves /en/projects in English', async () => {
-    const harness = await RouterTestingHarness.create('/en/projects');
-    expect(harness.routeNativeElement?.textContent).toContain('en:projects');
-  });
-
   it('serves /parcours in French', async () => {
     const harness = await RouterTestingHarness.create('/parcours');
     expect(harness.routeNativeElement?.textContent).toContain('fr:experience');
@@ -23,5 +18,20 @@ describe('language routing', () => {
   it('serves / as the French home', async () => {
     const harness = await RouterTestingHarness.create('/');
     expect(harness.routeNativeElement?.textContent).toContain('fr:home');
+  });
+});
+
+describe('layout', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter(routes, withComponentInputBinding(), withRouterConfig({ paramsInheritanceStrategy: 'always' }))],
+    });
+  });
+
+  it('starts with a skip link to the main content', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const first = harness.routeNativeElement!.querySelector('a');
+    expect(first!.getAttribute('href')).toBe('#main');
+    expect(harness.routeNativeElement!.querySelector('main#main')).not.toBeNull();
   });
 });
