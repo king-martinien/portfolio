@@ -13,7 +13,8 @@
     "prebuild": "npm run posts",
     "pretest": "npm run posts",
     "test:scripts": "node --test 'scripts/*.test.mjs'",
-    "postbuild": "node scripts/sitemap.mjs"
+    "postbuild": "node scripts/sitemap.mjs",
+    "check:content": "node scripts/check-placeholders.mjs"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
