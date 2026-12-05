@@ -112,3 +112,18 @@ describe('HomePage', () => {
     expect(text).not.toContain('Projets à la une');
   });
 });
+
+describe('HomePage SEO', () => {
+  it('describes him as a Person with his schools and networks', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const f = TestBed.createComponent(HomePage);
+    f.componentRef.setInput('lang', 'fr');
+    await f.whenStable();
+    const ld = JSON.parse(document.head.querySelector('script[type="application/ld+json"]')!.textContent!);
+    expect(ld['@type']).toBe('Person');
+    expect(ld.name).toBe('Martinien FOKOUE');
+    expect(ld.jobTitle).toContain('Ingénieur logiciel');
+    expect(ld.sameAs).toContain('https://github.com/king-martinien');
+    expect(ld.alumniOf.map((s: { name: string }) => s.name)).toContain('Polytechnique de Douala (ENSPD)');
+  });
+});

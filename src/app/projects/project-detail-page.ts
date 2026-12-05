@@ -4,7 +4,7 @@ import { LucideArrowLeft, LucideCheck, LucideCode, LucideExternalLink } from '@l
 import { contentFor } from '../content/content';
 import { PATHS } from '../content/paths';
 import { Lang } from '../content/types';
-import { injectSeo } from '../seo/seo';
+import { injectSeo, SITE_URL } from '../seo/seo';
 import { TechLogo } from '../shared/tech-logo';
 import { ProjectLogo } from './project-logo';
 import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
@@ -32,7 +32,24 @@ export class ProjectDetailPage {
       const p = this.project();
       seo(
         p
-          ? { page: 'projects', projectId: p.id, title: p.name, description: p.summary }
+          ? {
+              page: 'projects',
+              projectId: p.id,
+              title: p.name,
+              description: p.summary,
+              // Link previews ignore SVG: those fall back to the site card.
+              image: p.logo && !p.logo.endsWith('.svg') ? { url: p.logo, alt: `Logo ${p.name}`, square: true } : undefined,
+              jsonLd: {
+                '@type': 'SoftwareApplication',
+                name: p.name,
+                description: p.summary,
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: p.platform,
+                ...(p.site ? { url: p.site } : {}),
+                ...(p.logo ? { image: SITE_URL + p.logo } : {}),
+                author: { '@type': 'Person', name: 'Martinien FOKOUE', url: SITE_URL },
+              },
+            }
           : { page: '404', title: 'Page introuvable', description: this.ui().notFound },
       );
     });

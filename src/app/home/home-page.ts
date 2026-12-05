@@ -6,7 +6,7 @@ import { BlogSection } from '../blog/blog-section';
 import { postsFor } from '../blog/posts';
 import { contentFor } from '../content/content';
 import { Lang } from '../content/types';
-import { injectSeo } from '../seo/seo';
+import { injectSeo, SITE_URL } from '../seo/seo';
 import { ExperienceList } from '../experience/experience-list';
 import { CountUp } from '../motion/count-up.directive';
 import { Reveal } from '../motion/reveal.directive';
@@ -32,10 +32,23 @@ export class HomePage {
   protected readonly posts = computed(() => postsFor(this.lang()));
 
   constructor() {
+    const c = contentFor('fr');
     injectSeo()({
       page: 'home',
-      title: 'Ingénieur logiciel web & mobile à Douala',
-      description: 'Martinien FOKOUE, ingénieur logiciel web & mobile (Angular, Vue, Flutter) basé à Douala. Projets, parcours et contact.',
+      title: 'Ingénieur logiciel et développeur fullstack à Douala',
+      description: 'Martinien FOKOUE, ingénieur logiciel et développeur fullstack à Douala : applications web et mobiles avec Angular, Vue, Flutter, NestJS et Java.',
+      jsonLd: {
+        '@type': 'Person',
+        name: c.profile.name,
+        jobTitle: 'Ingénieur logiciel et développeur fullstack',
+        url: SITE_URL,
+        image: `${SITE_URL}/me.jpg`,
+        email: `mailto:${c.profile.email}`,
+        address: { '@type': 'PostalAddress', addressLocality: 'Douala', addressCountry: 'CM' },
+        sameAs: c.socials.map((s) => s.url),
+        alumniOf: [...new Set(c.education.map((e) => e.school))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+        knowsAbout: c.stack.flatMap((g) => g.items),
+      },
     });
   }
 }

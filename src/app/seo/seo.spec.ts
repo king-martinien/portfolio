@@ -47,3 +47,36 @@ describe('injectSeo for project pages', () => {
     expect(TestBed.inject(DOCUMENT).head.querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://martinienfokoue.me/projets/zowia');
   });
 });
+
+describe('injectSeo link previews', () => {
+  const apply = (o: SeoOptions) => TestBed.runInInjectionContext(() => injectSeo())(o);
+  const metaContent = (sel: string) => head().querySelector(sel)?.getAttribute('content');
+
+  it('uses the site share image by default, as a large card', () => {
+    apply({ page: 'home', title: 'A', description: 'a' });
+    expect(metaContent('meta[property="og:image"]')).toBe('https://martinienfokoue.me/og.png');
+    expect(metaContent('meta[property="og:image:width"]')).toBe('1200');
+    expect(metaContent('meta[property="og:image:alt"]')).toBeTruthy();
+    expect(metaContent('meta[property="og:site_name"]')).toBe('Martinien FOKOUE');
+    expect(metaContent('meta[name="twitter:card"]')).toBe('summary_large_image');
+    expect(metaContent('meta[name="twitter:image"]')).toBe('https://martinienfokoue.me/og.png');
+    expect(metaContent('meta[name="twitter:creator"]')).toBe('@KingMartinien');
+  });
+
+  it('uses a square image as a small card (project logos)', () => {
+    apply({ page: 'projects', projectId: 'zowia', title: 'Zowia', description: 'd', image: { url: '/projects/zowia.png', alt: 'Logo Zowia', square: true } });
+    expect(metaContent('meta[property="og:image"]')).toBe('https://martinienfokoue.me/projects/zowia.png');
+    expect(metaContent('meta[name="twitter:card"]')).toBe('summary');
+    expect(head().querySelector('meta[property="og:image:width"]')).toBeNull();
+  });
+
+  it('writes one JSON-LD block, replaced on each page', () => {
+    apply({ page: 'home', title: 'A', description: 'a', jsonLd: { '@type': 'Person', name: 'X' } });
+    apply({ page: 'experience', title: 'B', description: 'b', jsonLd: { '@type': 'Person', name: 'Y' } });
+    const blocks = head().querySelectorAll('script[type="application/ld+json"]');
+    expect(blocks.length).toBe(1);
+    expect(JSON.parse(blocks[0].textContent!)).toEqual({ '@context': 'https://schema.org', '@type': 'Person', name: 'Y' });
+    apply({ page: 'blog', title: 'C', description: 'c' });
+    expect(head().querySelectorAll('script[type="application/ld+json"]').length).toBe(0);
+  });
+});
