@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-night: #0e0b14;
+  --color-night-2: #15101f;
+  --color-line: #1d1729;
+  --color-edge: #2c2440;
+  --color-ink: #e9e6f0;
+  --color-muted: #8b84a0;
+  --color-accent: #9D50BB;
+  --color-accent-soft: #b77be0;
+  --color-running: #3ddc84;
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  color-scheme: dark;
+}
