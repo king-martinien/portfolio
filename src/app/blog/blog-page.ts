@@ -4,6 +4,7 @@ import { contentFor } from '../content/content';
 import { postPath } from '../content/paths';
 import { postDate } from './post-date';
 import { Lang } from '../content/types';
+import { injectSeo } from '../seo/seo';
 import { postsFor } from './posts';
 
 @Component({
@@ -37,5 +38,9 @@ export class BlogPage {
   protected readonly posts = computed(() => postsFor(this.lang()));
   protected link(slug: string): string {
     return postPath(this.lang(), slug);
+  }
+
+  constructor() {
+    injectSeo()({ page: 'blog', title: 'Articles', description: 'Articles de Martinien Fokoue sur le développement web & mobile.' });
   }
 }

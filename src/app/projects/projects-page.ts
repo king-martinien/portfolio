@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { contentFor } from '../content/content';
 import { Lang } from '../content/types';
+import { injectSeo } from '../seo/seo';
 import { countByFilter, filterProjects, ProjectFilter } from './project-filter';
 import { ProjectRow } from './project-row';
 
@@ -42,4 +43,8 @@ export class ProjectsPage {
   protected readonly ui = computed(() => this.content().ui);
   protected readonly counts = computed(() => countByFilter(this.content().projects));
   protected readonly list = computed(() => filterProjects(this.content().projects, this.filter()));
+
+  constructor() {
+    injectSeo()({ page: 'projects', title: "Ce que j'ai construit", description: 'Sites clients, produits et projets open source de Martinien Fokoue.' });
+  }
 }

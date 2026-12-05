@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { contentFor } from '../content/content';
 import { Lang } from '../content/types';
+import { injectSeo } from '../seo/seo';
 import { ExperienceList } from './experience-list';
 
 @Component({
@@ -21,4 +22,8 @@ import { ExperienceList } from './experience-list';
 export class ExperiencePage {
   readonly lang = input.required<Lang>();
   protected readonly c = computed(() => contentFor(this.lang()));
+
+  constructor() {
+    injectSeo()({ page: 'experience', title: 'Mon parcours', description: 'Le parcours professionnel de Martinien Fokoue, développeur web & mobile.' });
+  }
 }

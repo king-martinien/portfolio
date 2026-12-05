@@ -4,18 +4,19 @@ import { BlogPage } from './blog/blog-page';
 import { PostPage } from './blog/post-page';
 import { PATHS } from './content/paths';
 import { PageKey } from './content/types';
-import { Layout } from './layout/layout';
 import { ExperiencePage } from './experience/experience-page';
 import { HomePage } from './home/home-page';
-import { Placeholder } from './placeholder';
+import { Layout } from './layout/layout';
+import { NotFoundPage } from './not-found/not-found-page';
 import { ProjectsPage } from './projects/projects-page';
+import { SetupPage } from './setup/setup-page';
 
 const PAGES: Record<PageKey, Type<unknown>> = {
   home: HomePage,
   projects: ProjectsPage,
   experience: ExperiencePage,
   blog: BlogPage,
-  setup: Placeholder,
+  setup: SetupPage,
 };
 
 export const routes: Routes = [
@@ -25,12 +26,14 @@ export const routes: Routes = [
     data: { lang: 'fr' },
     children: [
       ...(Object.keys(PAGES) as PageKey[]).map((page) => ({
-      path: PATHS.fr[page].slice(1),
-      pathMatch: 'full' as const,
-      component: PAGES[page],
-      data: { page },
-    })),
+        path: PATHS.fr[page].slice(1),
+        pathMatch: 'full' as const,
+        component: PAGES[page],
+        data: { page },
+      })),
       { path: 'blog/:slug', component: PostPage, data: { page: 'blog' } },
+      { path: '404', component: NotFoundPage },
+      { path: '**', component: NotFoundPage },
     ],
   },
 ];

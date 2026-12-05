@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { contentFor } from '../content/content';
 import { PATHS } from '../content/paths';
 import { postDate } from './post-date';
 import { Lang } from '../content/types';
+import { injectSeo } from '../seo/seo';
 import { findPost } from './posts';
 
 @Component({
@@ -35,4 +36,12 @@ export class PostPage {
   protected readonly ui = computed(() => contentFor(this.lang()).ui);
   protected readonly post = computed(() => findPost(this.lang(), this.slug()));
   protected readonly home = computed(() => PATHS[this.lang()].home);
+
+  constructor() {
+    const seo = injectSeo();
+    effect(() => {
+      const p = this.post();
+      seo(p ? { page: 'blog', slug: p.slug, title: p.title, description: p.summary, type: 'article' } : { page: '404', title: 'Page introuvable', description: this.ui().notFound });
+    });
+  }
 }

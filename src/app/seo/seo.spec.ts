@@ -1,0 +1,42 @@
+import { DOCUMENT } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { injectSeo, SeoOptions } from './seo';
+
+
+function head() {
+  return TestBed.inject(DOCUMENT).head;
+}
+
+describe('injectSeo', () => {
+  const apply = (o: SeoOptions) => TestBed.runInInjectionContext(() => injectSeo())(o);
+
+  it('sets title, description, canonical and Open Graph', () => {
+    apply({ page: 'projects', title: 'Projets', description: 'Desc' });
+    expect(TestBed.inject(DOCUMENT).title).toBe('Projets — Martinien Fokoue');
+    expect(head().querySelector('meta[name="description"]')!.getAttribute('content')).toBe('Desc');
+    expect(head().querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://martinienfokoue.me/projets');
+    expect(head().querySelector('meta[property="og:url"]')!.getAttribute('content')).toBe('https://martinienfokoue.me/projets');
+    expect(head().querySelector('meta[property="og:locale"]')!.getAttribute('content')).toBe('fr_FR');
+  });
+
+  it('keeps a single canonical when called twice', () => {
+    apply({ page: 'home', title: 'A', description: 'a' });
+    apply({ page: 'setup', title: 'B', description: 'b' });
+    const links = head().querySelectorAll('link[rel="canonical"]');
+    expect(links.length).toBe(1);
+    expect(links[0].getAttribute('href')).toBe('https://martinienfokoue.me/setup');
+  });
+
+  it('builds post canonicals from the slug', () => {
+    apply({ page: 'blog', slug: 'mon-article', title: 'T', description: 'd', type: 'article' });
+    expect(head().querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://martinienfokoue.me/blog/mon-article');
+    expect(head().querySelector('meta[property="og:type"]')!.getAttribute('content')).toBe('article');
+  });
+
+  it('marks the 404 page noindex and removes it otherwise', () => {
+    apply({ page: '404', title: '404', description: 'x' });
+    expect(head().querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('noindex');
+    apply({ page: 'home', title: 'A', description: 'a' });
+    expect(head().querySelector('meta[name="robots"]')).toBeNull();
+  });
+});

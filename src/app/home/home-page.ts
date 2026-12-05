@@ -3,6 +3,7 @@ import { BlogSection } from '../blog/blog-section';
 import { postsFor } from '../blog/posts';
 import { contentFor } from '../content/content';
 import { Lang } from '../content/types';
+import { injectSeo } from '../seo/seo';
 import { ExperienceList } from '../experience/experience-list';
 import { CountUp } from '../motion/count-up.directive';
 import { Reveal } from '../motion/reveal.directive';
@@ -24,4 +25,12 @@ export class HomePage {
       .map((w) => w[0])
       .join(''),
   );
+
+  constructor() {
+    injectSeo()({
+      page: 'home',
+      title: 'Développeur web & mobile à Douala',
+      description: 'Martinien Fokoue, développeur web & mobile (Angular, Vue, Flutter) basé à Douala. Projets, parcours et contact.',
+    });
+  }
 }
