@@ -1,5 +1,5 @@
 export function motionAllowed(win: Window | null): boolean {
-  return !!win && !win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return typeof win?.matchMedia === 'function' && !win.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /** Calls `cb` once when `el` first enters the viewport (browser only). */

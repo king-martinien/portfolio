@@ -1,0 +1,70 @@
+@let c = this.c();
+@let p = c.profile;
+<div class="mx-auto max-w-3xl px-6">
+  <!-- Hero -->
+  <section class="pb-14 pt-4">
+    <div
+      class="h-36 rounded-2xl md:h-44"
+      style="background: radial-gradient(circle at 22% 40%, #3b1f55, transparent 60%), radial-gradient(circle at 80% 75%, #9d50bb55, transparent 55%), #15101f"
+      aria-hidden="true"
+    ></div>
+    @if (p.avatar) {
+      <img [src]="p.avatar" alt="" width="80" height="80" class="-mt-10 ml-5 size-20 rounded-full border-4 border-night object-cover" />
+    } @else {
+      <div aria-hidden="true" class="-mt-10 ml-5 flex size-20 items-center justify-center rounded-full border-4 border-night bg-edge text-xl font-bold text-accent-soft">
+        {{ initials() }}
+      </div>
+    }
+    <p class="mt-5 font-mono text-sm text-accent-soft">&gt; whoami</p>
+    <h1 class="mt-2 text-4xl font-bold leading-[1.1] tracking-tight md:text-5xl">
+      {{ p.greeting }}<br />
+      {{ p.headlineLead }}
+      <span class="bg-gradient-to-r from-[#c48ef0] to-accent bg-clip-text text-transparent">{{ p.headlineHighlight }}</span>
+      {{ p.headlineTail }}
+    </h1>
+    <p class="mt-5 max-w-xl text-lg text-muted">{{ p.intro }}</p>
+    <div class="mt-7 flex flex-wrap items-center gap-3 text-sm">
+      <a [href]="'mailto:' + p.email" class="rounded-full bg-accent px-5 py-2.5 font-semibold text-white hover:brightness-110">{{ c.ui.contact }}</a>
+      <a [href]="p.cvUrl" download class="rounded-full border border-edge px-5 py-2.5 hover:border-accent">{{ c.ui.downloadCv }} ↓</a>
+      <span class="flex gap-4 px-1 text-muted">
+        @for (s of c.socials; track s.label) {
+          <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" class="hover:text-ink">{{ s.label }}</a>
+        }
+      </span>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="grid grid-cols-2 gap-6 border-t border-line py-10 md:grid-cols-4" aria-label="Chiffres clés">
+    @for (s of c.stats; track s.label) {
+      <div data-stat>
+        <p class="text-3xl font-bold" [appCountUp]="s.value" [appCountUpSuffix]="s.suffix ?? ''"></p>
+        <p class="mt-1 text-sm text-muted">{{ s.label }}</p>
+      </div>
+    }
+  </section>
+
+  <app-projects-section [lang]="lang()" />
+
+  <!-- Experience -->
+  <section class="border-t border-line py-16" aria-labelledby="experience-title">
+    <div appReveal>
+      <p class="font-mono text-xs tracking-wider text-accent-soft">{{ c.ui.kickers.experience }}</p>
+      <h2 id="experience-title" class="mt-2 text-2xl font-bold">{{ c.ui.experienceTitle }}</h2>
+    </div>
+    <div class="mt-6"><app-experience-list [items]="c.experiences" [lang]="lang()" /></div>
+  </section>
+
+  <!-- Stack -->
+  <section class="border-t border-line py-16" aria-labelledby="stack-title">
+    <p class="font-mono text-xs tracking-wider text-accent-soft" appReveal id="stack-title">{{ c.ui.kickers.stack }}</p>
+    <div class="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
+      @for (g of c.stack; track g.label) {
+        <div data-stack-group>
+          <p class="mb-2 font-mono text-[11px] uppercase tracking-wider text-muted">{{ g.label }}</p>
+          <p class="text-sm leading-relaxed">{{ g.items.join(' · ') }}</p>
+        </div>
+      }
+    </div>
+  </section>
+</div>

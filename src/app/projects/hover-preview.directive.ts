@@ -19,7 +19,7 @@ export class HoverPreview {
   protected async show(e: MouseEvent): Promise<void> {
     const src = this.appHoverPreview();
     const win = this.doc.defaultView;
-    if (!src || !win?.matchMedia('(hover: hover)').matches) return;
+    if (!src || typeof win?.matchMedia !== 'function' || !win.matchMedia('(hover: hover)').matches) return;
     const img = this.doc.createElement('img');
     Object.assign(img, { src, alt: '' });
     img.setAttribute('aria-hidden', 'true');

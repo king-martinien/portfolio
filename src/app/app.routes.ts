@@ -3,13 +3,15 @@ import { Routes } from '@angular/router';
 import { PATHS } from './content/paths';
 import { PageKey } from './content/types';
 import { Layout } from './layout/layout';
+import { ExperiencePage } from './experience/experience-page';
+import { HomePage } from './home/home-page';
 import { Placeholder } from './placeholder';
 import { ProjectsPage } from './projects/projects-page';
 
 const PAGES: Record<PageKey, Type<unknown>> = {
-  home: Placeholder,
+  home: HomePage,
   projects: ProjectsPage,
-  experience: Placeholder,
+  experience: ExperiencePage,
   blog: Placeholder,
   setup: Placeholder,
 };

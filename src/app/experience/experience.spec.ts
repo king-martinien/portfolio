@@ -1,0 +1,37 @@
+import { TestBed } from '@angular/core/testing';
+import { contentFor } from '../content/content';
+import { ExperienceList } from './experience-list';
+
+async function render(detailed: boolean) {
+  const fixture = TestBed.createComponent(ExperienceList);
+  fixture.componentRef.setInput('items', contentFor('fr').experiences);
+  fixture.componentRef.setInput('lang', 'fr');
+  fixture.componentRef.setInput('detailed', detailed);
+  await fixture.whenStable();
+  return fixture.nativeElement as HTMLElement;
+}
+
+describe('ExperienceList', () => {
+  it('pins the current role first with a running dot', async () => {
+    const el = await render(false);
+    const current = el.querySelector('[data-current]')!;
+    expect(current.textContent).toContain('running');
+    expect(current.querySelector('.running-dot')).not.toBeNull();
+    expect(current.textContent).toContain('depuis 2024');
+  });
+
+  it('lists past roles with a mono date range and their kind', async () => {
+    const el = await render(false);
+    const rows = el.querySelectorAll('[data-row]');
+    expect(rows.length).toBe(contentFor('fr').experiences.length - 1);
+    expect(rows[0].textContent).toContain('2022 — 2024');
+    expect(rows[0].textContent).toContain('Entreprise');
+  });
+
+  it('shows summaries only when detailed', async () => {
+    const summary = contentFor('fr').experiences[1].summary;
+    expect((await render(false)).textContent).not.toContain(summary);
+    TestBed.resetTestingModule();
+    expect((await render(true)).textContent).toContain(summary);
+  });
+});
