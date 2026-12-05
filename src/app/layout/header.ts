@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideMenu, LucideX } from '@lucide/angular';
+import { LucideArrowRight, LucideChevronDown, LucideX } from '@lucide/angular';
 import { BrandIconComponent } from '../shared/brand-icon';
 import { ThemeToggle } from '../theme/theme-toggle';
 import { socialIcon } from '../shared/brand-icons';
@@ -11,7 +11,8 @@ import { Lang, PageKey } from '../content/types';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, LucideMenu, LucideX, BrandIconComponent, ThemeToggle],
+  imports: [RouterLink, RouterLinkActive, LucideChevronDown, LucideX, LucideArrowRight, BrandIconComponent, ThemeToggle],
+  host: { '(document:keydown.escape)': 'open.set(false)' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './header.html',
 })

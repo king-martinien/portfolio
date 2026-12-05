@@ -30,10 +30,12 @@ export class Snow {
       this.on.set(true);
       // Start after the page is idle so the snow never competes with the first paint.
       const idle = win.requestIdleCallback ?? ((cb: () => void) => win.setTimeout(cb, 1200));
-      idle(() => {
+      const begin = () => idle(() => {
         const el = this.canvas()?.nativeElement;
         if (el) destroyRef.onDestroy(this.run(win, doc, el));
-      });
+      }, { timeout: 4000 });
+      if (doc.readyState === 'complete') win.setTimeout(begin, 1500);
+      else win.addEventListener('load', () => win.setTimeout(begin, 1500), { once: true });
     });
   }
 
@@ -43,17 +45,19 @@ export class Snow {
     let w = 0, h = 0, raf = 0, last = 0;
     const flakes: Flake[] = [];
     const resize = () => {
-      const dpr = Math.min(win.devicePixelRatio || 1, 2);
+      const dpr = 1; // tiny dots: full resolution buys nothing and costs a full-screen raster per frame
       w = win.innerWidth; h = win.innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    const count = Math.round(Math.min(45, w / 32));
+    const count = Math.round(Math.min(40, w / 36));
     for (let i = 0; i < count; i++) {
       flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 1.8, vy: 12 + Math.random() * 28, drift: 6 + Math.random() * 14, phase: Math.random() * 6.28 });
     }
     const frame = (t: number) => {
+      raf = win.requestAnimationFrame(frame);
+      if (t - last < 33) return; // ~30 fps is plenty for snow and halves the work
       const dt = Math.min((t - last) / 1000, 0.05);
       last = t;
       ctx.clearRect(0, 0, w, h);
@@ -68,7 +72,6 @@ export class Snow {
         ctx.arc(x, f.y, f.r, 0, 6.283);
       }
       ctx.fill();
-      raf = win.requestAnimationFrame(frame);
     };
     const start = () => { if (!raf) { last = win.performance.now(); raf = win.requestAnimationFrame(frame); } };
     const stop = () => { win.cancelAnimationFrame(raf); raf = 0; };

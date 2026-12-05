@@ -38,13 +38,30 @@ describe('Header', () => {
     expect(el.querySelector('#site-nav a[href="/blog"]')).toBeNull();
   });
 
-  it('toggles the mobile menu with aria-expanded', async () => {
+  it('opens a floating mobile menu panel and closes it', async () => {
     const fixture = await render('fr');
-    const button = (fixture.nativeElement as HTMLElement).querySelector('button[aria-controls="site-nav"]') as HTMLButtonElement;
+    const el = fixture.nativeElement as HTMLElement;
+    const button = el.querySelector('button[aria-controls="mobile-menu"]') as HTMLButtonElement;
     expect(button.getAttribute('aria-expanded')).toBe('false');
-    expect(button.querySelector('svg')).not.toBeNull();
+    expect(el.querySelector('#mobile-menu')).toBeNull();
     button.click();
     await fixture.whenStable();
     expect(button.getAttribute('aria-expanded')).toBe('true');
+    const panel = el.querySelector('#mobile-menu')!;
+    expect([...panel.querySelectorAll('nav a')].map((a) => a.getAttribute('href'))).toEqual(['/projets', '/parcours']);
+    expect(panel.querySelector('button[aria-label="Fermer le menu"]')).not.toBeNull();
+    (panel.querySelector('button[aria-label="Fermer le menu"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(el.querySelector('#mobile-menu')).toBeNull();
+  });
+
+  it('closes the mobile menu with Escape', async () => {
+    const fixture = await render('fr');
+    const el = fixture.nativeElement as HTMLElement;
+    (el.querySelector('button[aria-controls="mobile-menu"]') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await fixture.whenStable();
+    expect(el.querySelector('#mobile-menu')).toBeNull();
   });
 });

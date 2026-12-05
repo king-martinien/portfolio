@@ -5,7 +5,12 @@ const DURATION_MS = 1200;
 
 /** Shows `value + suffix` (SSR-safe); counts up from 0 once visible when motion is allowed. */
 // Plain rAF instead of GSAP: loading GSAP for this cost ~3 s of blocking time on mobile Lighthouse.
-@Directive({ selector: '[appCountUp]', host: { '[textContent]': 'text(appCountUp())' } })
+@Directive({ selector: '[appCountUp]', host: {
+    '[textContent]': 'text(appCountUp())',
+    // Fixed width (tabular digits) so the counting never re-wraps the line: no layout shift.
+    class: 'inline-block tabular-nums',
+    '[style.min-width.ch]': 'text(appCountUp()).length',
+  } })
 export class CountUp {
   readonly appCountUp = input.required<number>();
   readonly appCountUpSuffix = input('');

@@ -1,6 +1,21 @@
 @import "tailwindcss";
-@import "@fontsource-variable/space-grotesk";
-@import "@fontsource-variable/jetbrains-mono";
+
+/* Self-hosted latin subsets (French is covered), preloaded in index.html.
+   optional: never swap fonts after first paint, so the hero never jumps (CLS). */
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: optional;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 800;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2-variations");
+}
 
 @theme {
   --color-night: #18181b;

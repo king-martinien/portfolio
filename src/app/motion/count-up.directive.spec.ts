@@ -26,6 +26,14 @@ describe('CountUp', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it('reserves the width of the final value so counting never reflows the line', async () => {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const span = (fixture.nativeElement as HTMLElement).querySelector('span')!;
+    expect(span.style.minWidth).toBe('3ch');
+    expect(span.classList).toContain('tabular-nums');
+  });
+
   it('renders the final value before anything is visible', async () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
