@@ -14,10 +14,21 @@ describe('HomePage', () => {
   it('introduces himself as a software engineer and fullstack developer', async () => {
     const el = await render();
     const h1 = el.querySelector('h1')!.textContent!;
-    expect(h1).toContain('Martinien Fokoue');
+    expect(h1).toContain('Martinien FOKOUE');
     expect(h1).toContain('ingénieur logiciel');
     expect(h1).toContain('fullstack');
     expect(el.querySelector('[data-intro]')!.textContent).toContain('Polytechnique de Douala');
+    expect(h1).not.toContain('Douala');
+  });
+
+  it('keeps the intro short, with tech chips like Arthur', async () => {
+    const intro = (await render()).querySelector('[data-intro]')!;
+    expect(intro.querySelectorAll('p').length).toBe(2);
+    expect(intro.textContent).not.toContain('Écrivez-moi');
+    expect(intro.textContent).not.toContain('mes propres serveurs');
+    const chip = intro.querySelector('[data-chip]')!;
+    expect(chip.textContent).toContain('Angular');
+    expect(chip.querySelector('img')).not.toBeNull();
   });
 
   it('lists Claude among the tools', async () => {

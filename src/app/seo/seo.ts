@@ -27,7 +27,7 @@ function applySeo(doc: Document, meta: Meta, title: Title, o: SeoOptions): void 
     o.page === '404' ? '/404' : o.slug ? postPath('fr', o.slug) : o.projectId ? projectPath('fr', o.projectId) : PATHS.fr[o.page];
   const url = SITE_URL + (path === '/' ? '' : path);
 
-  title.setTitle(`${o.title} — Martinien Fokoue`);
+  title.setTitle(`${o.title} — Martinien FOKOUE`);
   meta.updateTag({ name: 'description', content: o.description });
   meta.updateTag({ property: 'og:title', content: o.title });
   meta.updateTag({ property: 'og:description', content: o.description });

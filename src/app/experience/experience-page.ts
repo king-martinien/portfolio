@@ -27,6 +27,6 @@ export class ExperiencePage {
   protected readonly initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 
   constructor() {
-    injectSeo()({ page: 'experience', title: 'Mon parcours', description: 'Le parcours professionnel et la formation de Martinien Fokoue, ingénieur logiciel web & mobile.' });
+    injectSeo()({ page: 'experience', title: 'Mon parcours', description: 'Le parcours professionnel et la formation de Martinien FOKOUE, ingénieur logiciel web & mobile.' });
   }
 }

@@ -41,6 +41,6 @@ export class BlogPage {
   }
 
   constructor() {
-    injectSeo()({ page: 'blog', title: 'Articles', description: 'Articles de Martinien Fokoue sur le développement web & mobile.' });
+    injectSeo()({ page: 'blog', title: 'Articles', description: 'Articles de Martinien FOKOUE sur le développement web & mobile.' });
   }
 }

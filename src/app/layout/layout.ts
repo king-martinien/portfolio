@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { Lang } from '../content/types';
 import { Footer } from './footer';
 import { Header } from './header';
+import { Snow } from '../season/snow';
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, Header, Footer],
+  imports: [RouterOutlet, Header, Footer, Snow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'relative isolate block' },
   template: `
@@ -22,6 +23,7 @@ import { Header } from './header';
     <app-header [lang]="lang()" />
     <main id="main"><router-outlet /></main>
     <app-footer [lang]="lang()" />
+    <app-snow />
   `,
 })
 export class Layout {

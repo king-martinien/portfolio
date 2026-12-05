@@ -17,7 +17,7 @@ import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
   template: `
     @let p = project();
     <article
-      class="group relative flex h-full flex-col rounded-2xl border border-line bg-night-2/40 p-5 transition-colors hover:border-edge hover:bg-night-2"
+      class="group relative flex h-full flex-col rounded-2xl p-5 transition-colors hover:bg-night-2/40"
       [class.opacity-60]="p.archive"
     >
       <div class="flex items-start justify-between gap-3">

@@ -77,12 +77,12 @@ const EXP_SUMMARIES = [
 export const FR: SiteContent = {
   lang: 'fr',
   profile: {
-    name: 'Martinien Fokoue',
-    headline: { before: 'Je suis ', after: ', ingénieur logiciel et développeur fullstack à Douala.' },
+    name: 'Martinien FOKOUE',
+    headline: { before: 'Je suis ', after: ', ingénieur logiciel et développeur fullstack.' },
+    // {Tech} renders as an inline chip with its logo.
     intro: [
-      "Diplômé d'un master professionnel de Polytechnique de Douala, je conçois des applications web et mobiles de bout en bout : interfaces Angular et Vue, apps Flutter, API NestJS et Java, jusqu'au déploiement sur mes propres serveurs.",
-      "Je travaille en freelance pour des entreprises et des associations, et j'ai lancé mes propres produits : YesDrives, Zowia, BraidsBook. SOS Enfants Disparus est en cours de développement.",
-      "Une mission, un poste ou juste envie d'échanger sur un projet ? Écrivez-moi, je réponds toujours.",
+      'Ingénieur logiciel spécialisé dans les applications web et mobiles, basé à Douala, au Cameroun.',
+      "Diplômé d'un master professionnel de Polytechnique de Douala, je conçois des interfaces {Angular} et {Vue}, des applications {Flutter} et des API {NestJS} et {Java}.",
     ],
     email: EMAIL,
     // cvUrl: '/cv-martinien-fokoue.pdf', // TODO_CONTENU : déposer le PDF dans public/ puis décommenter
@@ -134,7 +134,7 @@ export const FR: SiteContent = {
     seeFullPath: 'Voir tout le parcours',
     findMe: 'Ailleurs sur le web',
     explore: 'Sur le site',
-    photoAlt: 'Portrait de Martinien Fokoue',
+    photoAlt: 'Portrait de Martinien FOKOUE',
     followOn: 'Suivre sur',
     projectDetail: {
       back: 'Tous les projets',

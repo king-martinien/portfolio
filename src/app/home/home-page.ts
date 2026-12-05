@@ -26,6 +26,8 @@ export class HomePage {
   readonly lang = input.required<Lang>();
   protected readonly socialIcon = socialIcon;
   protected readonly c = computed(() => contentFor(this.lang()));
+  /** Splits "des {Angular} apps" into text and chip parts. */
+  protected readonly chips = (s: string) => s.split(/\{([^}]+)\}/).map((text, i) => ({ text, chip: i % 2 === 1 })).filter((p) => p.text);
   protected readonly experiencePath = computed(() => PATHS[this.lang()].experience);
   protected readonly posts = computed(() => postsFor(this.lang()));
 
@@ -33,7 +35,7 @@ export class HomePage {
     injectSeo()({
       page: 'home',
       title: 'Ingénieur logiciel web & mobile à Douala',
-      description: 'Martinien Fokoue, ingénieur logiciel web & mobile (Angular, Vue, Flutter) basé à Douala. Projets, parcours et contact.',
+      description: 'Martinien FOKOUE, ingénieur logiciel web & mobile (Angular, Vue, Flutter) basé à Douala. Projets, parcours et contact.',
     });
   }
 }

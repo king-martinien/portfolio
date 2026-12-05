@@ -33,6 +33,12 @@ describe('ProjectCard', () => {
     expect(el.querySelector('a[href="https://github.com/x/y"] svg')).not.toBeNull();
   });
 
+  it('has no border, only a soft hover background', async () => {
+    const card = (await render(base)).querySelector('article')!;
+    expect(card.className).not.toMatch(/(^|\s)border(\s|$)/);
+    expect(card.className).toContain('hover:bg-night-2/40');
+  });
+
   it('shows the platform when there is no public link', async () => {
     const el = await render({ ...base, site: undefined, repo: undefined, platform: 'Android, iOS' });
     expect(el.textContent).toContain('Android, iOS');

@@ -41,6 +41,6 @@ describe('Footer', () => {
 
   it('shows the copyright with the current year', async () => {
     const el = await render();
-    expect(el.textContent).toContain(`© ${new Date().getFullYear()} Martinien Fokoue`);
+    expect(el.textContent).toContain(`© ${new Date().getFullYear()} Martinien FOKOUE`);
   });
 });

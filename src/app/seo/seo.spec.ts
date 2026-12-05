@@ -12,7 +12,7 @@ describe('injectSeo', () => {
 
   it('sets title, description, canonical and Open Graph', () => {
     apply({ page: 'projects', title: 'Projets', description: 'Desc' });
-    expect(TestBed.inject(DOCUMENT).title).toBe('Projets — Martinien Fokoue');
+    expect(TestBed.inject(DOCUMENT).title).toBe('Projets — Martinien FOKOUE');
     expect(head().querySelector('meta[name="description"]')!.getAttribute('content')).toBe('Desc');
     expect(head().querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://martinienfokoue.me/projets');
     expect(head().querySelector('meta[property="og:url"]')!.getAttribute('content')).toBe('https://martinienfokoue.me/projets');

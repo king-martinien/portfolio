@@ -46,6 +46,6 @@ export class ProjectsPage {
   protected readonly list = computed(() => filterProjects(this.content().projects, this.filter()));
 
   constructor() {
-    injectSeo()({ page: 'projects', title: "Ce que j'ai construit", description: 'Sites clients, produits et projets open source de Martinien Fokoue.' });
+    injectSeo()({ page: 'projects', title: "Ce que j'ai construit", description: 'Sites clients, produits et projets open source de Martinien FOKOUE.' });
   }
 }
