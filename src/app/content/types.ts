@@ -1,0 +1,117 @@
+export type Lang = 'fr' | 'en';
+export type PageKey = 'home' | 'projects' | 'experience' | 'blog' | 'setup';
+export type ProjectCategory = 'client' | 'produit' | 'open-source';
+
+export interface Project {
+  id: string;
+  name: string;
+  initials: string;
+  logo?: string;
+  screenshot?: string;
+  category: ProjectCategory;
+  summary: string;
+  stack: string[];
+  url: string;
+  isRepo: boolean;
+  year: number;
+  featured: boolean;
+  archive?: boolean;
+}
+
+export interface Experience {
+  start: number;
+  end?: number;
+  company: string;
+  role: string;
+  kind: 'entreprise' | 'mission' | 'freelance';
+  summary: string;
+  stack: string[];
+  current?: boolean;
+}
+
+export interface Stat {
+  value: number;
+  suffix?: string;
+  label: string;
+}
+
+export interface StackGroup {
+  label: string;
+  items: string[];
+}
+
+export interface SetupItem {
+  name: string;
+  usage: string;
+  url: string;
+  icon?: string;
+}
+
+export interface SetupGroup {
+  label: string;
+  items: SetupItem[];
+}
+
+export interface Social {
+  label: 'GitHub' | 'LinkedIn' | 'X';
+  url: string;
+}
+
+export interface Post {
+  slug: string;
+  lang: Lang;
+  title: string;
+  date: string;
+  summary: string;
+  tags: string[];
+  readingMinutes: number;
+  html: string;
+}
+
+export interface UiStrings {
+  nav: Record<Exclude<PageKey, 'home'>, string>;
+  contact: string;
+  downloadCv: string;
+  kickers: { projects: string; experience: string; stack: string; blog: string };
+  projectsTitle: string;
+  projectsCmd: string;
+  experienceTitle: string;
+  seeAll: string;
+  filters: Record<'all' | ProjectCategory, string>;
+  kinds: Record<Experience['kind'], string>;
+  footerCta: string;
+  footerCtaHighlight: string;
+  minRead: string;
+  noPosts: string;
+  notFound: string;
+  backHome: string;
+  setupTitle: string;
+  blogTitle: string;
+  experiencePageTitle: string;
+  projectsPageTitle: string;
+  since: string;
+  menu: string;
+}
+
+export interface SiteContent {
+  lang: Lang;
+  profile: {
+    name: string;
+    greeting: string;
+    headlineLead: string;
+    headlineHighlight: string;
+    headlineTail: string;
+    intro: string;
+    email: string;
+    cvUrl: string;
+    avatar?: string;
+    location: string;
+  };
+  socials: Social[];
+  stats: Stat[];
+  projects: Project[];
+  experiences: Experience[];
+  stack: StackGroup[];
+  setup: SetupGroup[];
+  ui: UiStrings;
+}
