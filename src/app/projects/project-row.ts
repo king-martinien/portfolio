@@ -25,6 +25,11 @@ import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
         <span class="flex flex-wrap items-center gap-2">
           <span class="font-semibold text-ink group-hover:text-accent-soft">{{ p.name }}</span>
           <span class="rounded-full px-2 py-0.5 text-[10px]" [class]="pill()">{{ label() }}</span>
+          @if (p.wip) {
+            <span data-wip class="inline-flex items-center gap-1 rounded-full border border-edge px-2 py-0.5 font-mono text-[10px] text-muted"
+              ><span class="size-1.5 rounded-full bg-running" aria-hidden="true"></span>en cours</span
+            >
+          }
         </span>
         <span class="mt-1 block text-sm text-muted">{{ p.summary }}</span>
         <span class="mt-1.5 block font-mono text-xs text-muted">{{ p.stack.join(' · ') }}</span>

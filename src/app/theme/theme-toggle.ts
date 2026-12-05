@@ -11,7 +11,7 @@ import { LucideMoon, LucideSun } from '@lucide/angular';
       type="button"
       (click)="toggle()"
       [attr.aria-label]="light() ? 'Passer au thème sombre' : 'Passer au thème clair'"
-      class="flex size-8 items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink"
+      class="flex size-8 cursor-pointer items-center justify-center rounded-full border border-line text-muted transition-colors hover:text-ink"
     >
       <!-- Icons switch in CSS so the prerendered HTML is right for both themes. -->
       <svg lucideSun size="16" aria-hidden="true" class="light:hidden"></svg>

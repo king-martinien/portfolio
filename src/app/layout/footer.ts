@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideMail } from '@lucide/angular';
+import { LucideDot, LucideMail } from '@lucide/angular';
 import { BrandIconComponent } from '../shared/brand-icon';
 import { socialIcon } from '../shared/brand-icons';
 import { hasPosts } from '../blog/posts';
@@ -15,7 +15,7 @@ interface FooterLink {
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, LucideMail, BrandIconComponent],
+  imports: [RouterLink, LucideMail, LucideDot, BrandIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './footer.html',
 })

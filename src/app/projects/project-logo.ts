@@ -8,9 +8,9 @@ import { Project } from '../content/types';
   host: { class: 'flex-none' },
   template: `
     @if (project().logo; as logo) {
-      <img [src]="logo" alt="" [width]="size()" [height]="size()" class="rounded-[22%] object-cover" [style.width.px]="size()" [style.height.px]="size()" />
+      <img [src]="logo" alt="" [width]="size()" [height]="size()" class="object-cover" [style.width.px]="size()" [style.height.px]="size()" />
     } @else {
-      <span aria-hidden="true" class="flex items-center justify-center rounded-[22%] bg-line font-bold text-accent-soft" [style.width.px]="size()" [style.height.px]="size()">{{
+      <span aria-hidden="true" class="flex items-center justify-center rounded-lg bg-line font-bold text-accent-soft" [style.width.px]="size()" [style.height.px]="size()">{{
         project().initials
       }}</span>
     }

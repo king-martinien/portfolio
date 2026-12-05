@@ -1,7 +1,13 @@
 <footer class="mx-auto max-w-6xl border-t border-line px-6 py-14">
-  <p class="text-2xl font-bold">
-    {{ content().ui.footerCta }} <span class="text-accent-soft">{{ content().ui.footerCtaHighlight }}</span>
-  </p>
+  <div data-cta class="flex flex-col items-start justify-between gap-5 rounded-2xl border border-line bg-night-2/50 p-6 sm:flex-row sm:items-center">
+    <div>
+      <p class="text-2xl font-bold">{{ content().ui.footerCta }} <span class="text-accent-soft">{{ content().ui.footerCtaHighlight }}</span></p>
+      <p class="mt-1 text-sm text-muted">{{ content().ui.footerCtaText }}</p>
+    </div>
+    <a [href]="'mailto:' + content().profile.email" class="btn btn-primary btn-lg flex-none">
+      <svg lucideMail size="16" aria-hidden="true"></svg><span class="trim">{{ content().ui.contact }}</span>
+    </a>
+  </div>
 
   <div class="mt-10 grid gap-10 sm:grid-cols-2">
     <nav aria-labelledby="footer-explore">
@@ -10,7 +16,7 @@
         @for (link of links(); track link.href; let last = $last) {
           <a [routerLink]="link.href" class="hover:text-ink">{{ link.label }}</a>
           @if (!last) {
-            <span data-sep aria-hidden="true">✦</span>
+            <svg data-sep lucideDot size="16" aria-hidden="true" class="self-center"></svg>
           }
         }
       </p>

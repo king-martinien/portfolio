@@ -7,6 +7,8 @@ const SUMMARIES: Record<string, string> = {
   zowia: 'Application mobile géolocalisée, de l’API à l’app Android et iOS.', // TODO_CONTENU
   braidsbook: 'Trouver la coiffeuse qui vous correspond, et réserver.',
   idieze: 'Plateforme web iDieze.', // TODO_CONTENU
+  'sos-enfants-disparus': 'Plateforme de signalement et de recherche des enfants disparus : app mobile, site public et back-office.',
+  mawanda: 'Mawanda.', // TODO_CONTENU
   'cameroon-pharmacies': 'Trouver la pharmacie de garde la plus proche, sur web et mobile.',
   'the-literary-review': 'Magazine littéraire : interviews, articles et une lecture soignée.',
   'kamer-procedures': 'Les démarches administratives camerounaises dans une appli mobile.',
@@ -35,6 +37,17 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
   idieze: {
     about: ['Plateforme web développée pour iDieze.'], // TODO_CONTENU
     features: ['Site responsive', 'Version multilingue'], // TODO_CONTENU
+  },
+  'sos-enfants-disparus': {
+    about: [
+      "SOS Enfants Disparus permet de signaler la disparition d'un enfant, de diffuser l'alerte et de coordonner les recherches. Le projet est en cours de développement.",
+      "Il réunit une application mobile Flutter, un site public et un back-office Angular, une API NestJS et des traitements en tâche de fond, le tout en français et en anglais.",
+    ],
+    features: ["Signalement d'une disparition", 'Diffusion des alertes', 'Back-office de suivi des dossiers', 'Application mobile Android et iOS'], // TODO_CONTENU
+  },
+  mawanda: {
+    about: ['Mawanda.'], // TODO_CONTENU
+    features: ['À compléter'], // TODO_CONTENU
   },
   'cameroon-pharmacies': {
     about: [
@@ -65,12 +78,12 @@ export const FR: SiteContent = {
   lang: 'fr',
   profile: {
     name: 'Martinien Fokoue',
-    title: 'Ingénieur logiciel · Douala, Cameroun',
-    availability: 'Disponible pour des missions freelance et un poste',
-    headlineLead: "J'imagine, je code et je mets en ligne des applications",
-    headlineHighlight: 'web & mobile',
-    headlineTail: ', jusque sur les stores.',
-    intro: "Ingénieur logiciel titulaire d'un master professionnel de Polytechnique de Douala. Je travaille sur toute la chaîne : interfaces Angular et Vue, apps Flutter, API NestJS et Java, puis le déploiement sur mes serveurs. YesDrives, Zowia et BraidsBook sont passés par mes mains.",
+    headline: { before: 'Je suis ', after: ', ingénieur logiciel et développeur fullstack à Douala.' },
+    intro: [
+      "Diplômé d'un master professionnel de Polytechnique de Douala, je conçois des applications web et mobiles de bout en bout : interfaces Angular et Vue, apps Flutter, API NestJS et Java, jusqu'au déploiement sur mes propres serveurs.",
+      "Je travaille en freelance pour des entreprises et des associations, et j'ai lancé mes propres produits : YesDrives, Zowia, BraidsBook. SOS Enfants Disparus est en cours de développement.",
+      "Une mission, un poste ou juste envie d'échanger sur un projet ? Écrivez-moi, je réponds toujours.",
+    ],
     email: EMAIL,
     // cvUrl: '/cv-martinien-fokoue.pdf', // TODO_CONTENU : déposer le PDF dans public/ puis décommenter
     avatar: '/me.jpg', // TODO_CONTENU : photo plus grande / en situation
@@ -88,7 +101,7 @@ export const FR: SiteContent = {
   education: [
     { school: 'Polytechnique de Douala', degree: 'Master professionnel' }, // TODO_CONTENU : années, spécialité, formations précédentes
   ],
-  stack: ['Front', 'Mobile', 'Back', 'Ops'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
+  stack: ['Front', 'Mobile', 'Back', 'Ops & outils'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
   ui: {
     nav: { projects: 'projets', experience: 'parcours', blog: 'blog' },
     contact: 'Me contacter',
@@ -102,6 +115,7 @@ export const FR: SiteContent = {
     kinds: { entreprise: 'Entreprise', mission: 'Mission', freelance: 'Freelance' },
     footerCta: 'Un projet en tête ?',
     footerCtaHighlight: 'Parlons-en.',
+    footerCtaText: 'Freelance, poste ou simple échange : je réponds à chaque message.',
     minRead: 'min',
     noPosts: 'Aucun article pour le moment.',
     notFound: "Cette page n'existe pas.",
@@ -112,8 +126,8 @@ export const FR: SiteContent = {
     projectsPageTitle: "Ce que j'ai construit",
     since: 'depuis',
     seeFullPath: 'Voir tout le parcours',
-    findMe: 'Me retrouver',
-    explore: 'Explorer',
+    findMe: 'Ailleurs sur le web',
+    explore: 'Sur le site',
     photoAlt: 'Portrait de Martinien Fokoue',
     followOn: 'Suivre sur',
     projectDetail: {

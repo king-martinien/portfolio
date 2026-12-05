@@ -1,5 +1,5 @@
 import {
-  siAngular, siDart, siDocker, siDotnet, siFirebase, siFlutter, siGithub, siGithubactions, siGrafana, siGreensock,
+  siAngular, siClaude, siDart, siDocker, siDotnet, siFirebase, siFlutter, siGithub, siGithubactions, siGrafana, siGreensock,
   siMysql, siNestjs, siNodedotjs, siOpenjdk, siPostgresql, siRedis, siTailwindcss, siTypescript, siVuedotjs, siX,
 } from 'simple-icons';
 import { Social } from '../content/types';
@@ -35,6 +35,7 @@ const TECH: Record<string, BrandIcon> = {
   redis: siRedis,
   docker: siDocker,
   'github actions': siGithubactions,
+  claude: siClaude,
   firebase: siFirebase,
   nestjs: siNestjs,
   postgresql: siPostgresql,

@@ -11,17 +11,33 @@ async function render() {
 }
 
 describe('HomePage', () => {
-  it('introduces him by name, title and degree', async () => {
+  it('introduces himself as a software engineer and fullstack developer', async () => {
     const el = await render();
-    expect(el.querySelector('h1')!.textContent!.trim()).toBe('Martinien Fokoue');
-    const title = el.querySelector('[data-title]')!.textContent!;
-    expect(title).toContain('Ingénieur logiciel');
-    expect(title).toContain('Douala');
+    const h1 = el.querySelector('h1')!.textContent!;
+    expect(h1).toContain('Martinien Fokoue');
+    expect(h1).toContain('ingénieur logiciel');
+    expect(h1).toContain('fullstack');
     expect(el.querySelector('[data-intro]')!.textContent).toContain('Polytechnique de Douala');
   });
 
-  it('shows availability for freelance and jobs', async () => {
-    expect((await render()).querySelector('[data-availability]')!.textContent).toContain('Disponible');
+  it('lists Claude among the tools', async () => {
+    expect((await render()).querySelector('[data-stack-group]:last-child')!.textContent).toContain('Claude');
+  });
+
+  it('shows 6 projects, including SOS Enfants Disparus', async () => {
+    const el = await render();
+    expect(el.querySelectorAll('app-project-row').length).toBe(6);
+    expect(el.textContent).toContain('SOS Enfants Disparus');
+  });
+
+  it('has no availability pill', async () => {
+    expect((await render()).querySelector('[data-availability]')).toBeNull();
+  });
+
+  it('uses icons, never text arrows or symbols', async () => {
+    const el = await render();
+    expect(el.textContent).not.toMatch(/[→←↓↗✦]/);
+    expect(el.querySelector('a[href="/projets"] svg')).not.toBeNull();
   });
 
   it('offers a contact button with its icon', async () => {
@@ -59,11 +75,12 @@ describe('HomePage', () => {
     expect(links[0].querySelector('svg')).not.toBeNull();
   });
 
-  it('keeps education in its own card, apart from the experience', async () => {
+  it('puts education in the parcours card, in its own block after the experience', async () => {
     const el = await render();
     const edu = el.querySelector('[data-education]')!;
     expect(edu.textContent).toContain('Formation');
-    expect(edu.closest('aside')!.querySelector('[data-current]')).toBeNull();
+    expect(edu.closest('aside')!.querySelector('[data-current]')).not.toBeNull();
+    expect(edu.querySelector('[data-current]')).toBeNull();
   });
 
   it('renders the 4 stats with their final values', async () => {

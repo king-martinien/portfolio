@@ -19,6 +19,8 @@ export const PROJECTS: ProjectBase[] = [
   { id: 'zowia', name: 'Zowia', initials: 'ZW', logo: '/projects/zowia.png', category: 'produit', stack: ['Flutter', 'NestJS', 'PostgreSQL'], platform: 'Android, iOS', year: 2026, featured: true }, // TODO_CONTENU site
   { id: 'braidsbook', name: 'BraidsBook', initials: 'BB', logo: '/projects/braidsbook.png', category: 'produit', stack: ['Angular', 'Tailwind CSS'], site: 'https://braidsbook.com', platform: 'Web', year: 2025, featured: true }, // TODO_CONTENU année
   { id: 'idieze', name: 'iDieze', initials: 'iD', logo: '/projects/idieze.png', category: 'client', stack: ['Angular'], site: 'https://i-dieze.vercel.app', platform: 'Web', year: 2022, featured: true }, // TODO_CONTENU catégorie, stack
+  { id: 'sos-enfants-disparus', name: 'SOS Enfants Disparus', initials: 'SOS', logo: '/projects/sos-enfants-disparus.png', category: 'client', stack: ['Flutter', 'Angular', 'NestJS', 'PostgreSQL', 'Redis'], platform: 'Android, iOS, Web', year: 2026, featured: true, wip: true },
+  { id: 'mawanda', name: 'Mawanda', initials: 'MW', category: 'produit', stack: ['Angular'], platform: 'Web', year: 2026, featured: false }, // TODO_CONTENU : logo, catégorie, stack, plateforme, année, liens
   { id: 'cameroon-pharmacies', name: 'Cameroon Pharmacies', initials: 'CP', category: 'produit', stack: ['Angular', 'Flutter', 'Firebase'], platform: 'Web, Android, iOS', year: 2025, featured: false },
   { id: 'the-literary-review', name: 'The Literary Review', initials: 'LR', category: 'open-source', stack: ['Angular', 'Tailwind CSS'], site: 'https://tlr.martinienfokoue.me', repo: 'https://github.com/king-martinien/The-Literary-Review', platform: 'Web', year: 2025, featured: false },
   { id: 'kamer-procedures', name: 'Kamer Procédures', initials: 'KP', category: 'open-source', stack: ['.NET MAUI', 'C#'], repo: 'https://github.com/king-martinien/Kamer-procedures-.NET-MAUI', platform: 'Android, iOS', year: 2025, featured: false, archive: true },
@@ -37,5 +39,5 @@ export const STACK_ITEMS: StackGroup['items'][] = [
   ['Angular', 'Vue', 'Tailwind', 'GSAP', 'TypeScript'],
   ['Flutter', 'Dart'],
   ['Node.js', 'Java', 'MySQL', 'Redis'],
-  ['Docker', 'GitHub Actions', 'Firebase'],
+  ['Docker', 'GitHub Actions', 'Firebase', 'Claude'],
 ];

@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { contentFor } from '../content/content';
 import { Lang } from '../content/types';
 import { injectSeo } from '../seo/seo';
-import { LucideGraduationCap } from '@lucide/angular';
+import { LucideDownload, LucideGraduationCap } from '@lucide/angular';
 import { ExperienceList } from './experience-list';
 
 @Component({
   selector: 'app-experience-page',
-  imports: [ExperienceList, LucideGraduationCap],
+  imports: [ExperienceList, LucideGraduationCap, LucideDownload],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-6xl px-6 py-12"><div class="max-w-3xl">
@@ -29,7 +29,7 @@ import { ExperienceList } from './experience-list';
         </ul>
       </section>
       @if (c().profile.cvUrl; as cv) {
-        <a [href]="cv" download class="mt-8 inline-block rounded-full border border-edge px-4 py-2 text-sm hover:border-accent">{{ c().ui.downloadCv }} ↓</a>
+        <a [href]="cv" download class="btn btn-outline mt-8"><svg lucideDownload size="16" aria-hidden="true"></svg><span class="trim">{{ c().ui.downloadCv }}</span></a>
       }
     </div></div>
   `,

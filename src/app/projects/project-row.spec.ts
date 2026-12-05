@@ -24,6 +24,14 @@ describe('ProjectRow', () => {
     expect(el.textContent).toContain('PX');
   });
 
+  it('flags a project still in development', async () => {
+    expect((await render({ ...base, wip: true })).querySelector('[data-wip]')!.textContent).toContain('en cours');
+  });
+
+  it('shows no flag on a finished project', async () => {
+    expect((await render(base)).querySelector('[data-wip]')).toBeNull();
+  });
+
   it('numbers rows on two digits', async () => {
     expect((await render(base, 0)).textContent).toContain('01');
   });

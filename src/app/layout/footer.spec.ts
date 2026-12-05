@@ -17,17 +17,24 @@ describe('Footer', () => {
     expect(el.querySelector('a[href="mailto:martinienfokoue@gmail.com"]')).not.toBeNull();
   });
 
-  it('separates links with decorative ✦ hidden from screen readers', async () => {
+  it('separates links with a decorative icon hidden from screen readers', async () => {
     const el = await render();
     const seps = [...el.querySelectorAll('[data-sep]')];
     expect(seps.length).toBeGreaterThan(0);
-    expect(seps.every((s) => s.textContent!.includes('✦') && s.getAttribute('aria-hidden') === 'true')).toBe(true);
+    expect(seps.every((s) => s.tagName.toLowerCase() === 'svg' && s.getAttribute('aria-hidden') === 'true')).toBe(true);
+  });
+
+  it('turns the closing question into a call to action with a button', async () => {
+    const el = await render();
+    const cta = el.querySelector('[data-cta]')!;
+    expect(cta.textContent).toContain('Un projet en tête ?');
+    expect(cta.querySelector('a[href^="mailto:"].btn')).not.toBeNull();
   });
 
   it('has a "Me retrouver" column with every network and the email', async () => {
     const el = await render();
     const col = el.querySelector('[data-find-me]')!;
-    expect(col.textContent).toContain('Me retrouver');
+    expect(col.textContent).toContain('Ailleurs sur le web');
     for (const label of ['GitHub', 'LinkedIn', 'X', 'Email']) expect(col.textContent).toContain(label);
     expect(col.querySelectorAll('svg').length).toBe(4);
   });

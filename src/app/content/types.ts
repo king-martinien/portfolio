@@ -22,6 +22,8 @@ export interface Project {
   year: number;
   featured: boolean;
   archive?: boolean;
+  /** Still in development: flagged « en cours ». */
+  wip?: boolean;
 }
 
 export interface Experience {
@@ -82,6 +84,7 @@ export interface UiStrings {
   kinds: Record<Experience['kind'], string>;
   footerCta: string;
   footerCtaHighlight: string;
+  footerCtaText: string;
   minRead: string;
   noPosts: string;
   notFound: string;
@@ -104,12 +107,10 @@ export interface SiteContent {
   lang: Lang;
   profile: {
     name: string;
-    title: string;
-    availability: string;
-    headlineLead: string;
-    headlineHighlight: string;
-    headlineTail: string;
-    intro: string;
+    /** h1 = before + name (highlighted) + after. */
+    headline: { before: string; after: string };
+    /** First-person paragraphs under the h1. */
+    intro: string[];
     email: string;
     /** Shown only once the PDF exists in public/. */
     cvUrl?: string;

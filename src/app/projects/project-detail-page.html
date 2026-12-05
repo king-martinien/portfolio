@@ -17,12 +17,12 @@
       @if (p.site || p.repo) {
         <div class="mt-6 flex flex-wrap gap-3 text-sm">
           @if (p.site) {
-            <a [href]="p.site" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 font-semibold text-night hover:brightness-110">
+            <a [href]="p.site" target="_blank" rel="noopener" class="btn btn-primary">
               <svg lucideExternalLink size="16" aria-hidden="true"></svg><span class="trim">{{ t().visit }}</span>
             </a>
           }
           @if (p.repo) {
-            <a [href]="p.repo" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-edge px-4 py-2 hover:border-accent">
+            <a [href]="p.repo" target="_blank" rel="noopener" class="btn btn-outline">
               <svg lucideCode size="16" aria-hidden="true"></svg><span class="trim">{{ t().code }}</span>
             </a>
           }

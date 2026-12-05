@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LucideArrowRight } from '@lucide/angular';
 import { contentFor } from '../content/content';
 import { PATHS } from '../content/paths';
 import { Lang } from '../content/types';
@@ -8,7 +9,7 @@ import { ProjectRow } from './project-row';
 
 @Component({
   selector: 'app-projects-section',
-  imports: [ProjectRow, RouterLink, Reveal],
+  imports: [ProjectRow, RouterLink, Reveal, LucideArrowRight],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section aria-labelledby="projects-title">
@@ -22,8 +23,8 @@ import { ProjectRow } from './project-row';
           <app-project-row [project]="p" [index]="i" />
         }
       </div>
-      <a [routerLink]="path()" class="mt-5 inline-block font-mono text-sm text-accent-soft hover:underline"
-        >{{ ui().seeAll }} ({{ total() }}) →</a
+      <a [routerLink]="path()" class="mt-5 inline-flex items-center gap-1.5 font-mono text-sm text-accent-soft hover:underline"
+        ><span class="trim">{{ ui().seeAll }} ({{ total() }})</span><svg lucideArrowRight size="14" aria-hidden="true"></svg></a
       >
     </section>
   `,

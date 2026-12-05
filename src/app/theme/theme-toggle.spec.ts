@@ -25,6 +25,11 @@ describe('ThemeToggle', () => {
     expect(button.getAttribute('aria-label')).toBe('Passer au thème sombre');
   });
 
+  it('uses the shared icon-button style (pointer cursor)', async () => {
+    const fixture = await render();
+    expect((fixture.nativeElement as HTMLElement).querySelector('button')!.classList).toContain('cursor-pointer');
+  });
+
   it('switches back to dark', async () => {
     document.documentElement.classList.add('light');
     const fixture = await render();
