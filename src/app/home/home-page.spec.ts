@@ -11,20 +11,22 @@ async function render() {
 }
 
 describe('HomePage', () => {
-  it('opens with > whoami and the greeting headline', async () => {
+  it('introduces him by name, title and degree', async () => {
     const el = await render();
-    expect(el.querySelector('.font-mono')!.textContent).toContain('> whoami');
-    const h1 = el.querySelector('h1')!.textContent!;
-    expect(h1).toContain("Salut, moi c'est Martinien.");
-    expect(h1).toContain('web & mobile');
+    expect(el.querySelector('h1')!.textContent!.trim()).toBe('Martinien Fokoue');
+    const title = el.querySelector('[data-title]')!.textContent!;
+    expect(title).toContain('Ingénieur logiciel');
+    expect(title).toContain('Douala');
+    expect(el.querySelector('[data-intro]')!.textContent).toContain('Polytechnique de Douala');
   });
 
-  it('offers contact and social links with their icons', async () => {
+  it('shows availability for freelance and jobs', async () => {
+    expect((await render()).querySelector('[data-availability]')!.textContent).toContain('Disponible');
+  });
+
+  it('offers a contact button with its icon', async () => {
     const el = await render();
     expect(el.querySelector('a[href="mailto:martinienfokoue@gmail.com"] svg')).not.toBeNull();
-    for (const label of ['GitHub', 'LinkedIn', 'X']) {
-      expect(el.querySelector(`a[aria-label="${label}"] svg`)).not.toBeNull();
-    }
   });
 
   it('hides the CV button while there is no CV file', async () => {
@@ -47,6 +49,21 @@ describe('HomePage', () => {
     const aside = el.querySelector('aside')!;
     expect(aside.querySelector('a[href="/parcours"]')).not.toBeNull();
     expect(aside.querySelector('[data-current]')).not.toBeNull();
+  });
+
+  it('lists the networks under the photo as "Suivre sur …" links', async () => {
+    const el = await render();
+    const links = el.querySelectorAll('[data-photo-socials] a');
+    expect(links.length).toBe(3);
+    expect(links[0].textContent).toContain('Suivre sur GitHub');
+    expect(links[0].querySelector('svg')).not.toBeNull();
+  });
+
+  it('keeps education in its own card, apart from the experience', async () => {
+    const el = await render();
+    const edu = el.querySelector('[data-education]')!;
+    expect(edu.textContent).toContain('Formation');
+    expect(edu.closest('aside')!.querySelector('[data-current]')).toBeNull();
   });
 
   it('renders the 4 stats with their final values', async () => {

@@ -17,7 +17,7 @@ describe('language routing', () => {
 
   it('serves / as the French home', async () => {
     const harness = await RouterTestingHarness.create('/');
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain("Salut, moi c'est Martinien.");
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Martinien Fokoue');
   });
 });
 

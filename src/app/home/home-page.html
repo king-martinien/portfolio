@@ -4,14 +4,17 @@
   <!-- Hero: who I am, with my photo -->
   <section class="grid items-center gap-12 pb-16 pt-10 md:grid-cols-[1fr_auto] md:pt-16">
     <div>
-      <p class="font-mono text-sm text-accent-soft">&gt; whoami</p>
-      <h1 class="mt-3 text-4xl font-bold leading-[1.08] tracking-tight md:text-[3.25rem]">
-        {{ p.greeting }}<br />
+      <p data-availability class="inline-flex items-center gap-2 rounded-full border border-line bg-night-2/60 px-3 py-1 text-xs text-muted">
+        <span class="running-dot size-1.5 rounded-full bg-running" aria-hidden="true"></span>{{ p.availability }}
+      </p>
+      <p class="mt-6 font-mono text-sm text-accent-soft">&gt; whoami</p>
+      <h1 class="mt-2 text-5xl font-bold tracking-tight md:text-6xl">{{ p.name }}</h1>
+      <p data-title class="mt-3 font-mono text-sm text-muted">{{ p.title }}</p>
+      <p class="mt-7 max-w-2xl text-2xl font-semibold leading-snug tracking-tight md:text-[1.75rem]">
         {{ p.headlineLead }}
-        <span class="bg-gradient-to-r from-[#67e8f9] to-accent bg-clip-text text-transparent">{{ p.headlineHighlight }}</span>
-        {{ p.headlineTail }}
-      </h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{{ p.intro }}</p>
+        <span class="bg-gradient-to-r from-[#67e8f9] to-accent bg-clip-text text-transparent light:from-[#0891b2] light:to-[#0e7490]">{{ p.headlineHighlight }}</span>{{ p.headlineTail }}
+      </p>
+      <p data-intro class="mt-5 max-w-xl leading-relaxed text-muted">{{ p.intro }}</p>
 
       <dl class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Chiffres clés">
         @for (s of c.stats; track s.label) {
@@ -32,42 +35,37 @@
             <svg lucideDownload size="16" aria-hidden="true"></svg>{{ c.ui.downloadCv }}
           </a>
         }
-        <span class="ml-1 flex items-center gap-4 text-muted">
-          @for (s of c.socials; track s.label) {
-            <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" class="transition-colors hover:text-ink">
-              <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-5"></svg>
-            </a>
-          }
-        </span>
       </div>
     </div>
 
-    @if (p.avatar) {
-      <figure class="mx-auto w-60 rotate-2 rounded-2xl border border-line bg-night-2 p-2.5 shadow-2xl shadow-black/40 md:w-72">
-        <img [src]="p.avatar" [alt]="c.ui.photoAlt" width="460" height="460" fetchpriority="high" class="aspect-square w-full rounded-xl object-cover" />
-        <figcaption class="px-1 pt-2.5 font-mono text-[11px] text-muted">{{ p.location }}</figcaption>
-      </figure>
-    }
+    <div class="mx-auto w-full max-w-sm md:w-[22rem] lg:w-[25rem]">
+      @if (p.avatar) {
+        <figure class="rotate-2 rounded-2xl border border-line bg-night-2 p-3 shadow-2xl shadow-black/30">
+          <img [src]="p.avatar" [alt]="c.ui.photoAlt" width="460" height="460" fetchpriority="high" class="aspect-square w-full rounded-xl object-cover" />
+          <figcaption class="px-1 pt-3 font-mono text-[11px] text-muted">{{ p.location }}</figcaption>
+        </figure>
+      }
+      <ul data-photo-socials class="mt-8 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+        @for (s of c.socials; track s.label) {
+          <li>
+            <a [href]="s.url" target="_blank" rel="noopener" class="group inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
+              <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>{{ c.ui.followOn }} {{ s.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
   </section>
 
   <!-- Projects + experience side by side -->
   <div class="grid gap-12 border-t border-line py-16 lg:grid-cols-[1fr_20rem]">
     <app-projects-section [lang]="lang()" />
 
-    <aside aria-labelledby="experience-title" class="self-start rounded-2xl border border-line bg-night-2/50 p-5 lg:sticky lg:top-6">
+    <div class="flex flex-col gap-6 self-start">
+    <aside aria-labelledby="experience-title" class="rounded-2xl border border-line bg-night-2/50 p-5">
       <p class="font-mono text-xs tracking-wider text-accent-soft">{{ c.ui.kickers.experience }}</p>
       <h2 id="experience-title" class="mt-1.5 text-lg font-bold">{{ c.ui.experienceTitle }}</h2>
       <div class="mt-5"><app-experience-list [items]="c.experiences" [lang]="lang()" [compact]="true" /></div>
-      <p class="mt-6 font-mono text-[11px] uppercase tracking-wider text-muted">{{ c.ui.educationTitle }}</p>
-      <ul class="mt-2 text-sm">
-        @for (e of c.education; track e.school + e.start) {
-          <li class="border-b border-line py-2.5 last:border-0">
-            <p><b>{{ e.school }}</b></p>
-            <p class="text-muted">{{ e.degree }}</p>
-            <p class="mt-0.5 font-mono text-[11px] text-muted">{{ e.start }} — {{ e.end ?? c.ui.since }}</p>
-          </li>
-        }
-      </ul>
       <a [routerLink]="experiencePath()" class="mt-5 flex items-center justify-between rounded-lg border border-edge px-3 py-2 text-sm hover:border-accent">
         {{ c.ui.seeFullPath }} <svg lucideArrowRight size="16" aria-hidden="true"></svg>
       </a>
@@ -77,6 +75,24 @@
         </a>
       }
     </aside>
+
+    <aside data-education aria-labelledby="education-title" class="rounded-2xl border border-line bg-night-2/50 p-5">
+      <h2 id="education-title" class="flex items-center gap-2 text-lg font-bold">
+        <svg lucideGraduationCap size="18" aria-hidden="true" class="text-accent-soft"></svg>{{ c.ui.educationTitle }}
+      </h2>
+      <ul class="mt-3 text-sm">
+        @for (e of c.education; track e.school + e.start) {
+          <li class="border-b border-line py-3 last:border-0">
+            <p><b>{{ e.school }}</b></p>
+            <p class="text-muted">{{ e.degree }}</p>
+            @if (e.start) {
+              <p class="mt-0.5 font-mono text-[11px] text-muted">{{ e.start }} — {{ e.end ?? c.ui.since }}</p>
+            }
+          </li>
+        }
+      </ul>
+    </aside>
+    </div>
   </div>
 
   <!-- Stack -->
@@ -89,9 +105,7 @@
           <ul class="flex flex-wrap gap-2 text-sm">
             @for (t of g.items; track t) {
               <li class="inline-flex items-center gap-2 rounded-lg border border-line bg-night-2/50 px-2.5 py-1">
-                @if (techIcon(t); as icon) {
-                  <svg appBrandIcon [icon]="icon" [colored]="true" class="size-3.5 flex-none"></svg>
-                }
+                <app-tech-logo [name]="t" />
                 {{ t }}
               </li>
             }

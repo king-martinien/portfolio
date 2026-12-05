@@ -12,7 +12,7 @@ import { postsFor } from './posts';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto max-w-3xl px-6 py-12">
+    <div class="mx-auto max-w-6xl px-6 py-12"><div class="max-w-3xl">
       <p class="font-mono text-xs tracking-wider text-accent-soft">$ cat ~/blog/*.md</p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight">{{ ui().blogTitle }}</h1>
       <ul class="mt-8">
@@ -28,7 +28,7 @@ import { postsFor } from './posts';
           <li class="text-muted">{{ ui().noPosts }}</li>
         }
       </ul>
-    </div>
+    </div></div>
   `,
 })
 export class BlogPage {

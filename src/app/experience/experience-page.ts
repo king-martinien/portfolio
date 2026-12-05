@@ -10,7 +10,7 @@ import { ExperienceList } from './experience-list';
   imports: [ExperienceList, LucideGraduationCap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto max-w-3xl px-6 py-12">
+    <div class="mx-auto max-w-6xl px-6 py-12"><div class="max-w-3xl">
       <p class="font-mono text-xs tracking-wider text-accent-soft">$ git log --oneline</p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight">{{ c().ui.experiencePageTitle }}</h1>
       <div class="mt-8"><app-experience-list [items]="c().experiences" [lang]="lang()" [detailed]="true" /></div>
@@ -22,7 +22,7 @@ import { ExperienceList } from './experience-list';
         <ul class="mt-4">
           @for (e of c().education; track e.school + e.start) {
             <li class="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 border-b border-line py-3 text-sm">
-              <span class="font-mono text-xs text-muted">{{ e.start }} — {{ e.end ?? c().ui.since }}</span>
+              <span class="font-mono text-xs text-muted">{{ e.start ? e.start + ' — ' + (e.end ?? c().ui.since) : '' }}</span>
               <span><b>{{ e.school }}</b><span class="text-muted"> · {{ e.degree }}</span></span>
             </li>
           }
@@ -31,7 +31,7 @@ import { ExperienceList } from './experience-list';
       @if (c().profile.cvUrl; as cv) {
         <a [href]="cv" download class="mt-8 inline-block rounded-full border border-edge px-4 py-2 text-sm hover:border-accent">{{ c().ui.downloadCv }} ↓</a>
       }
-    </div>
+    </div></div>
   `,
 })
 export class ExperiencePage {

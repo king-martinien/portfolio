@@ -5,14 +5,13 @@ import { contentFor } from '../content/content';
 import { PATHS } from '../content/paths';
 import { Lang } from '../content/types';
 import { injectSeo } from '../seo/seo';
-import { BrandIconComponent } from '../shared/brand-icon';
-import { techIcon } from '../shared/brand-icons';
+import { TechLogo } from '../shared/tech-logo';
 import { ProjectLogo } from './project-logo';
 import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
 
 @Component({
   selector: 'app-project-detail-page',
-  imports: [RouterLink, ProjectLogo, BrandIconComponent, LucideArrowLeft, LucideCheck, LucideCode, LucideExternalLink],
+  imports: [RouterLink, ProjectLogo, TechLogo, LucideArrowLeft, LucideCheck, LucideCode, LucideExternalLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-detail-page.html',
 })
@@ -26,7 +25,6 @@ export class ProjectDetailPage {
   protected readonly back = computed(() => PATHS[this.lang()].projects);
   protected readonly pill = CATEGORY_PILL;
   protected readonly label = CATEGORY_LABEL;
-  protected readonly techIcon = techIcon;
 
   constructor() {
     const seo = injectSeo();

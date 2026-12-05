@@ -8,11 +8,11 @@ import { injectSeo } from '../seo/seo';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto max-w-3xl px-6 py-24">
+    <div class="mx-auto max-w-6xl px-6 py-24"><div class="max-w-3xl">
       <p class="font-mono text-sm text-accent-soft">$ cd {{ '…' }}<br />bash: no such file or directory (404)</p>
       <h1 class="mt-4 text-3xl font-bold">{{ ui.notFound }}</h1>
       <a routerLink="/" class="mt-6 inline-block font-mono text-sm text-accent-soft hover:underline">{{ ui.backHome }} →</a>
-    </div>
+    </div></div>
   `,
 })
 export class NotFoundPage {

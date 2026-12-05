@@ -12,18 +12,19 @@ import { CountUp } from '../motion/count-up.directive';
 import { Reveal } from '../motion/reveal.directive';
 import { ProjectsSection } from '../projects/projects-section';
 import { BrandIconComponent } from '../shared/brand-icon';
-import { socialIcon, techIcon } from '../shared/brand-icons';
+import { socialIcon } from '../shared/brand-icons';
+import { TechLogo } from '../shared/tech-logo';
+import { LucideGraduationCap } from '@lucide/angular';
 
 @Component({
   selector: 'app-home-page',
-  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideDownload, LucideArrowRight, RouterLink],
+  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideDownload, LucideArrowRight, RouterLink, TechLogo, LucideGraduationCap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.html',
 })
 export class HomePage {
   readonly lang = input.required<Lang>();
   protected readonly socialIcon = socialIcon;
-  protected readonly techIcon = techIcon;
   protected readonly c = computed(() => contentFor(this.lang()));
   protected readonly experiencePath = computed(() => PATHS[this.lang()].experience);
   protected readonly posts = computed(() => postsFor(this.lang()));

@@ -65,11 +65,12 @@ export const FR: SiteContent = {
   lang: 'fr',
   profile: {
     name: 'Martinien Fokoue',
-    greeting: "Salut, moi c'est Martinien.",
-    headlineLead: 'Je construis des produits',
+    title: 'Ingénieur logiciel · Douala, Cameroun',
+    availability: 'Disponible pour des missions freelance et un poste',
+    headlineLead: "J'imagine, je code et je mets en ligne des applications",
     headlineHighlight: 'web & mobile',
-    headlineTail: 'depuis Douala.',
-    intro: "Angular, Vue et Flutter côté interface ; Node et Java derrière. Des sites clients aux applis métier, du design au déploiement.",
+    headlineTail: ', jusque sur les stores.',
+    intro: "Ingénieur logiciel titulaire d'un master professionnel de Polytechnique de Douala. Je travaille sur toute la chaîne : interfaces Angular et Vue, apps Flutter, API NestJS et Java, puis le déploiement sur mes serveurs. YesDrives, Zowia et BraidsBook sont passés par mes mains.",
     email: EMAIL,
     // cvUrl: '/cv-martinien-fokoue.pdf', // TODO_CONTENU : déposer le PDF dans public/ puis décommenter
     avatar: '/me.jpg', // TODO_CONTENU : photo plus grande / en situation
@@ -85,8 +86,7 @@ export const FR: SiteContent = {
   projects: PROJECTS.map((p) => ({ ...p, summary: SUMMARIES[p.id], ...DETAILS[p.id] })),
   experiences: EXPERIENCES.map((e, i) => ({ ...e, role: ROLES[i], summary: EXP_SUMMARIES[i] })),
   education: [
-    { start: 2019, end: 2022, school: 'Université / école', degree: 'Licence — à compléter' }, // TODO_CONTENU
-    { start: 2018, end: 2019, school: 'Lycée', degree: 'Baccalauréat — à compléter' }, // TODO_CONTENU
+    { school: 'Polytechnique de Douala', degree: 'Master professionnel' }, // TODO_CONTENU : années, spécialité, formations précédentes
   ],
   stack: ['Front', 'Mobile', 'Back', 'Ops'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
   ui: {
@@ -115,6 +115,7 @@ export const FR: SiteContent = {
     findMe: 'Me retrouver',
     explore: 'Explorer',
     photoAlt: 'Portrait de Martinien Fokoue',
+    followOn: 'Suivre sur',
     projectDetail: {
       back: 'Tous les projets',
       about: '# contexte',

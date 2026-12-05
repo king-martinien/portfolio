@@ -10,7 +10,7 @@ import { ProjectRow } from './project-row';
   imports: [ProjectRow],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto max-w-3xl px-6 py-12">
+    <div class="mx-auto max-w-6xl px-6 py-12"><div class="max-w-3xl">
       <p class="font-mono text-xs tracking-wider text-accent-soft">{{ ui().projectsCmd }}</p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight">{{ ui().projectsPageTitle }}</h1>
       <div class="mt-8 flex flex-wrap gap-2 font-mono text-xs" role="group" aria-label="Filtrer les projets">
@@ -32,7 +32,7 @@ import { ProjectRow } from './project-row';
           <app-project-row [project]="p" [index]="i" />
         }
       </div>
-    </div>
+    </div></div>
   `,
 })
 export class ProjectsPage {

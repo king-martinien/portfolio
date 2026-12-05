@@ -36,7 +36,7 @@ export interface Experience {
 }
 
 export interface Education {
-  start: number;
+  start?: number;
   end?: number;
   school: string;
   degree: string;
@@ -95,6 +95,7 @@ export interface UiStrings {
   findMe: string;
   explore: string;
   photoAlt: string;
+  followOn: string;
   projectDetail: { back: string; about: string; features: string; stack: string; infos: string; platform: string; year: string; category: string; visit: string; code: string };
   menu: string;
 }
@@ -103,7 +104,8 @@ export interface SiteContent {
   lang: Lang;
   profile: {
     name: string;
-    greeting: string;
+    title: string;
+    availability: string;
     headlineLead: string;
     headlineHighlight: string;
     headlineTail: string;

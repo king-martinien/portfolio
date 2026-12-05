@@ -12,7 +12,7 @@ import { findPost } from './posts';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto max-w-3xl px-6 py-12">
+    <div class="mx-auto max-w-6xl px-6 py-12"><div class="max-w-3xl">
       @if (post(); as p) {
         <article>
           <p class="font-mono text-xs text-muted">
@@ -26,7 +26,7 @@ import { findPost } from './posts';
         <p class="text-xl">{{ ui().notFound }}</p>
         <a [routerLink]="home()" class="mt-4 inline-block font-mono text-sm text-accent-soft hover:underline">{{ ui().backHome }} →</a>
       }
-    </div>
+    </div></div>
   `,
 })
 export class PostPage {

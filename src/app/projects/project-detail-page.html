@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-3xl px-6 py-10">
+<div class="mx-auto max-w-6xl px-6 py-10"><div class="max-w-3xl">
   <a [routerLink]="back()" class="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink">
     <svg lucideArrowLeft size="14" aria-hidden="true"></svg>{{ t().back }}
   </a>
@@ -54,9 +54,7 @@
         <ul class="mt-4 flex flex-wrap gap-2">
           @for (s of p.stack; track s) {
             <li class="inline-flex items-center gap-2 rounded-full border border-edge px-3 py-1 text-sm">
-              @if (techIcon(s); as icon) {
-                <svg appBrandIcon [icon]="icon" [colored]="true" class="size-3.5"></svg>
-              }
+              <app-tech-logo [name]="s" />
               {{ s }}
             </li>
           }
@@ -84,4 +82,4 @@
   } @else {
     <p class="mt-10 text-xl">{{ ui().notFound }}</p>
   }
-</div>
+</div></div>
