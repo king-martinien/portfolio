@@ -44,10 +44,12 @@ describe('ExperiencePage', () => {
     expect(section.textContent).toContain('IUT de Douala');
   });
 
-  it('shows each degree as its own card, degree as a heading', async () => {
+  it('lays out each degree like the timeline: dates on the left, degree as a heading', async () => {
     const { el } = await render();
-    const cards = el.querySelectorAll('[data-education] [data-edu-card]');
-    expect(cards.length).toBe(3);
-    expect(cards[0].querySelector('h3')!.textContent).toContain('Master');
+    const rows = el.querySelectorAll('[data-education] ol > li');
+    expect(rows.length).toBe(3);
+    expect(rows[0].firstElementChild!.hasAttribute('data-edu-dates')).toBe(true);
+    expect(rows[0].querySelector('h3')!.textContent).toContain('Master');
+    expect(el.querySelector('[data-edu-card]')).toBeNull();
   });
 });
