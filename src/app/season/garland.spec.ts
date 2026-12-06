@@ -13,6 +13,16 @@ describe('Garland', () => {
     expect(el.querySelectorAll('[data-bulb]').length).toBeGreaterThan(10);
   });
 
+  it('stays cheap: a few repeated layers that only fade, no per-bulb animation', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 6) });
+    const f = TestBed.createComponent(Garland);
+    await f.whenStable();
+    const el = f.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('[data-garland] svg').length).toBeLessThanOrEqual(8);
+    expect(el.querySelectorAll('[data-twinkle]').length).toBe(6);
+    expect(el.querySelector('.garland-bulb')).toBeNull();
+  });
+
   it('is gone the rest of the year', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date(2027, 0, 2) });
     const f = TestBed.createComponent(Garland);
