@@ -76,6 +76,10 @@ describe('ProjectDetailPage', () => {
     expect(el.querySelector('a[href*="apps.apple.com"][href*="6748860477"]')).not.toBeNull();
   });
 
+  it('links the Mawanda 360 site', async () => {
+    expect((await render('mawanda')).querySelector('a[href="https://mawanda.martinienfokoue.me"]')).not.toBeNull();
+  });
+
   it('lists Angular for the iDieze web version', async () => {
     expect((await render('idieze')).querySelector('[data-stack]')!.textContent).toContain('Angular');
   });

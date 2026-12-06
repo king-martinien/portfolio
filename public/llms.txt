@@ -39,7 +39,7 @@ CV (PDF) : https://martinienfokoue.me/cv-martinien-fokoue.pdf
 - [BraidsBook](https://martinienfokoue.me/projets/braidsbook): projet client (L.SAHA TECH). Marketplace clientes / coiffeuses : carte, réservation, messagerie, boutique. Il a travaillé sur la partie web (Angular) : site clientes https://braidsbook.com, espace pro https://pro.braidsbook.com et dashboard d'administration. Apps sur Google Play et l'App Store.
 - [iDieze](https://martinienfokoue.me/projets/idieze): projet client. Application mobile de petites annonces : boutiques, messagerie, mise en avant des annonces (Flutter, Firebase). Site : https://idieze.com
 - [Africa Express](https://martinienfokoue.me/projets/africa-express): projet client. Presse numérique : articles, kiosque de journaux et magazines, abonnements payés avec MyCoolPay (Angular, NestJS, PostgreSQL). Site : https://africa-express.cm
-- [Mawanda 360](https://martinienfokoue.me/projets/mawanda): projet client. Pilotage des programmes d'incubation et d'accélération de startups (Next.js, NestJS, PostgreSQL, Docker)
+- [Mawanda 360](https://martinienfokoue.me/projets/mawanda): projet client. Pilotage des programmes d'incubation et d'accélération de startups (Next.js, NestJS, PostgreSQL, Docker) Site : https://mawanda.martinienfokoue.me
 
 ## Optional
 

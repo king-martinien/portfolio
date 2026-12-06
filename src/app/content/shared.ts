@@ -21,7 +21,7 @@ export const PROJECTS: ProjectBase[] = [
   { id: 'idieze', name: 'iDieze', initials: 'iD', logo: '/projects/idieze.webp', category: 'client', stack: ['Flutter', 'Angular', 'Firebase'], site: 'https://idieze.com', playStore: 'https://play.google.com/store/apps/details?id=cm.threemesoft.idieze', appStore: 'https://apps.apple.com/app/id1600138489', platform: 'Android, iOS, Web', year: 2022, featured: true }, // TODO_CONTENU année
   { id: 'sos-enfants-disparus', name: 'SOS Enfants Disparus', initials: 'SOS', logo: '/projects/sos-enfants-disparus.webp', category: 'produit', role: 'Co-fondateur', stack: ['Flutter', 'Angular', 'NestJS', 'PostgreSQL', 'Redis'], site: 'https://sos.martinienfokoue.me', platform: 'Android, iOS, Web', year: 2026, featured: true, wip: true },
   { id: 'africa-express', name: 'Africa Express', initials: 'AE', logo: '/projects/africa-express.webp', category: 'client', stack: ['Angular', 'NestJS', 'PostgreSQL'], site: 'https://africa-express.cm', platform: 'Web', year: 2025, featured: true },
-  { id: 'mawanda', name: 'Mawanda 360', initials: 'MW', logo: '/projects/mawanda.webp', category: 'client', stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker'], platform: 'Web', year: 2026, featured: false }, // TODO_CONTENU : année, lien public ?
+  { id: 'mawanda', name: 'Mawanda 360', initials: 'MW', logo: '/projects/mawanda.webp', category: 'client', stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker'], site: 'https://mawanda.martinienfokoue.me', platform: 'Web', year: 2026, featured: false },
 ];
 
 export type ExperienceBase = Omit<Experience, 'summary' | 'role'>;
