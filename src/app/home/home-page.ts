@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { LucideArrowRight, LucideMail } from '@lucide/angular';
+import { LucideMail } from '@lucide/angular';
+import { LucideArrowRight, LucideGraduationCap, RouterLink } from './deferred-deps';
 import { PATHS } from '../content/paths';
 import { BlogSection } from '../blog/blog-section';
 import { postsFor } from '../blog/posts';
@@ -14,7 +14,6 @@ import { ProjectsSection } from '../projects/projects-section';
 import { BrandIconComponent } from '../shared/brand-icon';
 import { socialIcon } from '../shared/brand-icons';
 import { TechLogo } from '../shared/tech-logo';
-import { LucideGraduationCap } from '@lucide/angular';
 
 import { years } from '../shared/years';
 import { CvButton } from '../shared/cv-button';

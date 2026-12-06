@@ -21,6 +21,15 @@ describe('language routing', () => {
   });
 });
 
+describe('bundle splitting', () => {
+  it('loads every page but the home only when visited', () => {
+    const children = routes[routes.length - 1].children!;
+    const eager = children.filter((r) => r.component).map((r) => r.path);
+    expect(eager).toEqual(['']);
+    expect(routes.find((r) => r.path === 'og-card/:id')!.loadComponent).toBeDefined();
+  });
+});
+
 describe('layout', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({

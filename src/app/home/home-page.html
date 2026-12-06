@@ -54,6 +54,8 @@
     </figure>
   </section>
 
+  <!-- Below the fold: prerendered as usual, hydrated only once visible. -->
+  @defer (hydrate on viewport) {
   <!-- Projects + experience side by side -->
   <div class="grid gap-12 border-t border-line py-16 lg:grid-cols-[1fr_26rem]">
     <app-projects-section [lang]="lang()" />
@@ -92,6 +94,9 @@
     </aside>
   </div>
 
+  }
+
+  @defer (hydrate on viewport) {
   <!-- Stack -->
   <section class="border-t border-line py-16" aria-labelledby="stack-title">
     <h2 class="font-mono text-xs tracking-wider text-accent-soft" appReveal id="stack-title">{{ c.ui.kickers.stack }}</h2>
@@ -112,5 +117,9 @@
     </div>
   </section>
 
-  <app-blog-section [lang]="lang()" [posts]="posts()" />
+  }
+
+  @defer (hydrate on viewport) {
+    <app-blog-section [lang]="lang()" [posts]="posts()" />
+  }
 </div>
