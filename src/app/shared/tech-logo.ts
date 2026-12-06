@@ -24,7 +24,7 @@ export function techLogoUrl(name: string): string | undefined {
   template: `
     @if (url(); as src) {
       <!-- block: an unloaded alt="" image is laid out 0×0 inline, then grows (layout shift). -->
-      <img [src]="src" alt="" width="16" height="16" class="block size-4" />
+      <img [src]="src" alt="" width="16" height="16" loading="lazy" class="block size-4" />
     } @else if (icon(); as i) {
       <svg appBrandIcon [icon]="i" [colored]="true" class="size-4"></svg>
     }

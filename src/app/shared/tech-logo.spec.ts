@@ -22,8 +22,9 @@ describe('TechLogo', () => {
     expect(img.getAttribute('alt')).toBe('');
   });
 
-  it('loads eagerly, so the logos in the hero are there at first paint', async () => {
-    expect((await render('Flutter')).querySelector('img')!.getAttribute('loading')).not.toBe('lazy');
+  // Lazy on purpose: eager, the ~30 logos compete with the page's own files on slow mobile (FCP 1.3 s → 1.6 s).
+  it('loads lazily', async () => {
+    expect((await render('Flutter')).querySelector('img')!.getAttribute('loading')).toBe('lazy');
   });
 
   it('falls back to the brand icon when there is no colour logo', async () => {
