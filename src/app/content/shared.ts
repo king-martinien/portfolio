@@ -17,7 +17,7 @@ export const PROJECTS: ProjectBase[] = [
   { id: 'yesdrives', name: 'YesDrives', initials: 'YD', logo: '/projects/yesdrives.png', category: 'client', stack: ['Flutter', 'Angular', 'NestJS'], platform: 'Android, iOS, Web', year: 2026, featured: true }, // TODO_CONTENU site, année
   { id: 'yesdrives-pro', name: 'YesDrives Pro', initials: 'YP', logo: '/projects/yesdrives-pro.png', category: 'client', stack: ['Flutter', 'NestJS'], platform: 'Android, iOS', year: 2026, featured: true }, // TODO_CONTENU site, stack, année
   { id: 'zowia', name: 'Zowia', initials: 'ZW', logo: '/projects/zowia.png', category: 'produit', stack: ['Flutter', 'Angular', 'NestJS', 'PostgreSQL'], site: 'https://zowia.cm', platform: 'Android, iOS, Web', year: 2026, featured: true },
-  { id: 'braidsbook', name: 'BraidsBook', initials: 'BB', logo: '/projects/braidsbook.png', category: 'client', stack: ['Angular', 'Tailwind CSS'], site: 'https://braidsbook.com', platform: 'Web', year: 2025, featured: true }, // TODO_CONTENU année
+  { id: 'braidsbook', name: 'BraidsBook', initials: 'BB', logo: '/projects/braidsbook.png', category: 'client', stack: ['Angular', 'Flutter'], site: 'https://braidsbook.com', platform: 'Web, Android, iOS', year: 2024, featured: true }, // TODO_CONTENU année
   { id: 'idieze', name: 'iDieze', initials: 'iD', logo: '/projects/idieze.png', category: 'client', stack: ['Flutter', 'Firebase'], site: 'https://idieze.com', platform: 'Android, iOS', year: 2022, featured: true }, // TODO_CONTENU année
   { id: 'sos-enfants-disparus', name: 'SOS Enfants Disparus', initials: 'SOS', logo: '/projects/sos-enfants-disparus.png', category: 'produit', role: 'Co-fondateur', stack: ['Flutter', 'Angular', 'NestJS', 'PostgreSQL', 'Redis'], platform: 'Android, iOS, Web', year: 2026, featured: true, wip: true },
   { id: 'mawanda', name: 'Mawanda 360', initials: 'MW', logo: '/projects/mawanda.svg', category: 'client', stack: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker'], platform: 'Web', year: 2026, featured: false }, // TODO_CONTENU : année, lien public ?
@@ -28,18 +28,19 @@ export const PROJECTS: ProjectBase[] = [
 
 export type ExperienceBase = Omit<Experience, 'summary' | 'role'>;
 
-// Built from his own project history (git dates); TODO_CONTENU : à confirmer, et ajouter les postes d'avant 2024.
+// From his CV (most recent first).
 export const EXPERIENCES: ExperienceBase[] = [
-  { start: 2024, company: 'Freelance', kind: 'freelance', stack: ['Flutter', 'Angular', 'NestJS', 'PostgreSQL', 'Docker'], current: true },
-  { start: 2026, end: 2026, company: 'YesDrives', kind: 'mission', stack: ['Flutter', 'Angular', 'NestJS'] },
-  { start: 2026, end: 2026, company: 'ISLAPE', kind: 'mission', stack: ['NestJS', 'Next.js', 'PostgreSQL', 'Docker'] },
-  { start: 2025, end: 2026, company: 'AA Digital Tech', kind: 'mission', stack: ['Angular', 'NestJS', 'Tailwind'] },
-  { start: 2025, end: 2026, company: 'Africa Express', kind: 'mission', stack: ['Angular', 'NestJS', 'Tailwind'] },
+  { start: 2026, company: 'YesDrives', kind: 'freelance', stack: ['Flutter', 'Angular', 'NestJS', 'PostgreSQL'], current: true },
+  { start: 2025, end: 2025, company: 'AA Digital Tech', kind: 'freelance', stack: ['Angular', 'NestJS', 'MySQL'] },
+  { start: 2025, end: 2025, company: 'Africa Express', kind: 'freelance', stack: ['Angular', 'NestJS', 'PostgreSQL'] },
+  { start: 2023, end: 2025, company: 'L.SAHA TECH', kind: 'entreprise', stack: ['Angular', 'Flutter'] },
+  { start: 2023, end: 2025, company: 'Nextbiot Consulting', kind: 'entreprise', stack: ['Angular', 'TypeScript'] },
+  { start: 2021, end: 2022, company: 'iDieze', kind: 'entreprise', stack: ['Angular'] },
 ];
 
 export const STACK_ITEMS: StackGroup['items'][] = [
-  ['Angular', 'Vue', 'Next.js', 'Tailwind', 'GSAP', 'TypeScript'],
+  ['Angular', 'Vue', 'Nuxt', 'Next.js', 'Tailwind', 'TypeScript'],
   ['Flutter', 'Dart'],
-  ['NestJS', 'Node.js', 'Java', 'PostgreSQL', 'MySQL', 'Redis'],
-  ['Docker', 'GitHub Actions', 'Firebase', 'Claude'],
+  ['NestJS', 'Spring Boot', 'Node.js', 'PostgreSQL', 'MySQL', 'Redis'],
+  ['Docker', 'GitHub Actions', 'Firebase', 'Figma', 'Claude'],
 ];

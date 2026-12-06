@@ -60,6 +60,20 @@ describe('site content', () => {
       expect(names).not.toMatch(/Entreprise X|Client Y/);
     });
 
+    it(`(${c.lang}) dates every degree, specialty in the title (from the CV)`, () => {
+      expect(c.education.map((e) => [e.start, e.end])).toEqual([[2024, 2026], [2023, 2024], [2021, 2023]]);
+      expect(c.education[0].degree).toContain('Génie Logiciel');
+    });
+
+    it(`(${c.lang}) follows the CV's experience, YesDrives first and current`, () => {
+      expect(c.experiences.map((e) => e.company)).toEqual(['YesDrives', 'AA Digital Tech', 'Africa Express', 'L.SAHA TECH', 'Nextbiot Consulting', 'iDieze']);
+      expect(c.experiences[0].current).toBe(true);
+    });
+
+    it(`(${c.lang}) offers the CV for download`, () => {
+      expect(c.profile.cvUrl).toBe('/cv-martinien-fokoue.pdf');
+    });
+
     it(`(${c.lang}) has exactly one current experience`, () => {
       expect(c.experiences.filter((e) => e.current).length).toBe(1);
     });

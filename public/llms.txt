@@ -4,9 +4,8 @@
 
 Site personnel en français. Contact : martinienfokoue@gmail.com. Réseaux : GitHub https://github.com/king-martinien, LinkedIn https://linkedin.com/in/martinien-fokoue, X https://twitter.com/KingMartinien.
 
-Formation : Master professionnel, Polytechnique de Douala (ENSPD) ; Licence professionnelle et DUT, IUT de Douala.
 
-Stack : Angular, Vue, Next.js, Tailwind, TypeScript, Flutter, Dart, NestJS, Node.js, Java, PostgreSQL, MySQL, Redis, Docker, GitHub Actions, Firebase, Claude.
+Stack : Angular, Vue, Nuxt, Next.js, Tailwind, TypeScript, Flutter, Dart, NestJS, Spring Boot, Node.js, PostgreSQL, MySQL, Redis, Docker, GitHub Actions, Firebase, Figma, Claude.
 
 ## Pages
 
@@ -16,9 +15,20 @@ Stack : Angular, Vue, Next.js, Tailwind, TypeScript, Flutter, Dart, NestJS, Node
 
 ## Parcours
 
-- Depuis 2024 : ingénieur logiciel fullstack indépendant (freelance)
-- 2026 : missions YesDrives (app mobile, back-office, API) et ISLAPE (plateforme de candidature et de scolarité)
-- 2025 – 2026 : missions AA Digital Tech (sites et API) et Africa Express (application web de contenu et d'abonnements)
+- Depuis 2026 : développeur fullstack freelance pour YesDrives (app mobile publiée sur Google Play, API et dashboard d'administration ; Flutter, Angular, NestJS, PostgreSQL)
+- 2025 : AA Digital Tech, site de l'entreprise (Angular, NestJS, MySQL)
+- 2025 : Africa Express, plateforme d'articles et magazine en ligne avec paiement mobile MyCoolPay (Angular, NestJS, PostgreSQL)
+- 2023 – 2025 : L.SAHA TECH (remote, Canada), interfaces web et mobile de BraidsBook (Angular, Flutter)
+- 2023 – 2025 : Nextbiot Consulting (remote), stage puis développement d'interfaces web (Angular, TypeScript)
+- 2021 – 2022 : iDieze, interface frontend du site de l'entreprise (Angular)
+
+## Formation
+
+- 2024 – 2026 : Master professionnel en Génie Logiciel, École Nationale Supérieure Polytechnique de Douala (ENSPD)
+- 2023 – 2024 : Licence technologique en Génie Logiciel, IUT de Douala
+- 2021 – 2023 : DUT en Génie Informatique, IUT de Douala
+
+CV (PDF) : https://martinienfokoue.me/cv-martinien-fokoue.pdf
 
 ## Projets
 
@@ -26,7 +36,7 @@ Stack : Angular, Vue, Next.js, Tailwind, TypeScript, Flutter, Dart, NestJS, Node
 - [SOS Enfants Disparus](https://martinienfokoue.me/projets/sos-enfants-disparus): produit en cours de développement dont il est co-fondateur. Signalement et recherche des enfants disparus : app mobile, site public et back-office (Flutter, Angular, NestJS, PostgreSQL, Redis)
 - [YesDrives](https://martinienfokoue.me/projets/yesdrives): projet client. Application mobile, back-office et API (Flutter, Angular, NestJS)
 - [YesDrives Pro](https://martinienfokoue.me/projets/yesdrives-pro): projet client. Application dédiée aux professionnels de YesDrives (Flutter, NestJS)
-- [BraidsBook](https://martinienfokoue.me/projets/braidsbook): projet client. Trouver une coiffeuse et réserver (Angular, Tailwind CSS). Site : https://braidsbook.com
+- [BraidsBook](https://martinienfokoue.me/projets/braidsbook): projet client. Trouver une coiffeuse et réserver, web et mobile (Angular, Flutter). Site : https://braidsbook.com
 - [iDieze](https://martinienfokoue.me/projets/idieze): projet client. Application mobile de petites annonces : boutiques, messagerie, mise en avant des annonces (Flutter, Firebase). Site : https://idieze.com
 - [Mawanda 360](https://martinienfokoue.me/projets/mawanda): projet client. Pilotage des programmes d'incubation et d'accélération de startups (Next.js, NestJS, PostgreSQL, Docker)
 - [Cameroon Pharmacies](https://martinienfokoue.me/projets/cameroon-pharmacies): trouver la pharmacie de garde la plus proche (Angular, Flutter, Firebase)

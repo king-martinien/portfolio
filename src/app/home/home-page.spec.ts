@@ -56,8 +56,10 @@ describe('HomePage', () => {
     expect(el.querySelector('a[href="mailto:martinienfokoue@gmail.com"] svg')).not.toBeNull();
   });
 
-  it('hides the CV button while there is no CV file', async () => {
-    expect((await render()).querySelector('a[download]')).toBeNull();
+  it('offers the CV download next to the contact button', async () => {
+    const a = (await render()).querySelector('a[download][href="/cv-martinien-fokoue.pdf"]')!;
+    expect(a.textContent).toContain('Télécharger le CV');
+    expect(a.querySelector('svg')).not.toBeNull();
   });
 
   it('shows tech logos in the stack', async () => {

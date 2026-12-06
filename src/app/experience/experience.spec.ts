@@ -17,16 +17,16 @@ describe('ExperienceList', () => {
     const current = el.querySelector('[data-current]')!;
     expect(current.textContent).toContain('running');
     expect(current.querySelector('.running-dot')).not.toBeNull();
-    expect(current.textContent).toContain('depuis 2024');
+    expect(current.textContent).toContain('depuis 2026');
   });
 
   it('lists past roles with a mono date range and their kind', async () => {
     const el = await render(false);
     const rows = el.querySelectorAll('[data-row]');
     expect(rows.length).toBe(contentFor('fr').experiences.length - 1);
-    expect(rows[0].textContent).toContain('2026');
-    expect(rows[0].textContent).not.toContain('2026 — 2026');
-    expect(rows[0].textContent).toContain('Mission');
+    expect(rows[0].textContent).toContain('2025');
+    expect(rows[0].textContent).not.toContain('2025 — 2025');
+    expect(rows[0].textContent).toContain('Freelance');
   });
 
   it('shows summaries only when detailed', async () => {

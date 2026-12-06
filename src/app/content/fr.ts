@@ -75,13 +75,14 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
   },
 };
 
-const ROLES = ['Ingénieur logiciel fullstack indépendant', 'Développeur fullstack', 'Développeur fullstack', 'Développeur web fullstack', 'Développeur fullstack'];
+const ROLES = ['Développeur fullstack', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend & mobile', 'Développeur frontend (stage)', 'Développeur frontend'];
 const EXP_SUMMARIES = [
-  'Applications web, mobiles et API livrées de bout en bout pour des entreprises et des porteurs de projets au Cameroun : cadrage, développement, déploiement sur mes serveurs et suivi.',
-  "L'app mobile, le back-office et l'API de YesDrives et YesDrives Pro, puis YESTRIS, une plateforme de collecte et de valorisation des déchets.",
-  "Plateforme de candidature, d'admission et de suivi de scolarité : API NestJS, portail des candidats et console d'administration en Next.js.",
-  'Les sites aa-digitaltech.com et aa-energy.cm avec leur API, et un portail captif Wi-Fi.',
-  "Application web de gestion de contenu et d'abonnements, du front Angular à l'API NestJS.",
+  "Conception et développement de bout en bout de l'application mobile YesDrives, publiée sur le Google Play Store, de son API et de son dashboard d'administration.",
+  "Le site de l'entreprise, de la maquette à la mise en production : aa-digitaltech.com.",
+  "La plateforme d'articles et le magazine en ligne Africa Express, avec le paiement mobile MyCoolPay. En remote, pour une équipe de Yaoundé.",
+  'Les interfaces web et mobile de la plateforme BraidsBook, en remote avec une équipe distribuée basée au Canada.',
+  "Développement et maintenance d'interfaces web sur les projets clients de l'agence, en remote.",
+  "Toute l'interface du site de l'entreprise, sous Angular.",
 ];
 
 export const FR: SiteContent = {
@@ -92,26 +93,26 @@ export const FR: SiteContent = {
     // {Tech} renders as an inline chip with its logo.
     intro: [
       'Ingénieur logiciel spécialisé dans les applications web et mobiles, basé à Douala, au Cameroun.',
-      "Diplômé d'un master professionnel de Polytechnique de Douala, je conçois des interfaces {Angular} et {Vue}, des applications {Flutter} et des API {NestJS} et {Java}.",
+      "Diplômé d'un master professionnel en génie logiciel de Polytechnique de Douala, je conçois des interfaces {Angular} et {Vue}, des applications {Flutter} et des API {NestJS} et {Spring Boot}.",
     ],
     email: EMAIL,
-    // cvUrl: '/cv-martinien-fokoue.pdf', // TODO_CONTENU : déposer le PDF dans public/ puis décommenter
+    cvUrl: '/cv-martinien-fokoue.pdf',
     avatar: '/me.jpg', // TODO_CONTENU : photo plus grande / en situation
     location: 'Douala, Cameroun',
   },
   socials: SOCIALS,
   stats: [
     { value: 40, suffix: '+', label: 'projets livrés' }, // TODO_CONTENU
-    { value: 6, suffix: ' ans', label: "d'expérience" }, // TODO_CONTENU
+    { value: 4, suffix: ' ans', label: "d'expérience" },
     { value: 15, suffix: '+', label: 'clients & associations' }, // TODO_CONTENU
     { value: 3, label: 'plateformes : web, mobile, API' },
   ],
   projects: PROJECTS.map((p) => ({ ...p, summary: SUMMARIES[p.id], ...DETAILS[p.id] })),
   experiences: EXPERIENCES.map((e, i) => ({ ...e, role: ROLES[i], summary: EXP_SUMMARIES[i] })),
   education: [
-    { school: 'Polytechnique de Douala (ENSPD)', degree: 'Master professionnel', logo: '/schools/enspd.png' }, // TODO_CONTENU : années, spécialité
-    { school: 'IUT de Douala', degree: 'Licence professionnelle', logo: '/schools/iut-douala.png' }, // TODO_CONTENU : années, spécialité
-    { school: 'IUT de Douala', degree: 'DUT', logo: '/schools/iut-douala.png' }, // TODO_CONTENU : années, spécialité
+    { school: 'Polytechnique de Douala (ENSPD)', degree: 'Master professionnel en Génie Logiciel', start: 2024, end: 2026, logo: '/schools/enspd.png' },
+    { school: 'IUT de Douala', degree: 'Licence technologique en Génie Logiciel', start: 2023, end: 2024, logo: '/schools/iut-douala.png' },
+    { school: 'IUT de Douala', degree: 'DUT en Génie Informatique', start: 2021, end: 2023, logo: '/schools/iut-douala.png' },
   ],
   stack: ['Front', 'Mobile', 'Back', 'Ops & outils'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
   ui: {
