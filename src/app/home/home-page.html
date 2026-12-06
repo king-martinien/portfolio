@@ -78,7 +78,7 @@
                 <p><b>{{ e.degree }}</b></p>
                 <p class="text-muted">{{ e.school }}</p>
                 @if (e.start) {
-                  <p class="mt-0.5 font-mono text-[11px] text-muted">{{ e.start }} — {{ e.end ?? c.ui.since }}</p>
+                  <p class="mt-0.5 font-mono text-[11px] text-muted">{{ years(e.start, e.end, c.ui.since) }}</p>
                 }
               </div>
             </li>

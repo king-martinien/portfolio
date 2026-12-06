@@ -6,7 +6,7 @@ Site personnel en français. Contact : martinienfokoue@gmail.com. Réseaux : Git
 
 Formation : Master professionnel, Polytechnique de Douala (ENSPD) ; Licence professionnelle et DUT, IUT de Douala.
 
-Stack : Angular, Vue, Tailwind, TypeScript, Flutter, Dart, NestJS, Node.js, Java, PostgreSQL, MySQL, Redis, Docker, GitHub Actions, Firebase, Claude.
+Stack : Angular, Vue, Next.js, Tailwind, TypeScript, Flutter, Dart, NestJS, Node.js, Java, PostgreSQL, MySQL, Redis, Docker, GitHub Actions, Firebase, Claude.
 
 ## Pages
 
@@ -14,14 +14,20 @@ Stack : Angular, Vue, Tailwind, TypeScript, Flutter, Dart, NestJS, Node.js, Java
 - [Projets](https://martinienfokoue.me/projets): tous les projets, filtrables (produit, client, open source)
 - [Parcours](https://martinienfokoue.me/parcours): expériences professionnelles et formation
 
+## Parcours
+
+- Depuis 2024 : ingénieur logiciel fullstack indépendant (freelance)
+- 2026 : missions YesDrives (app mobile, back-office, API) et ISLAPE (plateforme de candidature et de scolarité)
+- 2025 – 2026 : missions AA Digital Tech (sites et API) et Africa Express (application web de contenu et d'abonnements)
+
 ## Projets
 
-- [Zowia](https://martinienfokoue.me/projets/zowia): son produit. Application mobile géolocalisée (Flutter, NestJS, PostgreSQL / PostGIS). Site : https://zowia.cm
+- [Zowia](https://martinienfokoue.me/projets/zowia): son produit. Trouver la structure de santé ouverte près de soi : app mobile Flutter, API NestJS avec PostgreSQL / PostGIS, site public et back-office en Angular. Site : https://zowia.cm
 - [SOS Enfants Disparus](https://martinienfokoue.me/projets/sos-enfants-disparus): produit en cours de développement dont il est co-fondateur. Signalement et recherche des enfants disparus : app mobile, site public et back-office (Flutter, Angular, NestJS, PostgreSQL, Redis)
 - [YesDrives](https://martinienfokoue.me/projets/yesdrives): projet client. Application mobile, back-office et API (Flutter, Angular, NestJS)
 - [YesDrives Pro](https://martinienfokoue.me/projets/yesdrives-pro): projet client. Application dédiée aux professionnels de YesDrives (Flutter, NestJS)
 - [BraidsBook](https://martinienfokoue.me/projets/braidsbook): projet client. Trouver une coiffeuse et réserver (Angular, Tailwind CSS). Site : https://braidsbook.com
-- [iDieze](https://martinienfokoue.me/projets/idieze): projet client. Plateforme web (Angular)
+- [iDieze](https://martinienfokoue.me/projets/idieze): projet client. Application mobile de petites annonces : boutiques, messagerie, mise en avant des annonces (Flutter, Firebase). Site : https://idieze.com
 - [Mawanda 360](https://martinienfokoue.me/projets/mawanda): projet client. Pilotage des programmes d'incubation et d'accélération de startups (Next.js, NestJS, PostgreSQL, Docker)
 - [Cameroon Pharmacies](https://martinienfokoue.me/projets/cameroon-pharmacies): trouver la pharmacie de garde la plus proche (Angular, Flutter, Firebase)
 - [The Literary Review](https://martinienfokoue.me/projets/the-literary-review): open source. Magazine littéraire en ligne (Angular, Tailwind CSS). Site : https://tlr.martinienfokoue.me

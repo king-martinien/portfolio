@@ -7,6 +7,8 @@ import { TechLogo } from '../shared/tech-logo';
 
 type KindFilter = 'all' | Experience['kind'];
 
+import { years } from '../shared/years';
+
 @Component({
   selector: 'app-experience-page',
   imports: [LucideGraduationCap, LucideDownload, TechLogo],
@@ -14,9 +16,11 @@ type KindFilter = 'all' | Experience['kind'];
   templateUrl: './experience-page.html',
 })
 export class ExperiencePage {
+  protected readonly years = years;
   readonly lang = input.required<Lang>();
   protected readonly c = computed(() => contentFor(this.lang()));
-  protected readonly kinds: KindFilter[] = ['all', 'entreprise', 'mission', 'freelance'];
+  // A filter with nothing behind it would just empty the list.
+  protected readonly kinds = computed<KindFilter[]>(() => ['all', ...(['entreprise', 'mission', 'freelance'] as const).filter((k) => this.count(k) > 0)]);
   protected readonly kind = signal<KindFilter>('all');
   protected readonly current = computed(() => this.c().experiences.find((e) => e.current));
   protected readonly list = computed(() => {

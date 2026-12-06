@@ -24,8 +24,9 @@ describe('ExperienceList', () => {
     const el = await render(false);
     const rows = el.querySelectorAll('[data-row]');
     expect(rows.length).toBe(contentFor('fr').experiences.length - 1);
-    expect(rows[0].textContent).toContain('2022 — 2024');
-    expect(rows[0].textContent).toContain('Entreprise');
+    expect(rows[0].textContent).toContain('2026');
+    expect(rows[0].textContent).not.toContain('2026 — 2026');
+    expect(rows[0].textContent).toContain('Mission');
   });
 
   it('shows summaries only when detailed', async () => {

@@ -16,6 +16,8 @@ import { socialIcon } from '../shared/brand-icons';
 import { TechLogo } from '../shared/tech-logo';
 import { LucideGraduationCap } from '@lucide/angular';
 
+import { years } from '../shared/years';
+
 @Component({
   selector: 'app-home-page',
   imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideDownload, LucideArrowRight, RouterLink, TechLogo, LucideGraduationCap],
@@ -23,6 +25,7 @@ import { LucideGraduationCap } from '@lucide/angular';
   templateUrl: './home-page.html',
 })
 export class HomePage {
+  protected readonly years = years;
   readonly lang = input.required<Lang>();
   protected readonly socialIcon = socialIcon;
   protected readonly c = computed(() => contentFor(this.lang()));

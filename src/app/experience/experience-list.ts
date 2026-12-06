@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { contentFor } from '../content/content';
 import { Experience, Lang } from '../content/types';
 
+import { years } from '../shared/years';
+
 @Component({
   selector: 'app-experience-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,11 +26,11 @@ import { Experience, Lang } from '../content/types';
           <li data-row class="border-b border-line py-3 text-sm last:border-0">
             <p class="flex items-center justify-between gap-2"><b>{{ e.company }}</b><span class="rounded border border-edge px-1.5 font-mono text-[10px] text-muted">{{ ui().kinds[e.kind] }}</span></p>
             <p class="text-muted">{{ e.role }}</p>
-            <p class="mt-0.5 font-mono text-[11px] text-muted">{{ e.start }} — {{ e.end }}</p>
+            <p class="mt-0.5 font-mono text-[11px] text-muted">{{ years(e.start, e.end, '') }}</p>
           </li>
         } @else {
           <li data-row class="grid grid-cols-[6.5rem_1fr_auto] items-baseline gap-x-4 border-b border-line py-3 text-sm">
-            <span class="font-mono text-xs text-muted">{{ e.start }} — {{ e.end }}</span>
+            <span class="font-mono text-xs text-muted">{{ years(e.start, e.end, '') }}</span>
             <span><b>{{ e.company }}</b><span class="text-muted"> · {{ e.role }}</span></span>
             <span class="rounded border border-edge px-2 py-0.5 font-mono text-[10px] text-muted">{{ ui().kinds[e.kind] }}</span>
             @if (detailed()) {
@@ -42,6 +44,7 @@ import { Experience, Lang } from '../content/types';
   `,
 })
 export class ExperienceList {
+  protected readonly years = years;
   readonly items = input.required<Experience[]>();
   readonly lang = input.required<Lang>();
   readonly detailed = input(false);

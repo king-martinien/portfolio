@@ -27,6 +27,13 @@ describe('ExperiencePage', () => {
     expect(pill.getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('only offers the kinds that have at least one experience', async () => {
+    const { el } = await render();
+    const shown = [...el.querySelectorAll('button[data-kind]')].map((b) => b.getAttribute('data-kind'));
+    const used = new Set(contentFor('fr').experiences.map((e) => e.kind));
+    expect(shown).toEqual(['all', ...(['entreprise', 'mission', 'freelance'] as const).filter((k) => used.has(k))]);
+  });
+
   it('shows the education with the school logos', async () => {
     const { el } = await render();
     const section = el.querySelector('[data-education]')!;
@@ -35,5 +42,12 @@ describe('ExperiencePage', () => {
     expect(section.querySelectorAll('li').length).toBe(edu.length);
     expect(section.querySelector('img[src="/schools/enspd.png"]')).not.toBeNull();
     expect(section.textContent).toContain('IUT de Douala');
+  });
+
+  it('shows each degree as its own card, degree as a heading', async () => {
+    const { el } = await render();
+    const cards = el.querySelectorAll('[data-education] [data-edu-card]');
+    expect(cards.length).toBe(3);
+    expect(cards[0].querySelector('h3')!.textContent).toContain('Master');
   });
 });

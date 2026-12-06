@@ -22,7 +22,7 @@
   </header>
 
   <div class="mt-12 flex flex-wrap items-center gap-2 border-b border-line pb-5 text-sm" role="group" aria-label="Filtrer le parcours">
-    @for (k of kinds; track k) {
+    @for (k of kinds(); track k) {
       <button
         type="button"
         [attr.data-kind]="k"
@@ -41,7 +41,7 @@
     @for (e of list(); track e.company + e.start) {
       <li class="grid gap-x-8 gap-y-3 border-b border-line py-8 last:border-0 md:grid-cols-[10rem_1fr]">
         <div class="font-mono text-xs text-muted">
-          <p>{{ e.start }} — {{ e.end ?? ui.since }}</p>
+          <p>{{ years(e.start, e.end, ui.since) }}</p>
           @if (e.current) {
             <p class="mt-2 inline-flex items-center gap-1.5 text-running">
               <span class="running-dot size-1.5 rounded-full bg-running" aria-hidden="true"></span>running
@@ -78,21 +78,24 @@
     <h2 id="education-title" class="flex items-center gap-2 border-b border-line pb-5 text-2xl font-bold">
       <svg lucideGraduationCap size="22" aria-hidden="true" class="text-accent-soft"></svg><span class="trim">{{ ui.educationTitle }}</span>
     </h2>
-    <ul>
+    <ol class="mt-6 grid gap-4 md:grid-cols-3">
       @for (e of c().education; track e.school + e.degree) {
-        <li class="grid gap-x-8 gap-y-3 border-b border-line py-6 last:border-0 md:grid-cols-[10rem_1fr]">
-          <p class="font-mono text-xs text-muted">{{ e.start ? e.start + ' — ' + (e.end ?? ui.since) : '' }}</p>
-          <div class="flex items-center gap-4">
+        <li data-edu-card class="flex flex-col rounded-2xl border border-line bg-night-2/40 p-5">
+          <div class="flex items-start justify-between gap-3">
             @if (e.logo; as logo) {
-              <img [src]="logo" alt="" width="44" height="44" class="size-11 flex-none rounded-xl bg-white object-contain p-1" />
+              <img [src]="logo" alt="" width="48" height="48" class="size-12 flex-none rounded-xl bg-white object-contain p-1" />
             }
-            <div>
-              <p class="font-semibold">{{ e.degree }}</p>
-              <p class="text-sm text-muted">{{ e.school }}</p>
-            </div>
+            @if (e.start) {
+              <p data-edu-dates class="rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-muted">{{ years(e.start, e.end, ui.since) }}</p>
+            }
           </div>
+          <h3 class="mt-5 text-lg font-bold leading-snug">{{ e.degree }}</h3>
+          @if (e.field) {
+            <p class="mt-1 text-sm text-accent-soft">{{ e.field }}</p>
+          }
+          <p class="mt-auto pt-4 text-sm text-muted">{{ e.school }}</p>
         </li>
       }
-    </ul>
+    </ol>
   </section>
 </div>

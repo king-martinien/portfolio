@@ -36,6 +36,30 @@ describe('site content', () => {
       expect(c.projects.some((p) => p.featured && p.archive)).toBe(false);
     });
 
+    it(`(${c.lang}) lists NestJS among the back-end tools`, () => {
+      expect(c.stack.find((g) => g.label === 'Back')!.items).toContain('NestJS');
+    });
+
+    it(`(${c.lang}) shows Zowia's public site and its admin back-office`, () => {
+      const z = c.projects.find((p) => p.id === 'zowia')!;
+      expect(z.site).toBe('https://zowia.cm');
+      expect(z.stack).toContain('Angular');
+      expect(z.features.join(' ')).toMatch(/back-office/i);
+      expect(z.features.join(' ')).toMatch(/site public/i);
+    });
+
+    it(`(${c.lang}) describes the iDieze app with its real link`, () => {
+      const d = c.projects.find((p) => p.id === 'idieze')!;
+      expect(d.site).toBe('https://idieze.com');
+      expect(d.summary).not.toBe('Plateforme web iDieze.');
+      expect(d.features.length).toBeGreaterThanOrEqual(4);
+    });
+
+    it(`(${c.lang}) has no placeholder companies in the parcours`, () => {
+      const names = c.experiences.map((e) => e.company).join(' ');
+      expect(names).not.toMatch(/Entreprise X|Client Y/);
+    });
+
     it(`(${c.lang}) has exactly one current experience`, () => {
       expect(c.experiences.filter((e) => e.current).length).toBe(1);
     });

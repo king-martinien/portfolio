@@ -46,6 +46,8 @@ export interface Education {
   end?: number;
   school: string;
   degree: string;
+  /** Spécialité, e.g. « Génie logiciel ». */
+  field?: string;
 }
 
 export interface Stat {
