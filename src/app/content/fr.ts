@@ -8,10 +8,8 @@ const SUMMARIES: Record<string, string> = {
   braidsbook: 'Trouver la coiffeuse qui vous correspond, et réserver.',
   idieze: 'Petites annonces : ouvrir sa boutique, vendre et acheter près de chez soi.',
   'sos-enfants-disparus': 'Plateforme de signalement et de recherche des enfants disparus : app mobile, site public et back-office.',
+  'africa-express': "Plateforme d'articles et magazine en ligne, avec abonnements et paiement mobile.",
   mawanda: "Plateforme de pilotage des programmes d'incubation et d'accélération de startups.",
-  'cameroon-pharmacies': 'Trouver la pharmacie de garde la plus proche, sur web et mobile.',
-  'the-literary-review': 'Magazine littéraire : interviews, articles et une lecture soignée.',
-  'kamer-procedures': 'Les démarches administratives camerounaises dans une appli mobile.',
 };
 
 // shortcut: about/features are placeholders written from the repos, replace with the real story of each project.
@@ -51,6 +49,13 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
     ],
     features: ["Signalement d'une disparition", 'Diffusion des alertes', 'Back-office de suivi des dossiers', 'Application mobile Android et iOS'], // TODO_CONTENU
   },
+  'africa-express': {
+    about: [
+      "Africa Express est une plateforme d'articles et un magazine en ligne, avec des contenus réservés aux abonnés.",
+      "J'ai conçu le front en Angular et l'API en NestJS avec PostgreSQL, en remote pour une équipe de Yaoundé, et intégré le paiement mobile MyCoolPay pour les abonnements.",
+    ],
+    features: ['Articles et magazine en ligne', 'Abonnements', 'Paiement mobile MyCoolPay', 'Back-office de gestion des contenus'],
+  },
   mawanda: {
     about: [
       "Mawanda 360 aide une structure d'accompagnement à piloter ses programmes d'incubation et d'accélération : candidatures, suivi des startups et indicateurs.", // TODO_CONTENU
@@ -58,30 +63,18 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
     ],
     features: ['Collecte des candidatures', 'Espace de suivi des startups', 'Indicateurs et exports', 'Administration des accès'], // TODO_CONTENU
   },
-  'cameroon-pharmacies': {
-    about: [
-      'Au Cameroun, trouver une pharmacie de garde ouverte la nuit ou le week-end relève souvent du bouche-à-oreille. Cameroon Pharmacies centralise ces informations.', // TODO_CONTENU
-      "L'application web est construite avec Angular, l'application mobile avec Flutter, et les données passent par Firebase.",
-    ],
-    features: ['Pharmacies les plus proches selon la position', 'Pharmacies de garde', 'Itinéraire et appel en un geste'], // TODO_CONTENU
-  },
-  'the-literary-review': {
-    about: ["Un magazine littéraire en ligne pensé pour la lecture : interviews d'auteurs, articles de fond et une typographie soignée.", 'Le projet est open source, construit avec Angular et Tailwind CSS.'],
-    features: ['Interviews et articles de fond', 'Mise en page centrée sur la lecture', 'Code source ouvert'],
-  },
-  'kamer-procedures': {
-    about: ['Les démarches administratives camerounaises (pièces, coûts, délais) regroupées dans une application mobile .NET MAUI.'],
-    features: ['Fiches démarche détaillées', 'Liste des pièces à fournir'], // TODO_CONTENU
-  },
+
+
+
 };
 
-const ROLES = ['Développeur fullstack', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend & mobile', 'Développeur frontend (stage)', 'Développeur frontend'];
+const ROLES = ['Développeur fullstack', 'Développeur frontend & mobile', 'Développeur frontend (temps partiel)', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend'];
 const EXP_SUMMARIES = [
   "Conception et développement de bout en bout de l'application mobile YesDrives, publiée sur le Google Play Store, de son API et de son dashboard d'administration.",
+  'Les interfaces web et mobile de la plateforme BraidsBook, en remote avec une équipe distribuée basée au Canada.',
+  "Développement et maintenance d'interfaces web sur les projets clients de l'agence, à temps partiel et en remote.",
   "Le site de l'entreprise, de la maquette à la mise en production : aa-digitaltech.com.",
   "La plateforme d'articles et le magazine en ligne Africa Express, avec le paiement mobile MyCoolPay. En remote, pour une équipe de Yaoundé.",
-  'Les interfaces web et mobile de la plateforme BraidsBook, en remote avec une équipe distribuée basée au Canada.',
-  "Développement et maintenance d'interfaces web sur les projets clients de l'agence, en remote.",
   "Toute l'interface du site de l'entreprise, sous Angular.",
 ];
 

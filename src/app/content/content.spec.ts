@@ -36,6 +36,17 @@ describe('site content', () => {
       expect(c.projects.some((p) => p.featured && p.archive)).toBe(false);
     });
 
+    it(`(${c.lang}) shows Africa Express on the home page, with its site`, () => {
+      const a = c.projects.find((p) => p.id === 'africa-express')!;
+      expect(a.site).toBe('https://africa-express.cm');
+      expect(a.featured).toBe(true);
+    });
+
+    it(`(${c.lang}) no longer lists Cameroon Pharmacies, The Literary Review or Kamer Procédures`, () => {
+      const ids = c.projects.map((p) => p.id);
+      for (const gone of ['cameroon-pharmacies', 'the-literary-review', 'kamer-procedures']) expect(ids).not.toContain(gone);
+    });
+
     it(`(${c.lang}) lists NestJS among the back-end tools`, () => {
       expect(c.stack.find((g) => g.label === 'Back')!.items).toContain('NestJS');
     });
@@ -65,18 +76,19 @@ describe('site content', () => {
       expect(c.education[0].degree).toContain('Génie Logiciel');
     });
 
-    it(`(${c.lang}) follows the CV's experience, YesDrives first and current`, () => {
-      expect(c.experiences.map((e) => e.company)).toEqual(['YesDrives', 'AA Digital Tech', 'Africa Express', 'L.SAHA TECH', 'Nextbiot Consulting', 'iDieze']);
-      expect(c.experiences[0].current).toBe(true);
+    it(`(${c.lang}) shows his three ongoing roles first, then the past ones`, () => {
+      expect(c.experiences.map((e) => e.company)).toEqual(['YesDrives', 'L.SAHA TECH', 'Nextbiot Consulting', 'AA Digital Tech', 'Africa Express', 'iDieze']);
+      expect(c.experiences.filter((e) => e.current).map((e) => e.company)).toEqual(['YesDrives', 'L.SAHA TECH', 'Nextbiot Consulting']);
+      expect(c.experiences.filter((e) => e.current).every((e) => e.end === undefined)).toBe(true);
+      const nextbiot = c.experiences.find((e) => e.company === 'Nextbiot Consulting')!;
+      expect(nextbiot.role).toContain('temps partiel');
+      expect(c.experiences.find((e) => e.company === 'L.SAHA TECH')!.kind).toBe('freelance');
     });
 
     it(`(${c.lang}) offers the CV for download`, () => {
       expect(c.profile.cvUrl).toBe('/cv-martinien-fokoue.pdf');
     });
 
-    it(`(${c.lang}) has exactly one current experience`, () => {
-      expect(c.experiences.filter((e) => e.current).length).toBe(1);
-    });
 
     it(`(${c.lang}) never uses the copied headings`, () => {
       const all = strings(c).join('\n');

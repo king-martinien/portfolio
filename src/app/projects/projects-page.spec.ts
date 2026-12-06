@@ -41,4 +41,15 @@ describe('ProjectsPage', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelectorAll('app-project-card').length).toBe(contentFor('fr').projects.length);
   });
+
+  it('only offers filters that have projects behind them', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(ProjectsPage);
+    fixture.componentRef.setInput('lang', 'fr');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const used = new Set(contentFor('fr').projects.map((p) => p.category));
+    const shown = [...el.querySelectorAll('button[data-filter]')].map((b) => b.getAttribute('data-filter'));
+    expect(shown).toEqual(['all', ...(['client', 'produit', 'open-source'] as const).filter((k) => used.has(k))]);
+  });
 });

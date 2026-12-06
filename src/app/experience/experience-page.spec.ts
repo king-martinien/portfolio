@@ -52,4 +52,10 @@ describe('ExperiencePage', () => {
     expect(rows[0].querySelector('h3')!.textContent).toContain('Master');
     expect(el.querySelector('[data-edu-card]')).toBeNull();
   });
+
+  it('lists every ongoing role in the header card', async () => {
+    const { el } = await render();
+    const names = [...el.querySelectorAll('[data-now] [data-now-item] b')].map((b) => b.textContent);
+    expect(names).toEqual(['YesDrives', 'L.SAHA TECH', 'Nextbiot Consulting']);
+  });
 });

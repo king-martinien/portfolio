@@ -8,8 +8,8 @@ import { years } from '../shared/years';
   selector: 'app-experience-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (current(); as c) {
-      <div data-current class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-accent/40 px-4 py-3 text-sm">
+    @for (c of current(); track c.company) {
+      <div data-current class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2 rounded-xl border border-accent/40 px-4 py-3 text-sm">
         <span class="running-dot size-2 flex-none rounded-full bg-running" aria-hidden="true"></span>
         <span class="font-mono text-xs text-running">running</span>
         <span><b>{{ c.company }}</b><span class="text-muted"> · {{ c.role }}</span></span>
@@ -51,6 +51,6 @@ export class ExperienceList {
   /** Narrow sidebar layout (home page). */
   readonly compact = input(false);
   protected readonly ui = computed(() => contentFor(this.lang()).ui);
-  protected readonly current = computed(() => this.items().find((e) => e.current));
+  protected readonly current = computed(() => this.items().filter((e) => e.current));
   protected readonly past = computed(() => this.items().filter((e) => !e.current));
 }

@@ -12,6 +12,14 @@ async function render(detailed: boolean) {
 }
 
 describe('ExperienceList', () => {
+  it('pins every ongoing role with a running dot', async () => {
+    const el = await render(false);
+    const n = contentFor('fr').experiences.filter((e) => e.current).length;
+    expect(n).toBeGreaterThan(1);
+    expect(el.querySelectorAll('[data-current]').length).toBe(n);
+    expect(el.querySelectorAll('[data-current] .running-dot').length).toBe(n);
+  });
+
   it('pins the current role first with a running dot', async () => {
     const el = await render(false);
     const current = el.querySelector('[data-current]')!;
@@ -23,7 +31,7 @@ describe('ExperienceList', () => {
   it('lists past roles with a mono date range and their kind', async () => {
     const el = await render(false);
     const rows = el.querySelectorAll('[data-row]');
-    expect(rows.length).toBe(contentFor('fr').experiences.length - 1);
+    expect(rows.length).toBe(contentFor('fr').experiences.filter((e) => !e.current).length);
     expect(rows[0].textContent).toContain('2025');
     expect(rows[0].textContent).not.toContain('2025 — 2025');
     expect(rows[0].textContent).toContain('Freelance');

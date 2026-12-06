@@ -15,7 +15,7 @@ import { ProjectCard } from './project-card';
       <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-5xl">{{ ui().projectsPageTitle }}</h1>
       <p class="mt-4 max-w-2xl leading-relaxed text-muted">{{ ui().projectsIntro }}</p>
       <div class="mt-10 flex flex-wrap items-center gap-2 border-b border-line pb-5 text-sm" role="group" aria-label="Filtrer les projets">
-        @for (f of filters; track f) {
+        @for (f of filters(); track f) {
           <button
             type="button"
             [attr.data-filter]="f"
@@ -38,7 +38,8 @@ import { ProjectCard } from './project-card';
 })
 export class ProjectsPage {
   readonly lang = input.required<Lang>();
-  protected readonly filters: ProjectFilter[] = ['all', 'client', 'produit', 'open-source'];
+  // A pill with nothing behind it would just empty the grid.
+  protected readonly filters = computed<ProjectFilter[]>(() => ['all', ...(['client', 'produit', 'open-source'] as const).filter((f) => this.counts()[f] > 0)]);
   protected readonly filter = signal<ProjectFilter>('all');
   private readonly content = computed(() => contentFor(this.lang()));
   protected readonly ui = computed(() => this.content().ui);

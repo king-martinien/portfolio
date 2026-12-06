@@ -8,7 +8,7 @@ const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 test('llms.txt lists every project page', () => {
   const llms = read('../public/llms.txt');
   const ids = [...read('../src/app/content/shared.ts').matchAll(/\{ id: '([^']+)'/g)].map((m) => m[1]);
-  assert.ok(ids.length >= 10);
+  assert.ok(ids.length >= 5); // guards against the regex silently matching nothing
   for (const id of ids) assert.ok(llms.includes(`https://martinienfokoue.me/projets/${id}`), id);
 });
 

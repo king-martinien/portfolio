@@ -22,7 +22,7 @@ export class ExperiencePage {
   // A filter with nothing behind it would just empty the list.
   protected readonly kinds = computed<KindFilter[]>(() => ['all', ...(['entreprise', 'mission', 'freelance'] as const).filter((k) => this.count(k) > 0)]);
   protected readonly kind = signal<KindFilter>('all');
-  protected readonly current = computed(() => this.c().experiences.find((e) => e.current));
+  protected readonly current = computed(() => this.c().experiences.filter((e) => e.current));
   protected readonly list = computed(() => {
     const k = this.kind();
     return this.c().experiences.filter((e) => k === 'all' || e.kind === k);
