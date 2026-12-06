@@ -25,6 +25,7 @@ export class ProjectDetailPage {
   protected readonly back = computed(() => PATHS[this.lang()].projects);
   protected readonly pill = CATEGORY_PILL;
   protected readonly label = CATEGORY_LABEL;
+  protected readonly host = (url: string) => new URL(url).host.replace(/^www\./, '');
 
   constructor() {
     const seo = injectSeo();

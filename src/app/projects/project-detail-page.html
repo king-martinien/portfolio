@@ -1,88 +1,111 @@
-<div class="mx-auto max-w-6xl px-6 py-10"><div class="max-w-3xl">
-  <a [routerLink]="back()" class="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink">
-    <svg lucideArrowLeft size="14" aria-hidden="true"></svg><span class="trim">{{ t().back }}</span>
+<div class="mx-auto grid max-w-6xl gap-6 px-6 py-10 md:grid-cols-[2.25rem_1fr] md:gap-10">
+  <a data-back [routerLink]="back()" [attr.aria-label]="t().back" class="flex size-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-edge hover:text-ink">
+    <svg lucideArrowLeft size="16" aria-hidden="true"></svg>
   </a>
 
-  @if (project(); as p) {
-    <article class="mt-8">
-      <header class="flex items-center gap-4">
-        <app-project-logo [project]="p" [size]="64" />
-        <div>
-          <h1 class="text-3xl font-bold tracking-tight">{{ p.name }}</h1>
-          <span class="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px]" [class]="pill[p.category]">{{ label[p.category] }}</span>
-          @if (p.role) {
-            <span data-role class="ml-1.5 mt-1 inline-block rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">{{ p.role }}</span>
-          }
-        </div>
-      </header>
-      <p class="mt-6 text-lg text-muted">{{ p.summary }}</p>
-
-      @if (p.site || p.repo) {
-        <div class="mt-6 flex flex-wrap gap-3 text-sm">
-          @if (p.site) {
-            <a [href]="p.site" target="_blank" rel="noopener" class="btn btn-primary">
-              <svg lucideExternalLink size="16" aria-hidden="true"></svg><span class="trim">{{ t().visit }}</span>
-            </a>
-          }
-          @if (p.repo) {
-            <a [href]="p.repo" target="_blank" rel="noopener" class="btn btn-outline">
-              <svg lucideCode size="16" aria-hidden="true"></svg><span class="trim">{{ t().code }}</span>
-            </a>
-          }
-        </div>
-      }
-
-      <section data-about class="mt-12 border-t border-line pt-8">
-        <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().about }}</h2>
-        <div class="mt-4 space-y-4 leading-relaxed">
-          @for (para of p.about; track $index) {
-            <p>{{ para }}</p>
-          }
-        </div>
-      </section>
-
-      <section class="mt-10">
-        <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().features }}</h2>
-        <ul class="mt-4 space-y-2.5">
-          @for (f of p.features; track f) {
-            <li data-feature class="flex gap-3">
-              <svg lucideCheck size="18" aria-hidden="true" class="mt-0.5 flex-none text-accent-soft"></svg>{{ f }}
-            </li>
-          }
-        </ul>
-      </section>
-
-      <section data-stack class="mt-10">
-        <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().stack }}</h2>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          @for (s of p.stack; track s) {
-            <li class="inline-flex items-center gap-2 rounded-full border border-edge px-3 py-1 text-sm">
-              <app-tech-logo [name]="s" />
-              <span class="trim">{{ s }}</span>
-            </li>
-          }
-        </ul>
-      </section>
-
-      <section class="mt-10">
-        <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().infos }}</h2>
-        <dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div class="rounded-xl border border-line p-4">
-            <dt class="text-xs text-muted">{{ t().platform }}</dt>
-            <dd class="mt-1 font-semibold">{{ p.platform }}</dd>
+  <div class="max-w-3xl">
+    @if (project(); as p) {
+      <article>
+        <header class="flex items-center gap-4">
+          <app-project-logo [project]="p" [size]="56" />
+          <div>
+            <h1 class="text-3xl font-bold tracking-tight">{{ p.name }}</h1>
+            <span class="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px]" [class]="pill[p.category]">{{ label[p.category] }}</span>
+            @if (p.wip) {
+              <span class="ml-1.5 mt-1 inline-block rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">en cours</span>
+            }
           </div>
-          <div class="rounded-xl border border-line p-4">
-            <dt class="text-xs text-muted">{{ t().year }}</dt>
-            <dd class="mt-1 font-semibold">{{ p.year }}</dd>
+        </header>
+        <p class="mt-6 text-lg leading-relaxed text-muted">{{ p.summary }}</p>
+
+        @if (p.site || p.repo) {
+          <div data-links class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+            @if (p.site) {
+              <a [href]="p.site" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
+                <svg lucideExternalLink size="14" aria-hidden="true"></svg><span class="trim">{{ host(p.site) }}</span>
+              </a>
+            }
+            @if (p.repo) {
+              <a [href]="p.repo" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 transition-colors hover:text-ink">
+                <svg lucideCode size="14" aria-hidden="true"></svg><span class="trim">{{ t().code }}</span>
+              </a>
+            }
           </div>
-          <div class="rounded-xl border border-line p-4">
-            <dt class="text-xs text-muted">{{ t().category }}</dt>
-            <dd class="mt-1 font-semibold capitalize">{{ label[p.category] }}</dd>
+        }
+
+        <section data-about class="mt-10 border-t border-line pt-8">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-muted">{{ t().about }}</h2>
+          <div class="mt-4 space-y-4 leading-relaxed">
+            @for (para of p.about; track $index) {
+              <p>{{ para }}</p>
+            }
           </div>
-        </dl>
-      </section>
-    </article>
-  } @else {
-    <p class="mt-10 text-xl">{{ ui().notFound }}</p>
-  }
-</div></div>
+        </section>
+
+        <section class="mt-10">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-muted">{{ t().features }}</h2>
+          <ul class="mt-4 space-y-2.5">
+            @for (f of p.features; track f) {
+              <li data-feature class="flex gap-3">
+                <svg lucideCheck size="18" aria-hidden="true" class="mt-0.5 flex-none text-accent-soft"></svg>{{ f }}
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section data-stack class="mt-10">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-muted">{{ t().stack }}</h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            @for (s of p.stack; track s) {
+              <li class="inline-flex items-center gap-2 rounded-full border border-line bg-night-2/50 px-3 py-1 text-sm">
+                <app-tech-logo [name]="s" />
+                <span class="trim">{{ s }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section data-infos class="mt-10">
+          <h2 class="text-xs font-semibold uppercase tracking-widest text-muted">{{ t().infos }}</h2>
+          <dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
+            <div class="rounded-xl border border-line p-4">
+              <dt class="text-xs text-muted">{{ t().platform }}</dt>
+              <dd class="mt-1 font-semibold">{{ p.platform }}</dd>
+            </div>
+            <div class="rounded-xl border border-line p-4">
+              <dt class="text-xs text-muted">{{ t().year }}</dt>
+              <dd class="mt-1 font-semibold">{{ p.year }}</dd>
+            </div>
+            <div class="rounded-xl border border-line p-4">
+              <dt class="text-xs text-muted">{{ t().category }}</dt>
+              <dd class="mt-1 font-semibold capitalize">{{ label[p.category] }}</dd>
+            </div>
+            @if (p.role) {
+              <div class="rounded-xl border border-line p-4">
+                <dt class="text-xs text-muted">{{ t().role }}</dt>
+                <dd class="mt-1 font-semibold">{{ p.role }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        @if (p.site || p.repo) {
+          <div class="mt-10 flex flex-wrap gap-3 text-sm">
+            @if (p.site) {
+              <a [href]="p.site" target="_blank" rel="noopener" class="btn btn-primary">
+                <svg lucideExternalLink size="16" aria-hidden="true"></svg><span class="trim">{{ t().visit }}</span>
+              </a>
+            }
+            @if (p.repo) {
+              <a [href]="p.repo" target="_blank" rel="noopener" class="btn btn-outline">
+                <svg lucideCode size="16" aria-hidden="true"></svg><span class="trim">{{ t().code }}</span>
+              </a>
+            }
+          </div>
+        }
+      </article>
+    } @else {
+      <p class="text-xl">{{ ui().notFound }}</p>
+    }
+  </div>
+</div>
