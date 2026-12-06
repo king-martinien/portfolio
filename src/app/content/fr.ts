@@ -41,7 +41,8 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
   braidsbook: {
     about: [
       "BraidsBook met en relation les clientes avec des coiffeuses et des salons de tresses, chacun avec son espace : la cliente découvre et réserve, la coiffeuse gère son activité.",
-      "Chez L.SAHA TECH, au sein d'une équipe distribuée, j'ai développé les interfaces web en Angular (avec rendu serveur) et l'application mobile Flutter : carte Google Maps, réservation, messagerie en temps réel et paiement Stripe.",
+      "La plateforme a deux sites web, braidsbook.com pour les clientes et pro.braidsbook.com pour les coiffeuses et les salons, plus des applications mobiles sur Google Play et l'App Store.",
+      "Chez L.SAHA TECH, au sein d'une équipe distribuée, j'ai travaillé sur la partie web : les deux sites en Angular (avec rendu serveur) et le dashboard d'administration.",
     ],
     features: ["Découverte des coiffeuses sur la carte", "Réservation et gestion des créneaux", "Messagerie entre cliente et coiffeuse", "Boutique de produits capillaires", "Abonnements et tableau de bord pro", "Avis, catalogue de coiffures et parrainage"],
   },
@@ -49,7 +50,7 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
   idieze: {
     about: [
       'iDieze est une application mobile de petites annonces : chacun ouvre sa boutique, publie ses articles et discute directement avec les acheteurs.',
-      "Elle est construite en Flutter sur Firebase (authentification, Firestore, notifications) et propose la mise en avant payante des annonces et un programme de parrainage.",
+      "L'application est construite en Flutter sur Firebase (authentification, Firestore, notifications), avec une version web en Angular. Elle propose la mise en avant payante des annonces et un programme de parrainage.",
     ],
     features: ['Boutiques et annonces', 'Messagerie entre acheteurs et vendeurs', 'Mise en avant (boost) des annonces', 'Recherche par position sur la carte', 'Notifications push', 'Parrainage'],
   },
@@ -81,10 +82,10 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
 
 };
 
-const ROLES = ['Développeur fullstack', 'Développeur frontend & mobile', 'Développeur frontend (temps partiel)', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend'];
+const ROLES = ['Développeur fullstack', 'Développeur frontend', 'Développeur frontend (temps partiel)', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend'];
 const EXP_SUMMARIES = [
   "Conception et développement de bout en bout de YesDrives, une auto-école numérique : l'app élève et l'app moniteur YesDrives Pro, publiées sur Google Play et l'App Store, l'API et le dashboard d'administration.",
-  'Les interfaces web et mobile de la plateforme BraidsBook, en remote avec une équipe distribuée basée au Canada.',
+  "La partie web de BraidsBook : le site des clientes, l'espace pro des coiffeuses et des salons, et le dashboard d'administration. En remote avec une équipe distribuée basée au Canada.",
   "Développement et maintenance d'interfaces web sur les projets clients de l'agence, à temps partiel et en remote.",
   "Le site de l'entreprise, de la maquette à la mise en production : aa-digitaltech.com.",
   "La plateforme d'articles et le magazine en ligne Africa Express, avec le paiement mobile MyCoolPay. En remote, pour une équipe de Yaoundé.",
@@ -163,6 +164,7 @@ export const FR: SiteContent = {
       year: 'Année',
       category: 'Type',
       visit: 'Voir le site',
+      proSite: 'Espace pro',
       code: 'Voir le code',
     },
     menu: 'Menu',

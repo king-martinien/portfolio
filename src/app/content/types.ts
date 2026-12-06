@@ -14,6 +14,8 @@ export interface Project {
   stack: string[];
   /** Live site and/or source code; at least one is set. */
   site?: string;
+  /** Second site for professionals (e.g. pro.braidsbook.com). */
+  proSite?: string;
   repo?: string;
   /** Store listings, when the app is published. */
   playStore?: string;
@@ -112,7 +114,8 @@ export interface UiStrings {
   explore: string;
   photoAlt: string;
   followOn: string;
-  projectDetail: { back: string; about: string; features: string; stack: string; infos: string; platform: string; year: string; category: string; visit: string; code: string };
+  projectDetail: { back: string; about: string; features: string; stack: string; infos: string; platform: string; year: string; category: string; visit: string;
+      proSite: string; code: string };
   menu: string;
 }
 

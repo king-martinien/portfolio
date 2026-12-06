@@ -41,10 +41,10 @@
       }
       <!-- Socials live in the card so they tilt with the photo. -->
       <figcaption>
-        <ul data-photo-socials class="grid grid-cols-2 gap-x-4 gap-y-3 px-1.5 pb-1 pt-4 text-sm">
+        <ul data-photo-socials class="flex flex-wrap gap-x-5 gap-y-3 px-1.5 pb-1 pt-4 text-sm">
           @for (s of c.socials; track s.label) {
             <li>
-              <a [href]="s.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
+              <a [href]="s.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 whitespace-nowrap text-muted transition-colors hover:text-ink">
                 <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4 flex-none"></svg><span class="trim">{{ c.ui.followOn }} {{ s.label }}</span><span class="sr-only"> (nouvel onglet)</span>
               </a>
             </li>

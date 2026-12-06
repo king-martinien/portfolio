@@ -17,11 +17,16 @@
       </header>
       <p class="mt-6 text-lg text-muted">{{ p.summary }}</p>
 
-      @if (p.site || p.repo || p.playStore || p.appStore) {
+      @if (p.site || p.proSite || p.repo || p.playStore || p.appStore) {
         <div class="mt-6 flex flex-wrap gap-3 text-sm">
           @if (p.site) {
             <a [href]="p.site" target="_blank" rel="noopener" class="btn btn-primary">
               <svg lucideExternalLink size="16" aria-hidden="true"></svg><span class="trim">{{ t().visit }}</span><span class="sr-only"> (nouvel onglet)</span>
+            </a>
+          }
+          @if (p.proSite) {
+            <a [href]="p.proSite" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg lucideExternalLink size="16" aria-hidden="true"></svg><span class="trim">{{ t().proSite }}</span><span class="sr-only"> (nouvel onglet)</span>
             </a>
           }
           @if (p.playStore) {

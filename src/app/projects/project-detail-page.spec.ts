@@ -68,6 +68,18 @@ describe('ProjectDetailPage', () => {
     expect(el.querySelector(`a[href="${p.site}"]`)!.textContent).toContain('Voir le site');
   });
 
+  it('links BraidsBook clients site, pro space and both stores', async () => {
+    const el = await render('braidsbook');
+    expect(el.querySelector('a[href="https://braidsbook.com"]')).not.toBeNull();
+    expect(el.querySelector('a[href="https://pro.braidsbook.com"]')!.textContent).toContain('Espace pro');
+    expect(el.querySelector('a[href*="play.google.com"][href*="com.lsahatech.braidsbook"]')).not.toBeNull();
+    expect(el.querySelector('a[href*="apps.apple.com"][href*="6748860477"]')).not.toBeNull();
+  });
+
+  it('lists Angular for the iDieze web version', async () => {
+    expect((await render('idieze')).querySelector('[data-stack]')!.textContent).toContain('Angular');
+  });
+
   it('tells screen readers that outside links open a new tab', async () => {
     const el = await render('idieze');
     for (const a of el.querySelectorAll('a[target="_blank"]')) expect(a.textContent).toContain('(nouvel onglet)');

@@ -95,6 +95,11 @@ describe('HomePage', () => {
     expect(links[0].querySelector('svg')).not.toBeNull();
   });
 
+  it('never breaks a "Suivre sur …" label over two lines (iPhone 12)', async () => {
+    const links = (await render()).querySelectorAll('[data-photo-socials] a');
+    for (const a of links) expect(a.className).toContain('whitespace-nowrap');
+  });
+
   it('puts education in the parcours card, in its own block after the experience', async () => {
     const el = await render();
     const edu = el.querySelector('[data-education]')!;
