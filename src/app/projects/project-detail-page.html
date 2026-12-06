@@ -11,7 +11,7 @@
         <div>
           <h1 class="text-3xl font-bold tracking-tight">{{ p.name }}</h1>
           @if (p.role) {
-            <span data-role class="mt-1 inline-block rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">{{ p.role }}</span>
+            <span data-role class="mt-1.5 inline-block rounded border border-edge px-1.5 py-0.5 font-mono text-[10px] text-muted">{{ p.role }}</span>
           }
         </div>
       </header>
@@ -90,9 +90,9 @@
         </section>
         <section data-stack class="mt-4 border-t border-line pt-4">
           <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().stack }}</h2>
-          <ul class="mt-3 space-y-2.5">
+          <ul class="mt-3 flex flex-wrap gap-2">
             @for (s of p.stack; track s) {
-              <li class="flex items-center gap-2.5">
+              <li class="inline-flex items-center gap-2 rounded-lg border border-line bg-night-2/50 px-2.5 py-1">
                 <app-tech-logo [name]="s" />
                 <span class="trim">{{ s }}</span>
               </li>

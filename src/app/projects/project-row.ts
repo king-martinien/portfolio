@@ -24,7 +24,7 @@ import { ProjectLogo } from './project-logo';
         <span class="flex flex-wrap items-center gap-2">
           <span class="font-semibold text-ink group-hover:text-accent-soft">{{ p.name }}</span>
           @if (p.wip) {
-            <span data-wip class="inline-flex items-center gap-1 rounded-full border border-edge px-2 py-0.5 font-mono text-[10px] text-muted"
+            <span data-wip class="inline-flex items-center gap-1 rounded border border-edge px-1.5 py-0.5 font-mono text-[10px] text-muted"
               ><span class="size-1.5 rounded-full bg-running" aria-hidden="true"></span>en cours</span
             >
           }

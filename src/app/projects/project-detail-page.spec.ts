@@ -49,6 +49,18 @@ describe('ProjectDetailPage', () => {
     expect(el.querySelector('article header')!.textContent).not.toContain('produit');
   });
 
+  it('shows the stack as the same chips as the home page', async () => {
+    for (const li of (await render('zowia')).querySelectorAll('[data-stack] li')) {
+      expect(li.className).toContain('rounded-lg');
+      expect(li.className).toContain('bg-night-2/50');
+    }
+  });
+
+  it('squares the role badge like the Freelance one', async () => {
+    const role = (await render('zowia')).querySelector('[data-role]')!;
+    expect(role.className).toMatch(/(^|\s)rounded(\s|$)/);
+  });
+
   it('links back to the projects list', async () => {
     const el = await render(project.id);
     expect(el.querySelector('a[href="/projets"]')).not.toBeNull();

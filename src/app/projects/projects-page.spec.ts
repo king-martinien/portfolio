@@ -14,7 +14,7 @@ describe('ProjectsSection (home)', () => {
     const featured = contentFor('fr').projects.filter((p) => p.featured).length;
     expect(el.querySelectorAll('app-project-row').length).toBe(featured);
     expect(el.querySelector('[aria-pressed]')).toBeNull();
-    expect(el.textContent).toContain("Ce que j'ai construit");
+    expect(el.textContent).toContain('Projets récents');
   });
 });
 

@@ -12,7 +12,7 @@ describe('language routing', () => {
 
   it('serves /parcours in French', async () => {
     const harness = await RouterTestingHarness.create('/parcours');
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Mon parcours');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Expériences & formation');
   });
 
   it('serves / as the French home', async () => {

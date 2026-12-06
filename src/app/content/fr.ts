@@ -32,7 +32,7 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
 
   zowia: {
     about: [
-      "Zowia répond à une question simple et parfois vitale : quelle structure de santé est ouverte près de moi, maintenant ? C'est mon produit, conçu et développé de bout en bout.",
+      "Zowia répond à une question simple et parfois vitale : quelle structure de santé est ouverte près de moi, maintenant ? Je l'ai fondé et j'en porte toute la partie technique.",
       "L'application mobile est en Flutter, l'API en NestJS avec PostgreSQL / PostGIS pour la recherche géolocalisée. Le site public zowia.cm, en français et en anglais, et le back-office de l'équipe sont en Angular.",
     ],
     features: ["Carte des structures de santé ouvertes autour de soi", "Gardes et onglet urgences", "Favoris consultables hors ligne", "Avis et signalement d'erreurs", "Espace pro : fiche et horaires de l'établissement", "Site public avec annuaire, en français et en anglais", "Back-office de validation pour l'équipe"],
@@ -84,10 +84,10 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
 
 const ROLES = ['Développeur fullstack', 'Développeur frontend', 'Développeur frontend & mobile (temps partiel)', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend'];
 const EXP_SUMMARIES = [
-  "Conception et développement de bout en bout de YesDrives, une auto-école numérique : l'app élève et l'app moniteur YesDrives Pro, publiées sur Google Play et l'App Store, l'API et le dashboard d'administration.",
+  "Toute la partie technique de YesDrives, une auto-école numérique : l'app élève et l'app moniteur YesDrives Pro, publiées sur Google Play et l'App Store, l'API et le dashboard d'administration.",
   "La partie web de BraidsBook : le site des clientes, l'espace pro des coiffeuses et des salons, et le dashboard d'administration. En remote avec une équipe distribuée basée au Canada.",
   "Développement et maintenance d'interfaces web et d'applications mobiles sur les projets clients de l'agence, à temps partiel et en remote.",
-  "Le site de l'entreprise, de la maquette à la mise en production : aa-digitaltech.com.",
+  "Le site vitrine de l'agence, aa-digitaltech.com, développé en Angular avec une API NestJS.",
   "La plateforme d'articles et le magazine en ligne Africa Express, avec le paiement mobile MyCoolPay. En remote, pour une équipe de Yaoundé.",
   "Toute l'interface du site de l'entreprise, sous Angular.",
 ];
@@ -100,7 +100,7 @@ export const FR: SiteContent = {
     // {Tech} renders as an inline chip with its logo.
     intro: [
       'Ingénieur logiciel spécialisé dans les applications web et mobiles, basé à Douala, au Cameroun.',
-      "Diplômé d'un master professionnel en génie logiciel de Polytechnique de Douala, je conçois des interfaces {Angular} et {Vue}, des applications {Flutter} et des API {NestJS} et {Spring Boot}.",
+      "Diplômé d'un master professionnel en génie logiciel de Polytechnique de Douala, je développe des interfaces {Angular} et {Vue}, des applications {Flutter} et des API {NestJS} et {Spring Boot}.",
     ],
     email: EMAIL,
     cvUrl: '/cv-martinien-fokoue.pdf',
@@ -127,7 +127,7 @@ export const FR: SiteContent = {
     contact: 'Me contacter',
     downloadCv: 'Télécharger le CV',
     kickers: { projects: '01 / réalisations', experience: '02 / parcours', stack: '03 / stack', blog: '04 / articles' },
-    projectsTitle: "Ce que j'ai construit",
+    projectsTitle: 'Projets récents',
     projectsCmd: '$ ls ~/projets --tri=récent',
     experienceTitle: "Là où j'ai codé",
     seeAll: 'tout voir',
@@ -141,11 +141,11 @@ export const FR: SiteContent = {
     notFound: "Cette page n'existe pas.",
     backHome: "Retour à l'accueil",
     blogTitle: 'Articles',
-    experiencePageTitle: 'Mon parcours',
+    experiencePageTitle: 'Expériences & formation',
     educationTitle: 'Formation',
-    projectsPageTitle: "Ce que j'ai construit",
-    projectsIntro: "Des produits que j'ai lancés, des applications livrées pour des clients et quelques projets open source. Chacun a sa page : le contexte, ce qu'il fait et la stack.",
-    experienceIntro: "Freelance, entreprises et missions : les équipes et les projets qui m'ont appris à livrer, du premier site vitrine aux applications métier.",
+    projectsPageTitle: 'Mes réalisations',
+    projectsIntro: "Applications mobiles, plateformes web et API : mes propres produits et des missions pour des clients au Cameroun et ailleurs. Ouvrez un projet pour voir à quoi il sert et avec quoi il est fait.",
+    experienceIntro: "Depuis 2021, je développe des applications web et mobiles en entreprise et en freelance, le plus souvent en remote. Les postes en cours d'abord, puis les précédents, et ma formation en bas de page.",
     experienceCount: 'expériences',
     allKinds: 'tout',
     since: 'depuis',

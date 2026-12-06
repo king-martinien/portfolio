@@ -20,6 +20,12 @@ describe('Header', () => {
     expect(logo.getAttribute('aria-label')).toContain('Martinien FOKOUE');
   });
 
+  it('puts the page links on the right, next to the social icons', async () => {
+    const el = (await render('fr')).nativeElement as HTMLElement;
+    const nav = el.querySelector('nav[aria-label="Navigation principale"]')!;
+    expect(nav.parentElement!.querySelector('a[aria-label="GitHub (nouvel onglet)"]')).not.toBeNull();
+  });
+
   it('draws the desktop nav as a framed bar, not a mono pill', async () => {
     const ul = (await render('fr')).nativeElement.querySelector('#site-nav') as HTMLElement;
     expect(ul.className).not.toContain('rounded-full');

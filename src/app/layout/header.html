@@ -1,28 +1,25 @@
 <header #bar class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-sm">
-  <div class="flex items-center gap-x-12">
-    <!-- Terminal-style name, like the "> whoami" of the hero. -->
-    <a data-logo [routerLink]="home()" aria-label="Martinien FOKOUE, accueil" class="font-mono text-[15px] font-semibold text-ink">
-      <span class="text-accent-soft">&gt;</span> martinien<span class="caret text-accent-soft">_</span>
-    </a>
-
-    <!-- Desktop: framed bar, the active page gets a glowing underline. -->
-    <nav aria-label="Navigation principale" class="hidden md:block">
-      <ul id="site-nav" class="flex rounded-lg bg-night-2/90 px-3 font-medium text-ink shadow-lg shadow-black/5 ring-1 ring-line backdrop-blur-sm">
-        @for (link of links(); track link.href) {
-          <li>
-            <a
-              [routerLink]="link.href"
-              routerLinkActive="is-active text-accent-soft"
-              ariaCurrentWhenActive="page"
-              class="relative block px-3 py-2 capitalize transition-colors hover:text-accent-soft after:absolute after:inset-x-1 after:-bottom-px after:h-px after:bg-linear-to-r after:from-transparent after:via-accent-soft after:to-transparent after:opacity-0 [&.is-active]:after:opacity-100"
-              >{{ link.label }}</a
-            >
-          </li>
-        }
-      </ul>
-    </nav>
-  </div>
+  <!-- Terminal-style name, like the "> whoami" of the hero. -->
+  <a data-logo [routerLink]="home()" aria-label="Martinien FOKOUE, accueil" class="font-mono text-[15px] font-semibold text-ink">
+    <span class="text-accent-soft">&gt;</span> martinien<span class="caret text-accent-soft">_</span>
+  </a>
   <div class="hidden items-center gap-4 md:flex">
+    <!-- Desktop: framed bar, the active page gets a glowing underline. -->
+  <nav aria-label="Navigation principale" class="mr-3">
+    <ul id="site-nav" class="flex rounded-lg bg-night-2/90 px-3 font-medium text-ink shadow-lg shadow-black/5 ring-1 ring-line backdrop-blur-sm">
+      @for (link of links(); track link.href) {
+        <li>
+          <a
+            [routerLink]="link.href"
+            routerLinkActive="is-active text-accent-soft"
+            ariaCurrentWhenActive="page"
+            class="relative block px-3 py-2 capitalize transition-colors hover:text-accent-soft after:absolute after:inset-x-1 after:-bottom-px after:h-px after:bg-linear-to-r after:from-transparent after:via-accent-soft after:to-transparent after:opacity-0 [&.is-active]:after:opacity-100"
+            >{{ link.label }}</a
+          >
+        </li>
+      }
+    </ul>
+  </nav>
     @for (s of socials(); track s.label) {
       <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label + ' (nouvel onglet)'" class="text-muted transition-colors hover:text-ink">
         <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>

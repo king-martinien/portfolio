@@ -23,12 +23,12 @@ import { ProjectLogo } from './project-logo';
         <app-project-logo [project]="p" [size]="44" />
         <div class="flex flex-wrap justify-end gap-1.5">
           @if (p.wip) {
-            <span class="inline-flex items-center gap-1 rounded-full border border-edge px-2 py-0.5 font-mono text-[10px] text-muted"
+            <span data-wip class="inline-flex items-center gap-1 rounded border border-edge px-1.5 py-0.5 font-mono text-[10px] text-muted"
               ><span class="size-1.5 rounded-full bg-running" aria-hidden="true"></span>en cours</span
             >
           }
           @if (p.role) {
-            <span data-role class="rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">{{ p.role }}</span>
+            <span data-role class="rounded border border-edge px-1.5 py-0.5 font-mono text-[10px] text-muted">{{ p.role }}</span>
           }
         </div>
       </div>

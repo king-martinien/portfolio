@@ -18,6 +18,11 @@ async function render(project: Project, index = 0) {
 }
 
 describe('ProjectRow', () => {
+  it('squares the "en cours" badge like the Freelance one', async () => {
+    const wip = (await render({ ...base, wip: true })).querySelector('[data-wip]')!;
+    expect(wip.className).toMatch(/(^|\s)rounded(\s|$)/);
+  });
+
   it('shows no client/produit tag', async () => {
     const el = await render(base);
     expect(el.textContent).not.toContain('client');
