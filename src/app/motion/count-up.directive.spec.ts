@@ -50,11 +50,27 @@ describe('CountUp', () => {
 });
 
 describe('CountUp with motion', () => {
-  beforeEach(() => vi.stubGlobal('IntersectionObserver', StubObserver));
-  afterEach(() => vi.unstubAllGlobals());
-
-  it('counts from 0 and ends on the exact value', async () => {
+  const at = (top: number) => vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ top, bottom: top + 20 } as DOMRect);
+  beforeEach(() => {
+    observed = undefined;
+    vi.stubGlobal('IntersectionObserver', StubObserver);
     vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it('does not count when already on screen at load: the first view never changes', async () => {
+    at(100);
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    expect(observed).toBeUndefined();
+    expect((fixture.nativeElement as HTMLElement).textContent!.trim()).toBe('40+');
+  });
+
+  it('counts from 0 and ends on the exact value when scrolled into view', async () => {
+    at(5000);
     const frames: FrameRequestCallback[] = [];
     vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
     const fixture = TestBed.createComponent(Host);

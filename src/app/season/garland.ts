@@ -1,5 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { isSnowSeason } from './snow';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 const COLORS = ['#22d3ee', '#f43f5e', '#fbbf24', '#4ade80'];
 const SWAG = 96; // one 96×26 dip of wire
@@ -22,12 +21,11 @@ const LAYERS = SPOTS.flatMap((spot, i) =>
   })),
 );
 
-/** December only: string lights along the top edge. Checked in the browser so a December build doesn't keep them all year. */
+/** String lights along the top edge, always prerendered; shown in December only by CSS (html.xmas, set before first paint in index.html). */
 @Component({
   selector: 'app-garland',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (on()) {
       <div data-garland aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[26px]">
         <svg class="absolute inset-0 size-full">
           <defs>
@@ -54,16 +52,10 @@ const LAYERS = SPOTS.flatMap((spot, i) =>
           </svg>
         }
       </div>
-    }
   `,
 })
 export class Garland {
-  protected readonly on = signal(false);
   protected readonly swag = SWAG;
   protected readonly tile = TILE;
   protected readonly layers = LAYERS;
-
-  constructor() {
-    afterNextRender(() => this.on.set(isSnowSeason(new Date())));
-  }
 }

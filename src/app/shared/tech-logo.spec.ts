@@ -22,6 +22,10 @@ describe('TechLogo', () => {
     expect(img.getAttribute('alt')).toBe('');
   });
 
+  it('loads eagerly, so the logos in the hero are there at first paint', async () => {
+    expect((await render('Flutter')).querySelector('img')!.getAttribute('loading')).not.toBe('lazy');
+  });
+
   it('falls back to the brand icon when there is no colour logo', async () => {
     expect((await render('GSAP')).querySelector('svg')).not.toBeNull();
   });

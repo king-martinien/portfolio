@@ -3,7 +3,7 @@ import { motionAllowed, onFirstVisible } from './motion';
 
 const DURATION_MS = 1200;
 
-/** Shows `value + suffix` (SSR-safe); counts up from 0 once visible when motion is allowed. */
+/** Shows `value + suffix` (SSR-safe); counts up from 0 when scrolled into view (not when on screen at load) and motion is allowed. */
 // Plain rAF instead of GSAP: loading GSAP for this cost ~3 s of blocking time on mobile Lighthouse.
 @Directive({ selector: '[appCountUp]', host: {
     '[textContent]': 'text(appCountUp())',
@@ -25,6 +25,8 @@ export class CountUp {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       if (!motionAllowed(window) || typeof IntersectionObserver === 'undefined') return;
+      // Already on screen at load: keep the final value, so the first view never changes (Speed Index).
+      if (this.el.getBoundingClientRect().top < window.innerHeight) return;
       destroyRef.onDestroy(onFirstVisible(this.el, () => this.run(), 0.5));
     });
   }
