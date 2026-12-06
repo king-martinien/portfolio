@@ -18,7 +18,7 @@ describe('OgCard (1200×630 link preview, screenshotted at build)', () => {
     expect(card.style.height).toBe('630px');
     expect(el.querySelector('img[src="/projects/zowia.webp"]')).not.toBeNull();
     expect(el.querySelector('h1')!.textContent).toContain('Zowia');
-    expect(el.textContent).toContain(p.summary);
+    expect(el.textContent!.replace(/\u00a0/g, ' ')).toContain(p.summary);
     expect(el.querySelectorAll('[data-og-stack] li').length).toBe(p.stack.length);
     expect(el.textContent).toContain('martinienfokoue.me');
   });
