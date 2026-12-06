@@ -26,6 +26,7 @@ describe('ProjectsPage', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     const pill = el.querySelector('button[data-filter="client"]') as HTMLButtonElement;
+    expect(pill.className).not.toContain('rounded-full'); // squarer, like the Freelance badge
     pill.click();
     await fixture.whenStable();
     expect(pill.getAttribute('aria-pressed')).toBe('true');

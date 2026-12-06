@@ -22,7 +22,7 @@ import { ProjectCard } from './project-card';
             [attr.data-filter]="f"
             [attr.aria-pressed]="filter() === f"
             (click)="filter.set(f)"
-            class="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 transition-colors"
+            class="inline-flex h-8 items-center gap-1.5 rounded-md border px-3 transition-colors"
             [class]="filter() === f ? 'border-ink bg-ink text-night' : 'border-line text-muted hover:text-ink'"
           >
             <span class="trim">{{ ui().filters[f] }}</span><span class="trim font-mono text-xs">{{ counts()[f] }}</span>

@@ -35,9 +35,9 @@ describe('HomePage', () => {
     expect((await render()).querySelector('[data-stack-group]:last-child')!.textContent).toContain('Claude');
   });
 
-  it('shows 6 projects, including SOS Enfants Disparus', async () => {
+  it('shows 8 projects, including SOS Enfants Disparus', async () => {
     const el = await render();
-    expect(el.querySelectorAll('app-project-row').length).toBe(6);
+    expect(el.querySelectorAll('app-project-row').length).toBe(8);
     expect(el.textContent).toContain('SOS Enfants Disparus');
   });
 

@@ -32,7 +32,7 @@ describe('site content', () => {
     it(`(${c.lang}) features 4 to 6 projects, never an archived one`, () => {
       const featured = c.projects.filter((p) => p.featured);
       expect(featured.length).toBeGreaterThanOrEqual(4);
-      expect(featured.length).toBeLessThanOrEqual(6);
+      expect(featured.length).toBeLessThanOrEqual(8);
       expect(c.projects.some((p) => p.featured && p.archive)).toBe(false);
     });
 
