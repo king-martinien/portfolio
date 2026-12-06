@@ -4,10 +4,11 @@ import { Lang } from '../content/types';
 import { Footer } from './footer';
 import { Header } from './header';
 import { Snow } from '../season/snow';
+import { Garland } from '../season/garland';
 
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, Header, Footer, Snow],
+  imports: [RouterOutlet, Header, Footer, Snow, Garland],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'relative isolate block' },
   template: `
@@ -24,6 +25,7 @@ import { Snow } from '../season/snow';
     <main id="main"><router-outlet /></main>
     <app-footer [lang]="lang()" />
     <app-snow />
+    <app-garland />
   `,
 })
 export class Layout {

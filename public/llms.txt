@@ -1,0 +1,32 @@
+# Martinien FOKOUE
+
+> Martinien FOKOUE est ingénieur logiciel et développeur fullstack basé à Douala, au Cameroun. Titulaire d'un master professionnel de Polytechnique de Douala (ENSPD), il conçoit des applications web (Angular, Vue), mobiles (Flutter) et des API (NestJS, Java), et les déploie sur ses propres serveurs.
+
+Site personnel en français. Contact : martinienfokoue@gmail.com. Réseaux : GitHub https://github.com/king-martinien, LinkedIn https://linkedin.com/in/martinien-fokoue, X https://twitter.com/KingMartinien.
+
+Formation : Master professionnel, Polytechnique de Douala (ENSPD) ; Licence professionnelle et DUT, IUT de Douala.
+
+Stack : Angular, Vue, Tailwind, TypeScript, Flutter, Dart, NestJS, Node.js, Java, PostgreSQL, MySQL, Redis, Docker, GitHub Actions, Firebase, Claude.
+
+## Pages
+
+- [Accueil](https://martinienfokoue.me/): présentation, projets récents, parcours et stack
+- [Projets](https://martinienfokoue.me/projets): tous les projets, filtrables (produit, client, open source)
+- [Parcours](https://martinienfokoue.me/parcours): expériences professionnelles et formation
+
+## Projets
+
+- [Zowia](https://martinienfokoue.me/projets/zowia): son produit. Application mobile géolocalisée (Flutter, NestJS, PostgreSQL / PostGIS). Site : https://zowia.cm
+- [SOS Enfants Disparus](https://martinienfokoue.me/projets/sos-enfants-disparus): produit en cours de développement dont il est co-fondateur. Signalement et recherche des enfants disparus : app mobile, site public et back-office (Flutter, Angular, NestJS, PostgreSQL, Redis)
+- [YesDrives](https://martinienfokoue.me/projets/yesdrives): projet client. Application mobile, back-office et API (Flutter, Angular, NestJS)
+- [YesDrives Pro](https://martinienfokoue.me/projets/yesdrives-pro): projet client. Application dédiée aux professionnels de YesDrives (Flutter, NestJS)
+- [BraidsBook](https://martinienfokoue.me/projets/braidsbook): projet client. Trouver une coiffeuse et réserver (Angular, Tailwind CSS). Site : https://braidsbook.com
+- [iDieze](https://martinienfokoue.me/projets/idieze): projet client. Plateforme web (Angular)
+- [Mawanda 360](https://martinienfokoue.me/projets/mawanda): projet client. Pilotage des programmes d'incubation et d'accélération de startups (Next.js, NestJS, PostgreSQL, Docker)
+- [Cameroon Pharmacies](https://martinienfokoue.me/projets/cameroon-pharmacies): trouver la pharmacie de garde la plus proche (Angular, Flutter, Firebase)
+- [The Literary Review](https://martinienfokoue.me/projets/the-literary-review): open source. Magazine littéraire en ligne (Angular, Tailwind CSS). Site : https://tlr.martinienfokoue.me
+
+## Optional
+
+- [Kamer Procédures](https://martinienfokoue.me/projets/kamer-procedures): open source, archivé. Démarches administratives camerounaises en application mobile (.NET MAUI, C#)
+- [Plan du site](https://martinienfokoue.me/sitemap.xml)
