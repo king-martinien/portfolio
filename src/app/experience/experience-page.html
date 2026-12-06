@@ -1,107 +1,96 @@
 @let ui = c().ui;
-<div class="mx-auto max-w-6xl px-6 py-12">
-  <header class="grid items-end gap-8 md:grid-cols-[1fr_18rem]">
-    <div>
-      <p class="font-mono text-xs tracking-wider text-accent-soft">$ git log --oneline</p>
-      <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-5xl">{{ ui.experiencePageTitle }}</h1>
-      <p class="mt-4 max-w-xl leading-relaxed text-muted">{{ ui.experienceIntro }}</p>
-      @if (c().profile.cvUrl; as cv) {
-        <app-cv-button class="mt-6" [href]="cv" [label]="ui.downloadCv" />
-      }
-    </div>
-    @if (current().length) {
-      <aside data-now class="rounded-2xl border border-line bg-night-2/50 p-4 text-sm md:min-w-64">
-        <p class="flex items-center gap-2 font-mono text-[11px] text-running">
-          <span class="running-dot size-1.5 rounded-full bg-running" aria-hidden="true"></span>running
-        </p>
-        <ul class="mt-2">
-          @for (cur of current(); track cur.company) {
-            <li data-now-item class="border-b border-line py-2 last:border-0">
-              <b class="font-semibold">{{ cur.company }}</b>
-              <p class="text-muted">{{ cur.role }}</p>
-              <p class="font-mono text-[11px] text-muted">{{ ui.since }} {{ cur.start }}</p>
-            </li>
-          }
-        </ul>
-      </aside>
+<div class="mx-auto grid max-w-6xl gap-12 px-6 py-12 lg:grid-cols-[17rem_1fr] lg:gap-20">
+  <!-- Who / what, pinned while the timeline scrolls. -->
+  <div data-side class="self-start lg:sticky lg:top-10">
+    <p class="font-mono text-xs tracking-wider text-accent-soft">$ git log --graph</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">{{ ui.experiencePageTitle }}</h1>
+    <p class="mt-4 leading-relaxed text-muted">{{ ui.experienceIntro }}</p>
+    @if (c().profile.cvUrl; as cv) {
+      <app-cv-button class="mt-6" [href]="cv" [label]="ui.downloadCv" />
     }
-  </header>
-
-  <div class="mt-12 flex flex-wrap items-center gap-2 border-b border-line pb-5 text-sm" role="group" aria-label="Filtrer le parcours">
-    @for (k of kinds(); track k) {
-      <button
-        type="button"
-        [attr.data-kind]="k"
-        [attr.aria-pressed]="kind() === k"
-        (click)="kind.set(k)"
-        class="inline-flex h-8 items-center rounded-full border px-3 transition-colors"
-        [class]="kind() === k ? 'border-ink bg-ink text-night' : 'border-line text-muted hover:text-ink'"
-      >
-        <span class="trim">{{ k === 'all' ? ui.allKinds : ui.kinds[k] }}</span>
-      </button>
-    }
-    <span role="status" class="ml-auto font-mono text-xs text-muted">{{ count(kind()) }} {{ ui.experienceCount }}</span>
+    <dl data-summary class="mt-8 grid grid-cols-3 border-y border-line py-4 text-center">
+      <div>
+        <dd class="font-bold">{{ firstYear() }}</dd>
+        <dt class="mt-0.5 font-mono text-[10px] text-muted">début</dt>
+      </div>
+      <div class="border-x border-line">
+        <dd class="font-bold text-running">{{ current().length }}</dd>
+        <dt class="mt-0.5 font-mono text-[10px] text-muted">en cours</dt>
+      </div>
+      <div>
+        <dd class="font-bold">{{ c().education.length }}</dd>
+        <dt class="mt-0.5 font-mono text-[10px] text-muted">diplômes</dt>
+      </div>
+    </dl>
   </div>
 
-  <ol data-timeline class="mt-4">
-    @for (e of list(); track e.company + e.start) {
-      <li class="grid gap-x-8 gap-y-3 border-b border-line py-8 last:border-0 md:grid-cols-[10rem_1fr]">
-        <div class="font-mono text-xs text-muted">
-          <p>{{ years(e.start, e.end, ui.since) }}</p>
-          @if (e.current) {
-            <p class="mt-2 inline-flex items-center gap-1.5 text-running">
-              <span class="running-dot size-1.5 rounded-full bg-running" aria-hidden="true"></span>running
+  <div>
+    <section aria-labelledby="exp-title">
+      <h2 id="exp-title" class="font-mono text-xs uppercase tracking-wider text-muted">{{ ui.experienceCount }}</h2>
+      <ol data-timeline class="mt-6 ml-1.5 border-l border-line">
+        @for (e of c().experiences; track e.company + e.start) {
+          <li class="relative pb-12 pl-8 last:pb-2">
+            <!-- The wrapper is positioned: .running-dot sets position: relative on its own element. -->
+            <span data-node aria-hidden="true" class="absolute -left-[6px] top-1 flex size-[11px] rounded-full ring-2 ring-night">
+              <span class="size-full rounded-full" [class]="e.current ? 'running-dot bg-running' : 'bg-edge'"></span>
+            </span>
+            <p class="flex flex-wrap items-center gap-x-3 font-mono text-xs text-muted">
+              {{ years(e.start, e.end, ui.since) }}
+              @if (e.current) {
+                <span class="text-running">running</span>
+              }
             </p>
-          }
-        </div>
-        <div class="flex gap-4">
-          @if (e.logo; as logo) {
-            <img [src]="logo" alt="" width="44" height="44" class="size-11 flex-none rounded-xl object-cover" />
-          } @else {
-            <span aria-hidden="true" class="flex size-11 flex-none items-center justify-center rounded-xl border border-line bg-night-2 font-bold text-accent-soft">{{ initials(e.company) }}</span>
-          }
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-lg font-semibold">{{ e.company }}</h2>
-              <span class="rounded border border-edge px-1.5 py-0.5 font-mono text-[10px] text-muted">{{ ui.kinds[e.kind] }}</span>
+            <div class="mt-3 flex items-center gap-3">
+              @if (e.logo; as logo) {
+                <img [src]="logo" alt="" width="40" height="40" class="size-10 flex-none rounded-lg object-cover" />
+              } @else {
+                <span aria-hidden="true" class="flex size-10 flex-none items-center justify-center rounded-lg border border-line bg-night-2 text-sm font-bold text-accent-soft">{{ initials(e.company) }}</span>
+              }
+              <div class="min-w-0">
+                <h3 class="flex flex-wrap items-center gap-2 text-lg font-semibold">
+                  {{ e.company }}
+                  <span class="rounded border border-edge px-1.5 py-0.5 font-mono text-[10px] font-normal text-muted">{{ ui.kinds[e.kind] }}</span>
+                </h3>
+                <p class="text-sm text-muted">{{ e.role }}</p>
+              </div>
             </div>
-            <p class="text-sm">{{ e.role }}</p>
-            <p class="mt-3 text-sm leading-relaxed text-muted">{{ e.summary }}</p>
-            <ul class="mt-3 flex flex-wrap gap-1.5">
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed">{{ e.summary }}</p>
+            <ul class="mt-3 flex flex-wrap gap-2 text-sm">
               @for (t of e.stack; track t) {
-                <li class="inline-flex items-center gap-1.5 rounded-md border border-line bg-night-2/60 px-2 py-0.5 text-xs">
+                <li class="inline-flex items-center gap-2 rounded-lg border border-line bg-night-2/50 px-2.5 py-1">
                   <app-tech-logo [name]="t" /><span class="trim">{{ t }}</span>
                 </li>
               }
             </ul>
-          </div>
-        </div>
-      </li>
-    }
-  </ol>
+          </li>
+        }
+      </ol>
+    </section>
 
-  <section data-education class="mt-16" aria-labelledby="education-title">
-    <h2 id="education-title" class="flex items-center gap-2 border-b border-line pb-5 text-2xl font-bold">
-      <svg lucideGraduationCap size="22" aria-hidden="true" class="text-accent-soft"></svg><span class="trim">{{ ui.educationTitle }}</span>
-    </h2>
-    <ol>
-      @for (e of c().education; track e.school + e.degree) {
-        <li class="grid gap-x-8 gap-y-3 border-b border-line py-8 last:border-0 md:grid-cols-[10rem_1fr]">
-          <p data-edu-dates class="font-mono text-xs text-muted">{{ e.start ? years(e.start, e.end, ui.since) : '' }}</p>
-          <div class="flex gap-4">
-            @if (e.logo; as logo) {
-              <img [src]="logo" alt="" width="44" height="44" class="size-11 flex-none rounded-xl bg-white object-contain p-1" />
-            }
-            <div class="min-w-0">
-              <h3 class="text-lg font-semibold">{{ e.degree }}</h3>
-              <p class="text-sm">{{ e.school }}</p>
-              @if (e.field) {
-                <p class="mt-3 text-sm leading-relaxed text-muted">{{ e.field }}</p>
+    <section data-education class="mt-16" aria-labelledby="education-title">
+      <h2 id="education-title" class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted">
+        <svg lucideGraduationCap size="14" aria-hidden="true" class="text-accent-soft"></svg><span class="trim">{{ ui.educationTitle }}</span>
+      </h2>
+      <ol class="mt-6 ml-1.5 border-l border-line">
+        @for (e of c().education; track e.school + e.degree) {
+          <li class="relative pb-10 pl-8 last:pb-2">
+            <span data-node aria-hidden="true" class="absolute -left-[6px] top-1 size-[11px] rounded-full bg-accent-soft ring-2 ring-night"></span>
+            <p data-edu-dates class="font-mono text-xs text-muted">{{ e.start ? years(e.start, e.end, ui.since) : '' }}</p>
+            <div class="mt-3 flex items-center gap-3">
+              @if (e.logo; as logo) {
+                <img [src]="logo" alt="" width="40" height="40" class="size-10 flex-none rounded-lg bg-white object-contain p-1" />
               }
+              <div class="min-w-0">
+                <h3 class="text-lg font-semibold">{{ e.degree }}</h3>
+                <p class="text-sm text-muted">{{ e.school }}</p>
+              </div>
             </div>
-          </div>
-        </li>
-      }
-    </ol>
-  </section>
+            @if (e.field) {
+              <p class="mt-3 max-w-2xl text-sm leading-relaxed">{{ e.field }}</p>
+            }
+          </li>
+        }
+      </ol>
+    </section>
+  </div>
 </div>

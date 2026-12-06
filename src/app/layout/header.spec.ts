@@ -26,6 +26,11 @@ describe('Header', () => {
     expect(nav.parentElement!.querySelector('a[aria-label="GitHub (nouvel onglet)"]')).not.toBeNull();
   });
 
+  it('leaves room under the December garland', async () => {
+    const bar = (await render('fr')).nativeElement.querySelector('header') as HTMLElement;
+    expect(bar.className).toContain('pt-10');
+  });
+
   it('draws the desktop nav as a framed bar, not a mono pill', async () => {
     const ul = (await render('fr')).nativeElement.querySelector('#site-nav') as HTMLElement;
     expect(ul.className).not.toContain('rounded-full');
