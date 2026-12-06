@@ -1,5 +1,5 @@
 import {
-  siAngular, siClaude, siDart, siDocker, siDotnet, siFirebase, siFlutter, siGithub, siGithubactions, siGrafana, siGreensock,
+  siAngular, siAppstore, siClaude, siDart, siDocker, siDotnet, siFirebase, siFlutter, siGithub, siGithubactions, siGoogleplay, siGrafana, siGreensock,
   siMysql, siNestjs, siNodedotjs, siOpenjdk, siPostgresql, siRedis, siTailwindcss, siTypescript, siVuedotjs, siX,
 } from 'simple-icons';
 import { Social } from '../content/types';
@@ -58,3 +58,5 @@ export function iconColor(icon: BrandIcon): string {
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return luminance < 0.12 ? 'currentColor' : `#${icon.hex}`;
 }
+
+export const STORE_ICONS = { play: siGoogleplay, apple: siAppstore } as const;

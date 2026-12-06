@@ -17,16 +17,26 @@
       </header>
       <p class="mt-6 text-lg text-muted">{{ p.summary }}</p>
 
-      @if (p.site || p.repo) {
+      @if (p.site || p.repo || p.playStore || p.appStore) {
         <div class="mt-6 flex flex-wrap gap-3 text-sm">
           @if (p.site) {
             <a [href]="p.site" target="_blank" rel="noopener" class="btn btn-primary">
-              <svg lucideExternalLink size="16" aria-hidden="true"></svg><span class="trim">{{ t().visit }}</span>
+              <svg lucideExternalLink size="16" aria-hidden="true"></svg><span class="trim">{{ t().visit }}</span><span class="sr-only"> (nouvel onglet)</span>
+            </a>
+          }
+          @if (p.playStore) {
+            <a [href]="p.playStore" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg appBrandIcon [icon]="stores.play" class="size-4"></svg><span class="trim">Google Play</span><span class="sr-only"> (nouvel onglet)</span>
+            </a>
+          }
+          @if (p.appStore) {
+            <a [href]="p.appStore" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg appBrandIcon [icon]="stores.apple" class="size-4"></svg><span class="trim">App Store</span><span class="sr-only"> (nouvel onglet)</span>
             </a>
           }
           @if (p.repo) {
             <a [href]="p.repo" target="_blank" rel="noopener" class="btn btn-outline">
-              <svg lucideCode size="16" aria-hidden="true"></svg><span class="trim">{{ t().code }}</span>
+              <svg lucideCode size="16" aria-hidden="true"></svg><span class="trim">{{ t().code }}</span><span class="sr-only"> (nouvel onglet)</span>
             </a>
           }
         </div>
@@ -46,7 +56,7 @@
         <ul class="mt-4 space-y-2.5">
           @for (f of p.features; track f) {
             <li data-feature class="flex gap-3">
-              <svg lucideCheck size="18" aria-hidden="true" class="mt-0.5 flex-none text-accent-soft"></svg>{{ f }}
+              <svg lucideDiamond data-icon="diamond" size="14" aria-hidden="true" class="mt-1.5 flex-none fill-accent-soft/20 text-accent-soft"></svg>{{ f }}
             </li>
           }
         </ul>

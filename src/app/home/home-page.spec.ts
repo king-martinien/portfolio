@@ -56,8 +56,15 @@ describe('HomePage', () => {
     expect(el.querySelector('a[href="mailto:martinienfokoue@gmail.com"] svg')).not.toBeNull();
   });
 
+  it('gives the contact and CV buttons the same width on mobile', async () => {
+    const el = await render();
+    const contact = el.querySelector('a[href^="mailto:"].btn-lg')!;
+    const cv = el.querySelector('app-cv-button')!;
+    for (const b of [contact, cv]) expect(b.className).toMatch(/(^|\s)flex-1(\s|$)/);
+  });
+
   it('offers the CV download next to the contact button', async () => {
-    const a = (await render()).querySelector('a[download][href="/cv-martinien-fokoue.pdf"]')!;
+    const a = (await render()).querySelector('app-cv-button a[href="/cv-martinien-fokoue.pdf"]')!;
     expect(a.textContent).toContain('Télécharger le CV');
     expect(a.querySelector('svg')).not.toBeNull();
   });
@@ -101,6 +108,10 @@ describe('HomePage', () => {
     const stats = el.querySelectorAll('[data-stat]');
     expect(stats.length).toBe(4);
     expect(stats[0].textContent).toContain('40+');
+  });
+
+  it('titles the stack section with a real heading', async () => {
+    expect((await render()).querySelector('h2#stack-title')).not.toBeNull();
   });
 
   it('shows the 4 stack groups', async () => {

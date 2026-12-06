@@ -1,4 +1,4 @@
-<header class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-sm">
+<header #bar class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-sm">
   <a data-logo [routerLink]="home()" class="flex items-center gap-2.5 font-semibold text-ink">
     @if (profile().avatar; as avatar) {
       <img [src]="avatar" alt="" width="32" height="32" class="size-8 rounded-full object-cover grayscale" />
@@ -7,16 +7,18 @@
   </a>
 
   <!-- Desktop -->
-  <ul id="site-nav" class="hidden items-center gap-1 rounded-full border border-line bg-night-2/60 px-2 py-1 font-mono md:flex">
+  <nav aria-label="Navigation principale" class="hidden md:block">
+  <ul id="site-nav" class="flex items-center gap-1 rounded-full border border-line bg-night-2/60 px-2 py-1 font-mono">
     @for (link of links(); track link.href) {
       <li>
         <a [routerLink]="link.href" routerLinkActive="text-accent-soft" ariaCurrentWhenActive="page" class="block rounded-full px-3 py-1 text-muted transition-colors hover:text-ink">{{ link.label }}</a>
       </li>
     }
   </ul>
+  </nav>
   <div class="hidden items-center gap-4 md:flex">
     @for (s of socials(); track s.label) {
-      <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" class="text-muted transition-colors hover:text-ink">
+      <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label + ' (nouvel onglet)'" class="text-muted transition-colors hover:text-ink">
         <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>
       </a>
     }
@@ -26,6 +28,7 @@
   <!-- Mobile -->
   <div class="flex items-center gap-2 md:hidden">
     <button
+      #trigger
       type="button"
       class="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-night-2/60 px-3.5 text-muted transition-colors hover:text-ink"
       aria-controls="mobile-menu"
@@ -43,7 +46,7 @@
   <div id="mobile-menu" role="dialog" aria-modal="true" [attr.aria-label]="ui().menu" class="fixed inset-x-4 top-4 z-50 rounded-2xl border border-line bg-night-2 p-5 shadow-2xl shadow-black/40 md:hidden">
     <div class="flex items-center justify-between">
       <p class="font-mono text-xs text-accent-soft">~/navigation</p>
-      <button type="button" aria-label="Fermer le menu" (click)="open.set(false)" class="flex size-8 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
+      <button #close type="button" aria-label="Fermer le menu" (click)="open.set(false)" class="flex size-8 items-center justify-center rounded-full border border-line text-muted hover:text-ink">
         <svg lucideX size="16" aria-hidden="true"></svg>
       </button>
     </div>
@@ -62,7 +65,7 @@
     </nav>
     <div class="mt-4 flex items-center gap-5 border-t border-line pt-4 text-muted">
       @for (s of socials(); track s.label) {
-        <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label + ' (menu)'" class="hover:text-ink">
+        <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label + ' (nouvel onglet)'" class="hover:text-ink">
           <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4"></svg>
         </a>
       }

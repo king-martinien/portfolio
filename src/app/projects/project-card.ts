@@ -41,15 +41,15 @@ import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
       <ul class="mt-5 space-y-1.5 font-mono text-xs text-muted">
         @if (p.site) {
           <li>
-            <a [href]="p.site" target="_blank" rel="noopener" class="relative z-10 inline-flex items-center gap-2 hover:text-ink">
-              <svg lucideExternalLink size="13" aria-hidden="true"></svg><span class="trim">{{ host(p.site) }}</span>
+            <a [href]="p.site" target="_blank" rel="noopener" class="relative z-10 inline-flex min-h-6 items-center gap-2 hover:text-ink">
+              <svg lucideExternalLink size="13" aria-hidden="true"></svg><span class="trim">{{ host(p.site) }}</span><span class="sr-only"> (nouvel onglet)</span>
             </a>
           </li>
         }
         @if (p.repo) {
           <li>
-            <a [href]="p.repo" target="_blank" rel="noopener" class="relative z-10 inline-flex items-center gap-2 hover:text-ink">
-              <svg appBrandIcon [icon]="github" class="size-3.5"></svg><span class="trim">{{ repoPath(p.repo) }}</span>
+            <a [href]="p.repo" target="_blank" rel="noopener" class="relative z-10 inline-flex min-h-6 items-center gap-2 hover:text-ink">
+              <svg appBrandIcon [icon]="github" class="size-3.5"></svg><span class="trim">{{ repoPath(p.repo) }}</span><span class="sr-only"> (nouvel onglet)</span>
             </a>
           </li>
         }

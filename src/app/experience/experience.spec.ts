@@ -43,4 +43,16 @@ describe('ExperienceList', () => {
     TestBed.resetTestingModule();
     expect((await render(true)).textContent).toContain(summary);
   });
+
+  it('shows each company logo in the compact list too', async () => {
+    TestBed.resetTestingModule();
+    const fixture = TestBed.createComponent(ExperienceList);
+    fixture.componentRef.setInput('items', contentFor('fr').experiences);
+    fixture.componentRef.setInput('lang', 'fr');
+    fixture.componentRef.setInput('compact', true);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const withLogo = contentFor('fr').experiences.filter((e) => e.logo).length;
+    expect(el.querySelectorAll('img[data-company-logo]').length).toBe(withLogo);
+  });
 });

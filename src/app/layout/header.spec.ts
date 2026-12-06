@@ -22,7 +22,7 @@ describe('Header', () => {
   it('shows the social networks with icons', async () => {
     const el = (await render('fr')).nativeElement as HTMLElement;
     for (const label of ['GitHub', 'LinkedIn', 'X']) {
-      expect(el.querySelector(`a[aria-label="${label}"] svg`)).not.toBeNull();
+      expect(el.querySelector(`a[aria-label="${label} (nouvel onglet)"] svg`)).not.toBeNull();
     }
   });
 
@@ -63,5 +63,32 @@ describe('Header', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await fixture.whenStable();
     expect(el.querySelector('#mobile-menu')).toBeNull();
+  });
+
+  it('puts the desktop links in a labelled navigation landmark', async () => {
+    const el = (await render('fr')).nativeElement as HTMLElement;
+    const nav = el.querySelector('nav[aria-label="Navigation principale"]')!;
+    expect(nav.querySelector('a[href="/projets"]')).not.toBeNull();
+  });
+
+  it('moves focus into the mobile menu, keeps the page behind out of reach, and gives focus back on close', async () => {
+    const fixture = await render('fr');
+    const el = fixture.nativeElement as HTMLElement;
+    const trigger = el.querySelector('button[aria-controls="mobile-menu"]') as HTMLButtonElement;
+    trigger.focus();
+    trigger.click();
+    await fixture.whenStable();
+    const close = el.querySelector('button[aria-label="Fermer le menu"]') as HTMLButtonElement;
+    expect(document.activeElement).toBe(close);
+    expect(el.querySelector('header')!.inert).toBe(true);
+    close.click();
+    await fixture.whenStable();
+    expect(el.querySelector('header')!.inert).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('says that social links open a new tab', async () => {
+    const el = (await render('fr')).nativeElement as HTMLElement;
+    expect(el.querySelector('a[aria-label="GitHub (nouvel onglet)"]')).not.toBeNull();
   });
 });

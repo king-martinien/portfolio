@@ -41,6 +41,28 @@ describe('injectSeo', () => {
   });
 });
 
+describe('injectSeo, crawl hygiene', () => {
+  const apply = (o: SeoOptions) => TestBed.runInInjectionContext(() => injectSeo())(o);
+
+  it('gives the home page the same URL as the sitemap, with its slash', () => {
+    apply({ page: 'home', title: 'A', description: 'a' });
+    expect(head().querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://martinienfokoue.me/');
+    expect(head().querySelector('meta[property="og:url"]')!.getAttribute('content')).toBe('https://martinienfokoue.me/');
+  });
+
+  it('puts no canonical or og:url on the 404 page', () => {
+    apply({ page: 'home', title: 'A', description: 'a' });
+    apply({ page: '404', title: '404', description: 'x' });
+    expect(head().querySelector('link[rel="canonical"]')).toBeNull();
+    expect(head().querySelector('meta[property="og:url"]')).toBeNull();
+  });
+
+  it('can keep a thin page out of the index', () => {
+    apply({ page: 'blog', title: 'Articles', description: 'd', noindex: true });
+    expect(head().querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('noindex');
+  });
+});
+
 describe('injectSeo for project pages', () => {
   it('builds the canonical from the project id', () => {
     TestBed.runInInjectionContext(() => injectSeo())({ page: 'projects', projectId: 'zowia', title: 'Zowia', description: 'd' });

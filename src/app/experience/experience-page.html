@@ -6,7 +6,7 @@
       <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-5xl">{{ ui.experiencePageTitle }}</h1>
       <p class="mt-4 max-w-xl leading-relaxed text-muted">{{ ui.experienceIntro }}</p>
       @if (c().profile.cvUrl; as cv) {
-        <a [href]="cv" download class="btn btn-outline mt-6"><svg lucideDownload size="16" aria-hidden="true"></svg><span class="trim">{{ ui.downloadCv }}</span></a>
+        <app-cv-button class="mt-6" [href]="cv" [label]="ui.downloadCv" />
       }
     </div>
     @if (current().length) {
@@ -40,7 +40,7 @@
         <span class="trim">{{ k === 'all' ? ui.allKinds : ui.kinds[k] }}</span>
       </button>
     }
-    <span class="ml-auto font-mono text-xs text-muted">{{ count(kind()) }} {{ ui.experienceCount }}</span>
+    <span role="status" class="ml-auto font-mono text-xs text-muted">{{ count(kind()) }} {{ ui.experienceCount }}</span>
   </div>
 
   <ol data-timeline class="mt-4">

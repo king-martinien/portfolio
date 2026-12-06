@@ -14,6 +14,7 @@ import { ProjectCard } from './project-card';
       <p class="font-mono text-xs tracking-wider text-accent-soft">{{ ui().projectsCmd }}</p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight md:text-5xl">{{ ui().projectsPageTitle }}</h1>
       <p class="mt-4 max-w-2xl leading-relaxed text-muted">{{ ui().projectsIntro }}</p>
+      <p class="sr-only" role="status">{{ list().length }} projets</p>
       <div class="mt-10 flex flex-wrap items-center gap-2 border-b border-line pb-5 text-sm" role="group" aria-label="Filtrer les projets">
         @for (f of filters(); track f) {
           <button
@@ -24,7 +25,7 @@ import { ProjectCard } from './project-card';
             class="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 transition-colors"
             [class]="filter() === f ? 'border-ink bg-ink text-night' : 'border-line text-muted hover:text-ink'"
           >
-            <span class="trim">{{ ui().filters[f] }}</span><span class="trim font-mono text-xs opacity-60">{{ counts()[f] }}</span>
+            <span class="trim">{{ ui().filters[f] }}</span><span class="trim font-mono text-xs">{{ counts()[f] }}</span>
           </button>
         }
       </div>

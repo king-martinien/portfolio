@@ -43,7 +43,7 @@ html.light {
   --color-muted: #52525b;
   --color-accent: #0e7490;
   --color-accent-soft: #0e7490;
-  --color-running: #16a34a;
+  --color-running: #15803d; /* 5:1 on white */
   color-scheme: light;
 }
 
@@ -102,6 +102,8 @@ button:not(:disabled),
 }
 html.light .btn-primary {
   color: #fff;
+  /* no white in the mix: white text keeps ≥ 4.5:1 across the whole gradient */
+  background-image: linear-gradient(var(--color-accent), color-mix(in oklab, var(--color-accent) 85%, black));
 }
 
 /* Optical centring of a label next to an icon: trims the font's uneven ascent/descent. */

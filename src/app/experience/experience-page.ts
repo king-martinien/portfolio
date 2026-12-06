@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
-import { LucideDownload, LucideGraduationCap } from '@lucide/angular';
+import { LucideGraduationCap } from '@lucide/angular';
 import { contentFor } from '../content/content';
 import { Experience, Lang } from '../content/types';
 import { injectSeo } from '../seo/seo';
@@ -8,10 +8,11 @@ import { TechLogo } from '../shared/tech-logo';
 type KindFilter = 'all' | Experience['kind'];
 
 import { years } from '../shared/years';
+import { CvButton } from '../shared/cv-button';
 
 @Component({
   selector: 'app-experience-page',
-  imports: [LucideGraduationCap, LucideDownload, TechLogo],
+  imports: [LucideGraduationCap, TechLogo, CvButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience-page.html',
 })

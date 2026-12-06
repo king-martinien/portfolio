@@ -51,4 +51,25 @@ describe('ProjectDetailPage', () => {
     expect(el.textContent).toContain("Cette page n'existe pas.");
     expect(el.querySelector('a[href="/projets"]')).not.toBeNull();
   });
+
+  it('marks features with diamonds, not checks', async () => {
+    const el = await render(project.id);
+    expect(el.querySelector('[data-feature] svg[data-icon="diamond"]')).not.toBeNull();
+  });
+
+  it('shows the site and both store buttons when the app is published', async () => {
+    const el = await render('idieze');
+    const p = contentFor('fr').projects.find((x) => x.id === 'idieze')!;
+    const play = el.querySelector(`a[href="${p.playStore}"][target="_blank"]`)!;
+    const apple = el.querySelector(`a[href="${p.appStore}"][target="_blank"]`)!;
+    expect(play.textContent).toContain('Google Play');
+    expect(apple.textContent).toContain('App Store');
+    expect(play.querySelector('svg')).not.toBeNull();
+    expect(el.querySelector(`a[href="${p.site}"]`)!.textContent).toContain('Voir le site');
+  });
+
+  it('tells screen readers that outside links open a new tab', async () => {
+    const el = await render('idieze');
+    for (const a of el.querySelectorAll('a[target="_blank"]')) expect(a.textContent).toContain('(nouvel onglet)');
+  });
 });

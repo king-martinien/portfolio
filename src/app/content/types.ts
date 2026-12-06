@@ -15,6 +15,9 @@ export interface Project {
   /** Live site and/or source code; at least one is set. */
   site?: string;
   repo?: string;
+  /** Store listings, when the app is published. */
+  playStore?: string;
+  appStore?: string;
   platform: string;
   /** Context paragraphs shown on the detail page. */
   about: string[];

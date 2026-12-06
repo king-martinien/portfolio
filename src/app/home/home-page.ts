@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideArrowRight, LucideDownload, LucideMail } from '@lucide/angular';
+import { LucideArrowRight, LucideMail } from '@lucide/angular';
 import { PATHS } from '../content/paths';
 import { BlogSection } from '../blog/blog-section';
 import { postsFor } from '../blog/posts';
@@ -17,10 +17,11 @@ import { TechLogo } from '../shared/tech-logo';
 import { LucideGraduationCap } from '@lucide/angular';
 
 import { years } from '../shared/years';
+import { CvButton } from '../shared/cv-button';
 
 @Component({
   selector: 'app-home-page',
-  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideDownload, LucideArrowRight, RouterLink, TechLogo, LucideGraduationCap],
+  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideArrowRight, CvButton, RouterLink, TechLogo, LucideGraduationCap],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.html',
 })

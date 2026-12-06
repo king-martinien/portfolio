@@ -28,7 +28,7 @@
           <li>
             <a [href]="s.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
               <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4 flex-none"></svg><span class="trim">{{ s.label }}</span>
-            </a>
+            <span class="sr-only"> (nouvel onglet)</span></a>
           </li>
         }
         <li>

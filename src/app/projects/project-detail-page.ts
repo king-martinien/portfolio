@@ -1,17 +1,19 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideArrowLeft, LucideCheck, LucideCode, LucideExternalLink } from '@lucide/angular';
+import { LucideArrowLeft, LucideDiamond, LucideCode, LucideExternalLink } from '@lucide/angular';
 import { contentFor } from '../content/content';
 import { PATHS } from '../content/paths';
 import { Lang } from '../content/types';
 import { injectSeo, SITE_URL } from '../seo/seo';
 import { TechLogo } from '../shared/tech-logo';
+import { BrandIconComponent } from '../shared/brand-icon';
+import { STORE_ICONS } from '../shared/brand-icons';
 import { ProjectLogo } from './project-logo';
 import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
 
 @Component({
   selector: 'app-project-detail-page',
-  imports: [RouterLink, ProjectLogo, TechLogo, LucideArrowLeft, LucideCheck, LucideCode, LucideExternalLink],
+  imports: [RouterLink, ProjectLogo, TechLogo, LucideArrowLeft, LucideDiamond, LucideCode, LucideExternalLink, BrandIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-detail-page.html',
 })
@@ -25,6 +27,7 @@ export class ProjectDetailPage {
   protected readonly back = computed(() => PATHS[this.lang()].projects);
   protected readonly pill = CATEGORY_PILL;
   protected readonly label = CATEGORY_LABEL;
+  protected readonly stores = STORE_ICONS;
 
   constructor() {
     const seo = injectSeo();

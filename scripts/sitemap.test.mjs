@@ -14,3 +14,18 @@ test('lists prerendered pages, root first, without /404', () => {
   writeFileSync(join(dir, 'index.csr.html'), '');
   assert.deepEqual(pagePaths(dir), ['/', '/blog/mon-article', '/projets']);
 });
+
+test('leaves out pages marked noindex (empty blog, 404)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'dist-'));
+  for (const p of ['', 'blog']) mkdirSync(join(dir, p), { recursive: true });
+  writeFileSync(join(dir, 'index.html'), '<head></head>');
+  writeFileSync(join(dir, 'blog', 'index.html'), '<head><meta name="robots" content="noindex"></head>');
+  assert.deepEqual(pagePaths(dir), ['/']);
+});
+
+test('dates every URL', async () => {
+  const { sitemapXml } = await import('./sitemap.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'dist-'));
+  writeFileSync(join(dir, 'index.html'), '');
+  assert.match(sitemapXml(dir), /<url><loc>https:\/\/martinienfokoue\.me\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod><\/url>/);
+});

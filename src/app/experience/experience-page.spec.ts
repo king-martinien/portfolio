@@ -58,4 +58,9 @@ describe('ExperiencePage', () => {
     const names = [...el.querySelectorAll('[data-now] [data-now-item] b')].map((b) => b.textContent);
     expect(names).toEqual(['YesDrives', 'L.SAHA TECH', 'Nextbiot Consulting']);
   });
+
+  it('announces the number of experiences when filtering', async () => {
+    const { el } = await render();
+    expect(el.querySelector('[role="status"]')!.textContent).toContain('expériences');
+  });
 });

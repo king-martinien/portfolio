@@ -5,6 +5,7 @@ import { postPath } from '../content/paths';
 import { postDate } from './post-date';
 import { Lang } from '../content/types';
 import { injectSeo } from '../seo/seo';
+import { hasPosts } from './posts';
 import { postsFor } from './posts';
 
 @Component({
@@ -41,6 +42,6 @@ export class BlogPage {
   }
 
   constructor() {
-    injectSeo()({ page: 'blog', title: 'Articles', description: 'Articles de Martinien FOKOUE sur le développement web & mobile.' });
+    injectSeo()({ page: 'blog', title: 'Articles', description: 'Articles de Martinien FOKOUE sur le développement web & mobile.', noindex: !hasPosts('fr') });
   }
 }

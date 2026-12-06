@@ -26,13 +26,11 @@
       </dl>
 
       <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
-        <a [href]="'mailto:' + p.email" class="btn btn-primary btn-lg">
+        <a [href]="'mailto:' + p.email" class="btn btn-primary btn-lg flex-1 justify-center sm:flex-none">
           <svg lucideMail size="16" aria-hidden="true"></svg><span class="trim">{{ c.ui.contact }}</span>
         </a>
-        @if (p.cvUrl) {
-          <a [href]="p.cvUrl" download class="btn btn-outline btn-lg">
-            <svg lucideDownload size="16" aria-hidden="true"></svg><span class="trim">{{ c.ui.downloadCv }}</span>
-          </a>
+        @if (p.cvUrl; as cv) {
+          <app-cv-button class="flex-1 sm:flex-none" [href]="cv" [label]="c.ui.downloadCv" [large]="true" />
         }
       </div>
     </div>
@@ -47,7 +45,7 @@
           @for (s of c.socials; track s.label) {
             <li>
               <a [href]="s.url" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 text-muted transition-colors hover:text-ink">
-                <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4 flex-none"></svg><span class="trim">{{ c.ui.followOn }} {{ s.label }}</span>
+                <svg appBrandIcon [icon]="socialIcon(s.label)" class="size-4 flex-none"></svg><span class="trim">{{ c.ui.followOn }} {{ s.label }}</span><span class="sr-only"> (nouvel onglet)</span>
               </a>
             </li>
           }
@@ -88,17 +86,15 @@
       <a [routerLink]="experiencePath()" class="btn btn-outline mt-5 w-full justify-between">
         <span class="trim">{{ c.ui.seeFullPath }}</span> <svg lucideArrowRight size="16" aria-hidden="true"></svg>
       </a>
-      @if (p.cvUrl) {
-        <a [href]="p.cvUrl" download class="btn btn-outline mt-2 w-full justify-center">
-          {{ c.ui.downloadCv }} <svg lucideDownload size="14" aria-hidden="true"></svg>
-        </a>
+      @if (p.cvUrl; as cv) {
+        <app-cv-button class="mt-2 w-full" [href]="cv" [label]="c.ui.downloadCv" />
       }
     </aside>
   </div>
 
   <!-- Stack -->
   <section class="border-t border-line py-16" aria-labelledby="stack-title">
-    <p class="font-mono text-xs tracking-wider text-accent-soft" appReveal id="stack-title">{{ c.ui.kickers.stack }}</p>
+    <h2 class="font-mono text-xs tracking-wider text-accent-soft" appReveal id="stack-title">{{ c.ui.kickers.stack }}</h2>
     <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       @for (g of c.stack; track g.label) {
         <div data-stack-group>

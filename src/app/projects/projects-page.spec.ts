@@ -52,4 +52,13 @@ describe('ProjectsPage', () => {
     const shown = [...el.querySelectorAll('button[data-filter]')].map((b) => b.getAttribute('data-filter'));
     expect(shown).toEqual(['all', ...(['client', 'produit', 'open-source'] as const).filter((k) => used.has(k))]);
   });
+
+  it('announces how many projects the filter shows', async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    const fixture = TestBed.createComponent(ProjectsPage);
+    fixture.componentRef.setInput('lang', 'fr');
+    await fixture.whenStable();
+    const status = (fixture.nativeElement as HTMLElement).querySelector('[role="status"]')!;
+    expect(status.textContent).toContain(`${contentFor('fr').projects.length} projets`);
+  });
 });

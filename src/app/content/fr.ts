@@ -2,10 +2,10 @@ import { EMAIL, EXPERIENCES, PROJECTS, SOCIALS, STACK_ITEMS } from './shared';
 import { SiteContent } from './types';
 
 const SUMMARIES: Record<string, string> = {
-  yesdrives: "L'application YesDrives, avec son back-office d'administration et son API.", // TODO_CONTENU
-  'yesdrives-pro': "L'application dédiée aux professionnels de YesDrives.", // TODO_CONTENU
+  yesdrives: "L'application mobile YesDrives, publiée sur Google Play et l'App Store, avec son API et son dashboard d'administration.",
+  'yesdrives-pro': "L'application YesDrives dédiée aux professionnels, adossée à la même API NestJS que l'application grand public.",
   zowia: 'Trouver la structure de santé ouverte près de soi, maintenant : app mobile, site public et back-office.',
-  braidsbook: 'Trouver la coiffeuse qui vous correspond, et réserver.',
+  braidsbook: "Trouver la coiffeuse qui vous correspond et réserver : plateforme web et mobile développée avec L.SAHA TECH.",
   idieze: 'Petites annonces : ouvrir sa boutique, vendre et acheter près de chez soi.',
   'sos-enfants-disparus': 'Plateforme de signalement et de recherche des enfants disparus : app mobile, site public et back-office.',
   'africa-express': "Plateforme d'articles et magazine en ligne, avec abonnements et paiement mobile.",

@@ -47,6 +47,24 @@ describe('site content', () => {
       for (const gone of ['cameroon-pharmacies', 'the-literary-review', 'kamer-procedures']) expect(ids).not.toContain(gone);
     });
 
+    it(`(${c.lang}) links the published apps to their stores`, () => {
+      const yd = c.projects.find((p) => p.id === 'yesdrives')!;
+      expect(yd.playStore).toBe('https://play.google.com/store/apps/details?id=com.yesdrives');
+      expect(yd.appStore).toBe('https://apps.apple.com/app/id6800106882');
+      const id = c.projects.find((p) => p.id === 'idieze')!;
+      expect(id.playStore).toBe('https://play.google.com/store/apps/details?id=cm.threemesoft.idieze');
+      expect(id.appStore).toBe('https://apps.apple.com/app/id1600138489');
+    });
+
+    it(`(${c.lang}) shows a logo for every company except the one without a known logo`, () => {
+      const missing = c.experiences.filter((e) => !e.logo).map((e) => e.company);
+      expect(missing).toEqual(['L.SAHA TECH']);
+    });
+
+    it(`(${c.lang}) gives every project a summary long enough for search results`, () => {
+      for (const p of c.projects) expect(p.summary.length, p.id).toBeGreaterThanOrEqual(70);
+    });
+
     it(`(${c.lang}) lists NestJS among the back-end tools`, () => {
       expect(c.stack.find((g) => g.label === 'Back')!.items).toContain('NestJS');
     });
