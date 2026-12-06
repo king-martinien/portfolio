@@ -65,6 +65,27 @@ describe('site content', () => {
       for (const p of c.projects) expect(p.summary.length, p.id).toBeGreaterThanOrEqual(70);
     });
 
+    it(`(${c.lang}) serves every displayed logo and the portrait as WebP`, () => {
+      const images = [
+        ...c.projects.map((p) => p.logo),
+        ...c.experiences.map((e) => e.logo),
+        ...c.education.map((e) => e.logo),
+        c.profile.avatar,
+      ].filter(Boolean);
+      for (const src of images) expect(src, src).toMatch(/\.webp$/);
+    });
+
+    it(`(${c.lang}) links YesDrives Pro to both stores`, () => {
+      const p = c.projects.find((x) => x.id === 'yesdrives-pro')!;
+      expect(p.playStore).toBe('https://play.google.com/store/apps/details?id=com.yesdrives.monitor');
+      expect(p.appStore).toBe('https://apps.apple.com/app/id6800107583');
+    });
+
+    it(`(${c.lang}) shows him as Zowia's founder and links SOS Enfants Disparus`, () => {
+      expect(c.projects.find((x) => x.id === 'zowia')!.role).toBe('Fondateur');
+      expect(c.projects.find((x) => x.id === 'sos-enfants-disparus')!.site).toBe('https://sos.martinienfokoue.me');
+    });
+
     it(`(${c.lang}) lists NestJS among the back-end tools`, () => {
       expect(c.stack.find((g) => g.label === 'Back')!.items).toContain('NestJS');
     });

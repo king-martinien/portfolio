@@ -15,7 +15,7 @@ describe('Header', () => {
     const el = (await render('fr')).nativeElement as HTMLElement;
     const logo = el.querySelector('a[data-logo]')!;
     expect(logo.getAttribute('href')).toBe('/');
-    expect(logo.querySelector('img')!.getAttribute('src')).toBe('/me.jpg');
+    expect(logo.querySelector('img')!.getAttribute('src')).toBe('/me.webp');
     expect(logo.textContent).toContain('Martinien');
   });
 

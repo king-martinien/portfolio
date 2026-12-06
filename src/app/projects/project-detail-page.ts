@@ -11,6 +11,8 @@ import { STORE_ICONS } from '../shared/brand-icons';
 import { ProjectLogo } from './project-logo';
 import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
 
+const png = (src: string) => src.replace(/\.(webp|svg)$/, '.png');
+
 @Component({
   selector: 'app-project-detail-page',
   imports: [RouterLink, ProjectLogo, TechLogo, LucideArrowLeft, LucideDiamond, LucideCode, LucideExternalLink, BrandIconComponent],
@@ -41,7 +43,8 @@ export class ProjectDetailPage {
               title: p.name,
               description: p.summary,
               // Link previews ignore SVG: those fall back to the site card.
-              image: p.logo && !p.logo.endsWith('.svg') ? { url: p.logo, alt: `Logo ${p.name}`, square: true } : undefined,
+              // link previews and Google ignore WebP/SVG: every logo has a PNG twin
+              image: p.logo ? { url: png(p.logo), alt: `Logo ${p.name}`, square: true } : undefined,
               jsonLd: {
                 '@type': 'SoftwareApplication',
                 name: p.name,
@@ -49,7 +52,7 @@ export class ProjectDetailPage {
                 applicationCategory: 'BusinessApplication',
                 operatingSystem: p.platform,
                 ...(p.site ? { url: p.site } : {}),
-                ...(p.logo ? { image: SITE_URL + p.logo } : {}),
+                ...(p.logo ? { image: SITE_URL + png(p.logo) } : {}),
                 author: { '@type': 'Person', name: 'Martinien FOKOUE', url: SITE_URL },
               },
             }

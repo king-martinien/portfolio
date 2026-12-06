@@ -76,7 +76,7 @@ describe('HomePage', () => {
 
   it('shows the profile photo instead of a banner', async () => {
     const el = await render();
-    expect(el.querySelector('img[src="/me.jpg"]')!.getAttribute('alt')).toContain('Martinien');
+    expect(el.querySelector('img[src="/me.webp"]')!.getAttribute('alt')).toContain('Martinien');
     expect(el.textContent).not.toContain('MF');
   });
 

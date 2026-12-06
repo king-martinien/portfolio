@@ -90,7 +90,7 @@ export const FR: SiteContent = {
     ],
     email: EMAIL,
     cvUrl: '/cv-martinien-fokoue.pdf',
-    avatar: '/me.jpg', // TODO_CONTENU : photo plus grande / en situation
+    avatar: '/me.webp', // TODO_CONTENU : photo plus grande / en situation
     location: 'Douala, Cameroun',
   },
   socials: SOCIALS,
@@ -103,9 +103,9 @@ export const FR: SiteContent = {
   projects: PROJECTS.map((p) => ({ ...p, summary: SUMMARIES[p.id], ...DETAILS[p.id] })),
   experiences: EXPERIENCES.map((e, i) => ({ ...e, role: ROLES[i], summary: EXP_SUMMARIES[i] })),
   education: [
-    { school: 'Polytechnique de Douala (ENSPD)', degree: 'Master professionnel en Génie Logiciel', start: 2024, end: 2026, logo: '/schools/enspd.png' },
-    { school: 'IUT de Douala', degree: 'Licence technologique en Génie Logiciel', start: 2023, end: 2024, logo: '/schools/iut-douala.png' },
-    { school: 'IUT de Douala', degree: 'DUT en Génie Informatique', start: 2021, end: 2023, logo: '/schools/iut-douala.png' },
+    { school: 'Polytechnique de Douala (ENSPD)', degree: 'Master professionnel en Génie Logiciel', start: 2024, end: 2026, logo: '/schools/enspd.webp' },
+    { school: 'IUT de Douala', degree: 'Licence technologique en Génie Logiciel', start: 2023, end: 2024, logo: '/schools/iut-douala.webp' },
+    { school: 'IUT de Douala', degree: 'DUT en Génie Informatique', start: 2021, end: 2023, logo: '/schools/iut-douala.webp' },
   ],
   stack: ['Front', 'Mobile', 'Back', 'Ops & outils'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
   ui: {

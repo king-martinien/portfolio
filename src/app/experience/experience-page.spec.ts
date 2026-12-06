@@ -40,7 +40,7 @@ describe('ExperiencePage', () => {
     expect(section.textContent).toContain('Formation');
     const edu = contentFor('fr').education;
     expect(section.querySelectorAll('li').length).toBe(edu.length);
-    expect(section.querySelector('img[src="/schools/enspd.png"]')).not.toBeNull();
+    expect(section.querySelector('img[src="/schools/enspd.webp"]')).not.toBeNull();
     expect(section.textContent).toContain('IUT de Douala');
   });
 

@@ -72,4 +72,10 @@ describe('ProjectDetailPage', () => {
     const el = await render('idieze');
     for (const a of el.querySelectorAll('a[target="_blank"]')) expect(a.textContent).toContain('(nouvel onglet)');
   });
+
+  it('keeps a PNG for link previews, which ignore WebP and SVG', async () => {
+    await render('zowia');
+    const og = document.head.querySelector('meta[property="og:image"]')!.getAttribute('content')!;
+    expect(og).toMatch(/\/projects\/zowia\.png$/);
+  });
 });
