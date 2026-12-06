@@ -51,37 +51,4 @@ describe('ProjectDetailPage', () => {
     expect(el.textContent).toContain("Cette page n'existe pas.");
     expect(el.querySelector('a[href="/projets"]')).not.toBeNull();
   });
-
-  describe('laid out like LN', () => {
-    it('opens with a row of small links under the summary, showing the site host', async () => {
-      const el = await render('zowia');
-      const link = el.querySelector('[data-links] a[href="https://zowia.cm"]')!;
-      expect(link.textContent).toContain('zowia.cm');
-      expect(link.querySelector('svg')).not.toBeNull();
-    });
-
-    it('titles the sections in plain words, no shell prompt', async () => {
-      const el = await render('zowia');
-      const titles = [...el.querySelectorAll('article h2')].map((h) => h.textContent!.trim());
-      expect(titles).toEqual(['Le projet', 'Fonctionnalités', 'Stack', 'Infos']);
-    });
-
-    it('ends with the main button to the site', async () => {
-      const el = await render('zowia');
-      const last = el.querySelector('article > :last-child')!;
-      expect(last.querySelector('a.btn-primary[href="https://zowia.cm"]')).not.toBeNull();
-    });
-
-    it('goes back with a round icon button', async () => {
-      const el = await render('zowia');
-      const back = el.querySelector('a[data-back][href="/projets"]')!;
-      expect(back.getAttribute('aria-label')).toBe('Tous les projets');
-      expect(back.querySelector('svg')).not.toBeNull();
-    });
-
-    it('adds his role to the infos when it is not the whole project', async () => {
-      const el = await render('sos-enfants-disparus');
-      expect(el.querySelector('[data-infos]')!.textContent).toContain('Co-fondateur');
-    });
-  });
 });

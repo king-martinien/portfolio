@@ -109,7 +109,7 @@ export interface UiStrings {
   explore: string;
   photoAlt: string;
   followOn: string;
-  projectDetail: { back: string; about: string; features: string; stack: string; infos: string; platform: string; year: string; category: string; role: string; visit: string; code: string };
+  projectDetail: { back: string; about: string; features: string; stack: string; infos: string; platform: string; year: string; category: string; visit: string; code: string };
   menu: string;
 }
 
