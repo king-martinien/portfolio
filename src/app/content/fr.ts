@@ -2,13 +2,13 @@ import { EMAIL, EXPERIENCES, PROJECTS, SOCIALS, STACK_ITEMS } from './shared';
 import { SiteContent } from './types';
 
 const SUMMARIES: Record<string, string> = {
-  yesdrives: "L'application mobile YesDrives, publiée sur Google Play et l'App Store, avec son API et son dashboard d'administration.",
-  'yesdrives-pro': "L'application YesDrives dédiée aux professionnels, adossée à la même API NestJS que l'application grand public.",
+  yesdrives: "Auto-école numérique : cours de code en vidéo, préparation à l'examen et leçons de conduite avec des moniteurs proches.",
+  'yesdrives-pro': "L'application des moniteurs YesDrives : vérification du dossier, demandes d'élèves proches, créneaux et suivi des séances.",
   zowia: 'Trouver la structure de santé ouverte près de soi, maintenant : app mobile, site public et back-office.',
-  braidsbook: "Trouver la coiffeuse qui vous correspond et réserver : plateforme web et mobile développée avec L.SAHA TECH.",
+  braidsbook: "Marketplace qui met en relation clientes et coiffeuses : découverte sur carte, réservation, messagerie et boutique.",
   idieze: 'Petites annonces : ouvrir sa boutique, vendre et acheter près de chez soi.',
   'sos-enfants-disparus': 'Plateforme de signalement et de recherche des enfants disparus : app mobile, site public et back-office.',
-  'africa-express': "Plateforme d'articles et magazine en ligne, avec abonnements et paiement mobile.",
+  'africa-express': "Presse numérique : articles, kiosque de journaux et de magazines, abonnements payés par mobile money avec MyCoolPay.",
   mawanda: "Plateforme de pilotage des programmes d'incubation et d'accélération de startups.",
 };
 
@@ -16,25 +16,36 @@ const SUMMARIES: Record<string, string> = {
 const DETAILS: Record<string, { about: string[]; features: string[] }> = {
   yesdrives: {
     about: [
-      'YesDrives regroupe une application mobile Flutter, un back-office Angular et une API NestJS, développés et déployés de bout en bout.', // TODO_CONTENU
+      "YesDrives est une auto-école numérique : l'élève apprend le code avec des cours en vidéo, se prépare à l'examen du permis, puis réserve ses leçons de conduite avec un moniteur indépendant proche de lui.",
+      "J'ai conçu et développé l'application mobile Flutter, publiée sur Google Play et l'App Store, l'API NestJS avec PostgreSQL et le dashboard d'administration Angular. Les paiements passent par Orange Money et MTN MoMo.",
     ],
-    features: ['Application mobile Android et iOS', "Back-office d'administration", 'Codes promo et règles de remise', 'API NestJS déployée sur mon VPS'], // TODO_CONTENU
+    features: ["Cours de code en vidéo", "Préparation à l'examen du permis", "Recherche de moniteurs autour de soi", "Début de séance par code QR", "Révision des notions à revoir et classement des élèves", "Forfaits et paiement Orange Money / MTN MoMo", "Back-office : cours, examens, moniteurs, transactions"],
   },
+
   'yesdrives-pro': {
-    about: ["La version de YesDrives pensée pour les professionnels."], // TODO_CONTENU
-    features: ['Application mobile dédiée', 'Partage de la même API que YesDrives'], // TODO_CONTENU
+    about: [
+      "YesDrives Pro est l'application des moniteurs de conduite indépendants qui travaillent avec YesDrives.",
+      "Le moniteur fait vérifier son dossier, se rend disponible, reçoit les demandes des élèves proches et démarre chaque séance en scannant le code QR de l'élève. L'application partage l'API NestJS de YesDrives.",
+    ],
+    features: ["Vérification du dossier : permis, CNI, assurance", "Demandes des élèves à proximité", "Statut disponible ou indisponible", "Gestion des créneaux de conduite", "Démarrage de séance par scan QR", "Suivi des élèves et de leur progression", "Portefeuille et historique des gains"],
   },
+
   zowia: {
     about: [
       "Zowia répond à une question simple et parfois vitale : quelle structure de santé est ouverte près de moi, maintenant ? C'est mon produit, conçu et développé de bout en bout.",
       "L'application mobile est en Flutter, l'API en NestJS avec PostgreSQL / PostGIS pour la recherche géolocalisée. Le site public zowia.cm, en français et en anglais, et le back-office de l'équipe sont en Angular.",
     ],
-    features: ['Application Android et iOS', 'Recherche géolocalisée des structures ouvertes', 'Site public avec annuaire, en français et en anglais', "Back-office d'administration pour l'équipe", 'API NestJS et PostgreSQL / PostGIS'],
+    features: ["Carte des structures de santé ouvertes autour de soi", "Gardes et onglet urgences", "Favoris consultables hors ligne", "Avis et signalement d'erreurs", "Espace pro : fiche et horaires de l'établissement", "Site public avec annuaire, en français et en anglais", "Back-office de validation pour l'équipe"],
   },
+
   braidsbook: {
-    about: ['BraidsBook aide à trouver la coiffeuse qui vous correspond : profils, réalisations et prise de rendez-vous.'], // TODO_CONTENU
-    features: ['Recherche de coiffeuses', 'Profils et réalisations', 'Réservation en ligne'], // TODO_CONTENU
+    about: [
+      "BraidsBook met en relation les clientes avec des coiffeuses et des salons de tresses, chacun avec son espace : la cliente découvre et réserve, la coiffeuse gère son activité.",
+      "Chez L.SAHA TECH, au sein d'une équipe distribuée, j'ai développé les interfaces web en Angular (avec rendu serveur) et l'application mobile Flutter : carte Google Maps, réservation, messagerie en temps réel et paiement Stripe.",
+    ],
+    features: ["Découverte des coiffeuses sur la carte", "Réservation et gestion des créneaux", "Messagerie entre cliente et coiffeuse", "Boutique de produits capillaires", "Abonnements et tableau de bord pro", "Avis, catalogue de coiffures et parrainage"],
   },
+
   idieze: {
     about: [
       'iDieze est une application mobile de petites annonces : chacun ouvre sa boutique, publie ses articles et discute directement avec les acheteurs.',
@@ -47,15 +58,17 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
       "SOS Enfants Disparus permet de signaler la disparition d'un enfant, de diffuser l'alerte et de coordonner les recherches. J'en suis co-fondateur ; le projet est en cours de développement.",
       "Il réunit une application mobile Flutter, un site public et un back-office Angular, une API NestJS et des traitements en tâche de fond, le tout en français et en anglais.",
     ],
-    features: ["Signalement d'une disparition", 'Diffusion des alertes', 'Back-office de suivi des dossiers', 'Application mobile Android et iOS'], // TODO_CONTENU
+    features: ["Déclaration guidée d'une disparition, avec photos", "Choix du commissariat et procédure police", "Alertes publiques faciles à partager", "Modération des déclarations par l'équipe", "Diffusion des alertes par notification", "Site public en français et en anglais"],
   },
+
   'africa-express': {
     about: [
-      "Africa Express est une plateforme d'articles et un magazine en ligne, avec des contenus réservés aux abonnés.",
-      "J'ai conçu le front en Angular et l'API en NestJS avec PostgreSQL, en remote pour une équipe de Yaoundé, et intégré le paiement mobile MyCoolPay pour les abonnements.",
+      "Africa Express est une plateforme de presse numérique : articles par catégorie, kiosque de journaux et de magazines en PDF, et contenus réservés aux abonnés.",
+      "J'ai développé le front Angular et l'API NestJS avec PostgreSQL, en remote pour une équipe de Yaoundé, ainsi que le back-office de la rédaction et l'intégration du paiement mobile MyCoolPay.",
     ],
-    features: ['Articles et magazine en ligne', 'Abonnements', 'Paiement mobile MyCoolPay', 'Back-office de gestion des contenus'],
+    features: ["Articles par catégorie", "Kiosque de journaux et magazines en PDF", "Abonnements payés par mobile money (MyCoolPay)", "Compte lecteur avec vérification de l'e-mail", "Back-office : contenus, offres, paiements, médias", "Tableau de bord et statistiques"],
   },
+
   mawanda: {
     about: [
       "Mawanda 360 aide une structure d'accompagnement à piloter ses programmes d'incubation et d'accélération : candidatures, suivi des startups et indicateurs.", // TODO_CONTENU
@@ -70,7 +83,7 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
 
 const ROLES = ['Développeur fullstack', 'Développeur frontend & mobile', 'Développeur frontend (temps partiel)', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend'];
 const EXP_SUMMARIES = [
-  "Conception et développement de bout en bout de l'application mobile YesDrives, publiée sur le Google Play Store, de son API et de son dashboard d'administration.",
+  "Conception et développement de bout en bout de YesDrives, une auto-école numérique : l'app élève et l'app moniteur YesDrives Pro, publiées sur Google Play et l'App Store, l'API et le dashboard d'administration.",
   'Les interfaces web et mobile de la plateforme BraidsBook, en remote avec une équipe distribuée basée au Canada.',
   "Développement et maintenance d'interfaces web sur les projets clients de l'agence, à temps partiel et en remote.",
   "Le site de l'entreprise, de la maquette à la mise en production : aa-digitaltech.com.",

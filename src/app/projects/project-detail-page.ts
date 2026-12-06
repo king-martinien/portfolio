@@ -43,8 +43,8 @@ export class ProjectDetailPage {
               title: p.name,
               description: p.summary,
               // Link previews ignore SVG: those fall back to the site card.
-              // link previews and Google ignore WebP/SVG: every logo has a PNG twin
-              image: p.logo ? { url: png(p.logo), alt: `Logo ${p.name}`, square: true } : undefined,
+              // 1200×630 card made by `npm run og` (public/og)
+              image: { url: `/og/${p.id}.png`, alt: `${p.name} : ${p.summary}` },
               jsonLd: {
                 '@type': 'SoftwareApplication',
                 name: p.name,

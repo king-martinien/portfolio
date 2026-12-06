@@ -8,6 +8,7 @@ import { ExperiencePage } from './experience/experience-page';
 import { HomePage } from './home/home-page';
 import { Layout } from './layout/layout';
 import { NotFoundPage } from './not-found/not-found-page';
+import { OgCard } from './og/og-card';
 import { ProjectsPage } from './projects/projects-page';
 import { ProjectDetailPage } from './projects/project-detail-page';
 
@@ -19,6 +20,8 @@ const PAGES: Record<PageKey, Type<unknown>> = {
 };
 
 export const routes: Routes = [
+  // Link-preview cards, screenshotted by `npm run og`; dropped from the deployed site after the build.
+  { path: 'og-card/:id', component: OgCard },
   {
     path: '',
     component: Layout,

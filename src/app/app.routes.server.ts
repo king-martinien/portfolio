@@ -13,6 +13,11 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () => contentFor('fr').projects.map((p) => ({ id: p.id })),
   },
+  {
+    path: 'og-card/:id',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => contentFor('fr').projects.map((p) => ({ id: p.id })),
+  },
   // Unknown URLs: nginx serves the prerendered /404 page; the client router handles in-app misses.
   { path: '**', renderMode: RenderMode.Client },
   { path: '', renderMode: RenderMode.Prerender },

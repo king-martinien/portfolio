@@ -73,9 +73,10 @@ describe('ProjectDetailPage', () => {
     for (const a of el.querySelectorAll('a[target="_blank"]')) expect(a.textContent).toContain('(nouvel onglet)');
   });
 
-  it('keeps a PNG for link previews, which ignore WebP and SVG', async () => {
+  it('shares the project with its own large 1200×630 preview image', async () => {
     await render('zowia');
-    const og = document.head.querySelector('meta[property="og:image"]')!.getAttribute('content')!;
-    expect(og).toMatch(/\/projects\/zowia\.png$/);
+    expect(document.head.querySelector('meta[property="og:image"]')!.getAttribute('content')).toBe('https://martinienfokoue.me/og/zowia.png');
+    expect(document.head.querySelector('meta[property="og:image:width"]')!.getAttribute('content')).toBe('1200');
+    expect(document.head.querySelector('meta[name="twitter:card"]')!.getAttribute('content')).toBe('summary_large_image');
   });
 });
