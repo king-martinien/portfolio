@@ -18,6 +18,11 @@ async function render(project: Project, index = 0) {
 }
 
 describe('ProjectRow', () => {
+  it('shows no client/produit tag', async () => {
+    const el = await render(base);
+    expect(el.textContent).not.toContain('client');
+  });
+
   it('shows initials when there is no logo', async () => {
     const el = await render(base);
     expect(el.querySelector('img')).toBeNull();

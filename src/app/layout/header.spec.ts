@@ -11,12 +11,20 @@ async function render(lang: 'fr') {
 }
 
 describe('Header', () => {
-  it('links the avatar and name to home', async () => {
+  it('links home with a dev-style name, no photo', async () => {
     const el = (await render('fr')).nativeElement as HTMLElement;
     const logo = el.querySelector('a[data-logo]')!;
     expect(logo.getAttribute('href')).toBe('/');
-    expect(logo.querySelector('img')!.getAttribute('src')).toBe('/me.webp');
-    expect(logo.textContent).toContain('Martinien');
+    expect(logo.querySelector('img')).toBeNull();
+    expect(logo.textContent).toMatch(/>\s*martinien/);
+    expect(logo.getAttribute('aria-label')).toContain('Martinien FOKOUE');
+  });
+
+  it('draws the desktop nav as a framed bar, not a mono pill', async () => {
+    const ul = (await render('fr')).nativeElement.querySelector('#site-nav') as HTMLElement;
+    expect(ul.className).not.toContain('rounded-full');
+    expect(ul.className).not.toContain('font-mono');
+    expect(ul.className).toContain('ring-1');
   });
 
   it('shows the social networks with icons', async () => {

@@ -82,11 +82,11 @@ const DETAILS: Record<string, { about: string[]; features: string[] }> = {
 
 };
 
-const ROLES = ['Développeur fullstack', 'Développeur frontend', 'Développeur frontend (temps partiel)', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend'];
+const ROLES = ['Développeur fullstack', 'Développeur frontend', 'Développeur frontend & mobile (temps partiel)', 'Développeur fullstack', 'Développeur fullstack', 'Développeur frontend'];
 const EXP_SUMMARIES = [
   "Conception et développement de bout en bout de YesDrives, une auto-école numérique : l'app élève et l'app moniteur YesDrives Pro, publiées sur Google Play et l'App Store, l'API et le dashboard d'administration.",
   "La partie web de BraidsBook : le site des clientes, l'espace pro des coiffeuses et des salons, et le dashboard d'administration. En remote avec une équipe distribuée basée au Canada.",
-  "Développement et maintenance d'interfaces web sur les projets clients de l'agence, à temps partiel et en remote.",
+  "Développement et maintenance d'interfaces web et d'applications mobiles sur les projets clients de l'agence, à temps partiel et en remote.",
   "Le site de l'entreprise, de la maquette à la mise en production : aa-digitaltech.com.",
   "La plateforme d'articles et le magazine en ligne Africa Express, avec le paiement mobile MyCoolPay. En remote, pour une équipe de Yaoundé.",
   "Toute l'interface du site de l'entreprise, sous Angular.",

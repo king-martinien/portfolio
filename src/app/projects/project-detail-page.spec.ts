@@ -41,6 +41,14 @@ describe('ProjectDetailPage', () => {
     if (project.repo) expect(el.querySelector(`a[href="${project.repo}"][target="_blank"]`)).not.toBeNull();
   });
 
+  it('puts infos and stack together in a side panel, without a category tag in the title', async () => {
+    const el = await render('zowia');
+    const aside = el.querySelector('aside')!;
+    expect(aside.querySelector('[data-infos]')).not.toBeNull();
+    expect(aside.querySelector('[data-stack]')).not.toBeNull();
+    expect(el.querySelector('article header')!.textContent).not.toContain('produit');
+  });
+
   it('links back to the projects list', async () => {
     const el = await render(project.id);
     expect(el.querySelector('a[href="/projets"]')).not.toBeNull();

@@ -30,7 +30,7 @@ export type ExperienceBase = Omit<Experience, 'summary' | 'role'>;
 export const EXPERIENCES: ExperienceBase[] = [
   { start: 2026, company: 'YesDrives', logo: '/projects/yesdrives.webp', kind: 'freelance', stack: ['Flutter', 'Angular', 'NestJS', 'PostgreSQL'], current: true },
   { start: 2023, company: 'L.SAHA TECH', kind: 'freelance', stack: ['Angular', 'TypeScript'], current: true },
-  { start: 2023, company: 'Nextbiot Consulting', logo: '/companies/nextbiot.webp', kind: 'entreprise', stack: ['Angular', 'TypeScript'], current: true },
+  { start: 2023, company: 'Nextbiot Consulting', logo: '/companies/nextbiot.webp', kind: 'entreprise', stack: ['Angular', 'Flutter', 'TypeScript'], current: true },
   { start: 2025, end: 2025, company: 'AA Digital Tech', logo: '/companies/aa-digitaltech.webp', kind: 'freelance', stack: ['Angular', 'NestJS', 'MySQL'] },
   { start: 2025, end: 2025, company: 'Africa Express', logo: '/projects/africa-express.webp', kind: 'freelance', stack: ['Angular', 'NestJS', 'PostgreSQL'] },
   { start: 2021, end: 2022, company: 'iDieze', logo: '/projects/idieze.webp', kind: 'entreprise', stack: ['Angular'] },

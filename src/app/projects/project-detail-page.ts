@@ -9,7 +9,7 @@ import { TechLogo } from '../shared/tech-logo';
 import { BrandIconComponent } from '../shared/brand-icon';
 import { STORE_ICONS } from '../shared/brand-icons';
 import { ProjectLogo } from './project-logo';
-import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
+import { CATEGORY_LABEL } from './project-meta';
 
 const png = (src: string) => src.replace(/\.(webp|svg)$/, '.png');
 
@@ -27,7 +27,6 @@ export class ProjectDetailPage {
   protected readonly t = computed(() => this.ui().projectDetail);
   protected readonly project = computed(() => this.content().projects.find((p) => p.id === this.id()));
   protected readonly back = computed(() => PATHS[this.lang()].projects);
-  protected readonly pill = CATEGORY_PILL;
   protected readonly label = CATEGORY_LABEL;
   protected readonly stores = STORE_ICONS;
 

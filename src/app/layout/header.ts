@@ -37,7 +37,6 @@ export class Header {
     });
   }
   protected readonly ui = computed(() => contentFor(this.lang()).ui);
-  protected readonly profile = computed(() => contentFor(this.lang()).profile);
   protected readonly socials = computed(() => contentFor(this.lang()).socials);
   protected readonly socialIcon = socialIcon;
   protected readonly home = computed(() => PATHS[this.lang()].home);

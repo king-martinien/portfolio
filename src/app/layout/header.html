@@ -1,21 +1,27 @@
 <header #bar class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-sm">
-  <a data-logo [routerLink]="home()" class="flex items-center gap-2.5 font-semibold text-ink">
-    @if (profile().avatar; as avatar) {
-      <img [src]="avatar" alt="" width="32" height="32" class="size-8 rounded-full object-cover grayscale" />
-    }
-    <span>Martinien<span class="text-accent-soft">.</span></span>
-  </a>
+  <div class="flex items-center gap-x-12">
+    <!-- Terminal-style name, like the "> whoami" of the hero. -->
+    <a data-logo [routerLink]="home()" aria-label="Martinien FOKOUE, accueil" class="font-mono text-[15px] font-semibold text-ink">
+      <span class="text-accent-soft">&gt;</span> martinien<span class="caret text-accent-soft">_</span>
+    </a>
 
-  <!-- Desktop -->
-  <nav aria-label="Navigation principale" class="hidden md:block">
-  <ul id="site-nav" class="flex items-center gap-1 rounded-full border border-line bg-night-2/60 px-2 py-1 font-mono">
-    @for (link of links(); track link.href) {
-      <li>
-        <a [routerLink]="link.href" routerLinkActive="text-accent-soft" ariaCurrentWhenActive="page" class="block rounded-full px-3 py-1 text-muted transition-colors hover:text-ink">{{ link.label }}</a>
-      </li>
-    }
-  </ul>
-  </nav>
+    <!-- Desktop: framed bar, the active page gets a glowing underline. -->
+    <nav aria-label="Navigation principale" class="hidden md:block">
+      <ul id="site-nav" class="flex rounded-lg bg-night-2/90 px-3 font-medium text-ink shadow-lg shadow-black/5 ring-1 ring-line backdrop-blur-sm">
+        @for (link of links(); track link.href) {
+          <li>
+            <a
+              [routerLink]="link.href"
+              routerLinkActive="is-active text-accent-soft"
+              ariaCurrentWhenActive="page"
+              class="relative block px-3 py-2 capitalize transition-colors hover:text-accent-soft after:absolute after:inset-x-1 after:-bottom-px after:h-px after:bg-linear-to-r after:from-transparent after:via-accent-soft after:to-transparent after:opacity-0 [&.is-active]:after:opacity-100"
+              >{{ link.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
   <div class="hidden items-center gap-4 md:flex">
     @for (s of socials(); track s.label) {
       <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label + ' (nouvel onglet)'" class="text-muted transition-colors hover:text-ink">
@@ -30,7 +36,7 @@
     <button
       #trigger
       type="button"
-      class="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-night-2/60 px-3.5 text-muted transition-colors hover:text-ink"
+      class="inline-flex h-9 items-center gap-2 rounded-lg bg-night-2/90 px-4 font-medium text-ink shadow-lg shadow-black/5 ring-1 ring-line backdrop-blur-sm transition hover:ring-edge"
       aria-controls="mobile-menu"
       [attr.aria-expanded]="open()"
       (click)="open.set(true)"

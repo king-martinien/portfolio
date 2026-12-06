@@ -17,7 +17,7 @@ Stack : Angular, Vue, Nuxt, Next.js, Tailwind, TypeScript, Flutter, Dart, NestJS
 
 - Depuis 2026 : développeur fullstack freelance pour YesDrives (app mobile publiée sur Google Play, API et dashboard d'administration ; Flutter, Angular, NestJS, PostgreSQL)
 - Depuis 2023 : développeur frontend & mobile freelance chez L.SAHA TECH (remote, Canada) sur BraidsBook (Angular, Flutter)
-- Depuis 2023 : développeur frontend à temps partiel chez Nextbiot Consulting (remote ; Angular, TypeScript)
+- Depuis 2023 : développeur frontend & mobile à temps partiel chez Nextbiot Consulting (remote ; Angular, Flutter, TypeScript)
 - 2025 : AA Digital Tech, site de l'entreprise (Angular, NestJS, MySQL)
 - 2025 : Africa Express, plateforme d'articles et magazine en ligne avec paiement mobile MyCoolPay (Angular, NestJS, PostgreSQL)
 - 2021 – 2022 : iDieze, interface frontend du site de l'entreprise (Angular)

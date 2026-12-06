@@ -1,17 +1,17 @@
-<div class="mx-auto max-w-6xl px-6 py-10"><div class="max-w-3xl">
+<div class="mx-auto max-w-6xl px-6 py-10">
   <a [routerLink]="back()" class="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-ink">
     <svg lucideArrowLeft size="14" aria-hidden="true"></svg><span class="trim">{{ t().back }}</span>
   </a>
 
   @if (project(); as p) {
-    <article class="mt-8">
+    <article class="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
+      <div class="max-w-3xl">
       <header class="flex items-center gap-4">
         <app-project-logo [project]="p" [size]="64" />
         <div>
           <h1 class="text-3xl font-bold tracking-tight">{{ p.name }}</h1>
-          <span class="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px]" [class]="pill[p.category]">{{ label[p.category] }}</span>
           @if (p.role) {
-            <span data-role class="ml-1.5 mt-1 inline-block rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">{{ p.role }}</span>
+            <span data-role class="mt-1 inline-block rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">{{ p.role }}</span>
           }
         </div>
       </header>
@@ -67,37 +67,41 @@
         </ul>
       </section>
 
-      <section data-stack class="mt-10">
-        <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().stack }}</h2>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          @for (s of p.stack; track s) {
-            <li class="inline-flex items-center gap-2 rounded-full border border-edge px-3 py-1 text-sm">
-              <app-tech-logo [name]="s" />
-              <span class="trim">{{ s }}</span>
-            </li>
-          }
-        </ul>
-      </section>
+      </div>
 
-      <section class="mt-10">
-        <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().infos }}</h2>
-        <dl class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <div class="rounded-xl border border-line p-4">
-            <dt class="text-xs text-muted">{{ t().platform }}</dt>
-            <dd class="mt-1 font-semibold">{{ p.platform }}</dd>
-          </div>
-          <div class="rounded-xl border border-line p-4">
-            <dt class="text-xs text-muted">{{ t().year }}</dt>
-            <dd class="mt-1 font-semibold">{{ p.year }}</dd>
-          </div>
-          <div class="rounded-xl border border-line p-4">
-            <dt class="text-xs text-muted">{{ t().category }}</dt>
-            <dd class="mt-1 font-semibold capitalize">{{ label[p.category] }}</dd>
-          </div>
-        </dl>
-      </section>
+      <!-- Facts at a glance, top right on desktop (after the story on mobile). -->
+      <aside class="rounded-2xl border border-line bg-night-2/50 p-5 text-sm lg:sticky lg:top-8">
+        <section data-infos>
+          <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().infos }}</h2>
+          <dl class="mt-3">
+            <div class="flex justify-between gap-4 border-b border-line py-2.5">
+              <dt class="text-muted">{{ t().platform }}</dt>
+              <dd class="text-right font-medium">{{ p.platform }}</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-line py-2.5">
+              <dt class="text-muted">{{ t().year }}</dt>
+              <dd class="font-medium">{{ p.year }}</dd>
+            </div>
+            <div class="flex justify-between gap-4 py-2.5">
+              <dt class="text-muted">{{ t().category }}</dt>
+              <dd class="font-medium capitalize">{{ label[p.category] }}</dd>
+            </div>
+          </dl>
+        </section>
+        <section data-stack class="mt-4 border-t border-line pt-4">
+          <h2 class="font-mono text-xs tracking-wider text-accent-soft">{{ t().stack }}</h2>
+          <ul class="mt-3 space-y-2.5">
+            @for (s of p.stack; track s) {
+              <li class="flex items-center gap-2.5">
+                <app-tech-logo [name]="s" />
+                <span class="trim">{{ s }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      </aside>
     </article>
   } @else {
     <p class="mt-10 text-xl">{{ ui().notFound }}</p>
   }
-</div></div>
+</div>

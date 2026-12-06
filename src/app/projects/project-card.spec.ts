@@ -20,7 +20,7 @@ describe('ProjectCard', () => {
   it('shows the logo, category, name and summary, and opens the detail page', async () => {
     const el = await render(base);
     expect(el.querySelector('img')!.getAttribute('src')).toBe('/projects/braidsbook.png');
-    expect(el.textContent).toContain('produit');
+    expect(el.textContent).not.toContain('produit');
     expect(el.querySelector('h2 a')!.getAttribute('href')).toBe('/projets/braidsbook');
     expect(el.textContent).toContain('Résumé');
   });

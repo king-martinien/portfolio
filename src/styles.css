@@ -165,3 +165,11 @@ html.light .btn-primary {
   from { opacity: 1; }
   to { opacity: 0.35; filter: none; }
 }
+
+/* Blinking cursor after the terminal-style name in the header; steady under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .caret { animation: caret-blink 1.1s steps(1) infinite; }
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}

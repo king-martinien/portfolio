@@ -6,7 +6,6 @@ import { Project } from '../content/types';
 import { BrandIconComponent } from '../shared/brand-icon';
 import { socialIcon } from '../shared/brand-icons';
 import { ProjectLogo } from './project-logo';
-import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
 
 /** Grid card for /projets. The title link stretches over the card; external links sit above it. */
 @Component({
@@ -31,7 +30,6 @@ import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
           @if (p.role) {
             <span data-role class="rounded-full border border-edge px-2 py-0.5 text-[11px] text-muted">{{ p.role }}</span>
           }
-          <span class="rounded-full px-2 py-0.5 text-[11px]" [class]="pill()">{{ label() }}</span>
         </div>
       </div>
       <h2 class="mt-5 font-semibold">
@@ -63,8 +61,6 @@ import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
 export class ProjectCard {
   readonly project = input.required<Project>();
   protected readonly link = computed(() => projectPath('fr', this.project().id));
-  protected readonly pill = computed(() => CATEGORY_PILL[this.project().category]);
-  protected readonly label = computed(() => CATEGORY_LABEL[this.project().category]);
   protected readonly github = socialIcon('GitHub');
   protected host = (url: string) => new URL(url).host.replace(/^www\./, '');
   protected repoPath = (url: string) => new URL(url).pathname.slice(1);

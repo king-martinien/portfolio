@@ -5,7 +5,6 @@ import { projectPath } from '../content/paths';
 import { Project } from '../content/types';
 import { HoverPreview } from './hover-preview.directive';
 import { ProjectLogo } from './project-logo';
-import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
 
 @Component({
   selector: 'app-project-row',
@@ -24,7 +23,6 @@ import { CATEGORY_LABEL, CATEGORY_PILL } from './project-meta';
       <span class="min-w-0 flex-1">
         <span class="flex flex-wrap items-center gap-2">
           <span class="font-semibold text-ink group-hover:text-accent-soft">{{ p.name }}</span>
-          <span class="rounded-full px-2 py-0.5 text-[10px]" [class]="pill()">{{ label() }}</span>
           @if (p.wip) {
             <span data-wip class="inline-flex items-center gap-1 rounded-full border border-edge px-2 py-0.5 font-mono text-[10px] text-muted"
               ><span class="size-1.5 rounded-full bg-running" aria-hidden="true"></span>en cours</span
@@ -42,7 +40,5 @@ export class ProjectRow {
   readonly project = input.required<Project>();
   readonly index = input.required<number>();
   protected readonly number = computed(() => String(this.index() + 1).padStart(2, '0'));
-  protected readonly pill = computed(() => CATEGORY_PILL[this.project().category]);
-  protected readonly label = computed(() => CATEGORY_LABEL[this.project().category]);
   protected readonly link = computed(() => projectPath('fr', this.project().id));
 }
