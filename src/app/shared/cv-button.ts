@@ -42,6 +42,9 @@ export class CvButton {
     } finally {
       this.busy.set(false);
     }
-    if (!window.open(this.href(), '_blank', 'noopener')) window.location.href = this.href();
+    // No 'noopener' feature: with it window.open always returns null, which looked like a blocked popup.
+    const tab = window.open(this.href(), '_blank');
+    if (tab) tab.opener = null;
+    else window.location.href = this.href();
   }
 }

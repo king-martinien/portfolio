@@ -34,7 +34,7 @@ describe('CvButton', () => {
     finish(new Response(new Blob(['%PDF'], { type: 'application/pdf' })));
     await new Promise((r) => setTimeout(r));
     await f.whenStable();
-    expect(open).toHaveBeenCalledWith('/cv.pdf', '_blank', 'noopener');
+    expect(open).toHaveBeenCalledWith('/cv.pdf', '_blank');
     expect(a.getAttribute('aria-busy')).toBe('false');
     expect(a.querySelector('[data-spinner]')).toBeNull();
   });
@@ -47,7 +47,7 @@ describe('CvButton', () => {
     a.click();
     await new Promise((r) => setTimeout(r));
     await f.whenStable();
-    expect(open).toHaveBeenCalledWith('/cv.pdf', '_blank', 'noopener');
+    expect(open).toHaveBeenCalledWith('/cv.pdf', '_blank');
     expect(a.getAttribute('aria-busy')).toBe('false');
   });
 });
