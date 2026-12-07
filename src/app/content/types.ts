@@ -55,6 +55,15 @@ export interface Education {
   field?: string;
 }
 
+export interface Certification {
+  name: string;
+  issuer: string;
+  year: number;
+  /** Page publique de vérification. */
+  url: string;
+  logo?: string;
+}
+
 export interface Stat {
   value: number;
   suffix?: string;
@@ -103,6 +112,7 @@ export interface UiStrings {
   blogTitle: string;
   experiencePageTitle: string;
   educationTitle: string;
+  certificationsTitle: string;
   projectsPageTitle: string;
   projectsIntro: string;
   experienceIntro: string;
@@ -138,6 +148,7 @@ export interface SiteContent {
   projects: Project[];
   experiences: Experience[];
   education: Education[];
+  certifications: Certification[];
   stack: StackGroup[];
   ui: UiStrings;
 }

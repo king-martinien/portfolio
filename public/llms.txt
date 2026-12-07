@@ -28,6 +28,10 @@ Stack : Angular, Vue, Nuxt, Next.js, Tailwind, TypeScript, Flutter, Dart, NestJS
 - 2023 – 2024 : Licence technologique en Génie Logiciel, IUT de Douala
 - 2021 – 2023 : DUT en Génie Informatique, IUT de Douala
 
+## Certifications
+
+- 2024 : Certified Junior Angular Developer, Certificates.dev (vérification : https://certificates.dev/c/85b16703-07c1-4f13-82b9-144000fecb65)
+
 CV (PDF) : https://martinienfokoue.me/cv-martinien-fokoue.pdf
 
 ## Projets

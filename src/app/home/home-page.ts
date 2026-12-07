@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { LucideMail } from '@lucide/angular';
-import { LucideArrowRight, LucideGraduationCap, RouterLink } from './deferred-deps';
+import { LucideArrowRight, LucideBadgeCheck, LucideGraduationCap, RouterLink } from './deferred-deps';
 import { PATHS } from '../content/paths';
 import { BlogSection } from '../blog/blog-section';
 import { postsFor } from '../blog/posts';
@@ -20,7 +20,7 @@ import { CvButton } from '../shared/cv-button';
 
 @Component({
   selector: 'app-home-page',
-  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideArrowRight, CvButton, RouterLink, TechLogo, LucideGraduationCap],
+  imports: [BlogSection, ProjectsSection, ExperienceList, CountUp, Reveal, BrandIconComponent, LucideMail, LucideArrowRight, CvButton, RouterLink, TechLogo, LucideGraduationCap, LucideBadgeCheck],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home-page.html',
 })
@@ -43,6 +43,7 @@ export class HomePage {
       jsonLd: {
         '@type': 'Person',
         name: c.profile.name,
+        alternateName: 'King Martinien',
         jobTitle: 'Ingénieur logiciel et développeur fullstack',
         url: SITE_URL,
         image: `${SITE_URL}/me.jpg`,
@@ -50,6 +51,7 @@ export class HomePage {
         address: { '@type': 'PostalAddress', addressLocality: 'Douala', addressCountry: 'CM' },
         sameAs: c.socials.map((s) => s.url),
         alumniOf: [...new Set(c.education.map((e) => e.school))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+        hasCredential: c.certifications.map((x) => ({ '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: x.name, url: x.url, recognizedBy: { '@type': 'Organization', name: x.issuer } })),
         knowsAbout: c.stack.flatMap((g) => g.items),
       },
     });

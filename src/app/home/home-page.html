@@ -85,6 +85,26 @@
           }
         </ul>
       </section>
+      @if (c.certifications.length) {
+        <section data-certifications aria-labelledby="certifications-title" class="mt-6 border-t border-line pt-5">
+          <h2 id="certifications-title" class="flex items-center gap-2 text-lg font-bold">
+            <svg lucideBadgeCheck size="18" aria-hidden="true" class="text-accent-soft"></svg><span class="trim">{{ c.ui.certificationsTitle }}</span>
+          </h2>
+          <ul class="mt-3 text-sm">
+            @for (cert of c.certifications; track cert.url) {
+              <li class="flex items-start gap-3 border-b border-line py-3 last:border-0">
+                @if (cert.logo; as logo) {
+                  <img [src]="logo" alt="" width="36" height="36" loading="lazy" class="size-9 flex-none rounded-lg bg-white object-contain p-1.5" />
+                }
+                <div>
+                  <p><a [href]="cert.url" target="_blank" rel="noopener" class="font-bold hover:text-accent-soft">{{ cert.name }}<span class="sr-only"> (vérifier, nouvel onglet)</span></a></p>
+                  <p class="text-muted">{{ cert.issuer }} · {{ cert.year }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
       <a [routerLink]="experiencePath()" class="btn btn-outline mt-5 w-full justify-between">
         <span class="trim">{{ c.ui.seeFullPath }}</span> <svg lucideArrowRight size="16" aria-hidden="true"></svg>
       </a>

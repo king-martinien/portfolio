@@ -121,6 +121,9 @@ export const FR: SiteContent = {
     { school: 'IUT de Douala', degree: 'Licence technologique en Génie Logiciel', start: 2023, end: 2024, logo: '/schools/iut-douala.webp' },
     { school: 'IUT de Douala', degree: 'DUT en Génie Informatique', start: 2021, end: 2023, logo: '/schools/iut-douala.webp' },
   ],
+  certifications: [
+    { name: 'Certified Junior Angular Developer', issuer: 'Certificates.dev', year: 2024, url: 'https://certificates.dev/c/85b16703-07c1-4f13-82b9-144000fecb65', logo: '/certifications/angular-junior.svg' },
+  ],
   stack: ['Front', 'Mobile', 'Back', 'Ops & outils'].map((label, i) => ({ label, items: STACK_ITEMS[i] })),
   ui: {
     nav: { projects: 'projets', experience: 'parcours', blog: 'blog' },
@@ -143,6 +146,7 @@ export const FR: SiteContent = {
     blogTitle: 'Articles',
     experiencePageTitle: 'Expériences & formation',
     educationTitle: 'Formation',
+    certificationsTitle: 'Certifications',
     projectsPageTitle: 'Mes réalisations',
     projectsIntro: "Applications mobiles, plateformes web et API : mes propres produits et des missions pour des clients au Cameroun et ailleurs. Ouvrez un projet pour voir à quoi il sert et avec quoi il est fait.",
     experienceIntro: "Depuis 2021, je développe des applications web et mobiles en entreprise et en freelance, le plus souvent en remote. Les postes en cours d'abord, puis les précédents, et ma formation en bas de page.",

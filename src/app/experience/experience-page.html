@@ -92,5 +92,27 @@
         }
       </ol>
     </section>
+
+    @if (c().certifications.length) {
+      <section data-certifications class="mt-16" aria-labelledby="certifications-title">
+        <h2 id="certifications-title" class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted">
+          <svg lucideBadgeCheck size="14" aria-hidden="true" class="text-accent-soft"></svg><span class="trim">{{ ui.certificationsTitle }}</span>
+        </h2>
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+          @for (cert of c().certifications; track cert.url) {
+            <li class="flex items-start gap-3 rounded-xl border border-line bg-night-2/50 p-4">
+              @if (cert.logo; as logo) {
+                <img [src]="logo" alt="" width="40" height="40" class="size-10 flex-none rounded-lg bg-white object-contain p-1.5" />
+              }
+              <div class="min-w-0">
+                <h3 class="font-semibold">{{ cert.name }}</h3>
+                <p class="text-sm text-muted">{{ cert.issuer }} · {{ cert.year }}</p>
+                <a [href]="cert.url" target="_blank" rel="noopener" class="mt-1 inline-block text-sm text-accent-soft hover:underline">Vérifier le certificat<span class="sr-only"> (nouvel onglet)</span></a>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   </div>
 </div>

@@ -44,4 +44,12 @@ describe('ExperiencePage', () => {
     expect(rows[0].querySelector('h3')!.textContent).toContain('Master');
     expect(section.querySelector('img[src="/schools/enspd.webp"]')).not.toBeNull();
   });
+
+  it('lists certifications in their own section, apart from education, with a verify link', async () => {
+    const el = await render();
+    expect(el.querySelector('[data-education]')!.textContent).not.toContain('Angular Developer');
+    const link = el.querySelector<HTMLAnchorElement>('[data-certifications] a[target="_blank"]')!;
+    expect(link.closest('li')!.textContent).toContain('Certified Junior Angular Developer');
+    expect(link.href).toBe(contentFor('fr').certifications[0].url);
+  });
 });

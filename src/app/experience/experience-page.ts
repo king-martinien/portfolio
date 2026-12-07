@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { LucideGraduationCap } from '@lucide/angular';
+import { LucideBadgeCheck, LucideGraduationCap } from '@lucide/angular';
 import { contentFor } from '../content/content';
 import { Lang } from '../content/types';
 import { injectSeo } from '../seo/seo';
@@ -10,7 +10,7 @@ import { CvButton } from '../shared/cv-button';
 
 @Component({
   selector: 'app-experience-page',
-  imports: [LucideGraduationCap, TechLogo, CvButton],
+  imports: [LucideGraduationCap, LucideBadgeCheck, TechLogo, CvButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience-page.html',
 })
